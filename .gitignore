@@ -55,3 +55,4 @@ deploy/treino/.credenciais
 deploy/treino/turma.csv
 deploy/treino/.treino.env
 deploy/treino/cartoes-turma.pdf
+deploy/treino/cenarios/

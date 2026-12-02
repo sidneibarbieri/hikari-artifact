@@ -35,6 +35,8 @@ _TEXT_SETTINGS = {
     "license_holder": "HIKARI_LICENSE_HOLDER",
     "licensed_to": "HIKARI_LICENSED_TO",
     "license_valid_until": "HIKARI_LICENSE_VALID_UNTIL",
+    "certificate_issuer": "HIKARI_CERTIFICATE_ISSUER",
+    "certificate_institution": "HIKARI_CERTIFICATE_INSTITUTION",
 }
 
 _FLAG_SETTINGS = {
@@ -77,6 +79,10 @@ class HikariSettings(BaseModel):
     # em andamento. Derrubar uma prova por causa de relógio seria transformar um
     # controle comercial em risco operacional. Desligado por padrão.
     license_strict: bool = False
+    # Quem assina os certificados desta instalação. A instituição é opcional;
+    # vazia, a linha sai do documento.
+    certificate_issuer: str = "Organização do evento"
+    certificate_institution: str = ""
 
     class Config:
         allow_mutation = False

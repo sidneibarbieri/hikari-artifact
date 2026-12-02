@@ -517,6 +517,14 @@ por ambiente:
     HIKARI_LICENSE_VALID_UNTIL vigência, no formato AAAA-MM-DD
     HIKARI_LICENSE_STRICT      imposição, desligada por padrão
 
+**Quem assina os certificados** também é da instância:
+
+    HIKARI_CERTIFICATE_ISSUER       nome de quem emite
+    HIKARI_CERTIFICATE_INSTITUTION  instituição, opcional
+
+O endereço de conferência impresso no certificado é o próprio domínio em que
+a instalação responde.
+
 Sem `HIKARI_LICENSED_TO` a instância aparece como "sem licença declarada" — o
 que é visível e registrado, e nunca impede nada.
 

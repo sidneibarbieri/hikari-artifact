@@ -4,11 +4,24 @@ O Hikari é numerado por linhagem de execução, não por sprint. Uma versão no
 sai quando o portão de conferência passa inteiro e alguma coisa mudou para quem
 opera ou compete.
 
-## 1.2.3 — versão depositada no INPI
+## 1.3.0 — versão depositada no INPI
 
-Versão depositada para registro no INPI, conferida em uso real numa instalação
-nova: criação e edição de desafio pelas telas do painel, aviso por e-mail, SIEM,
-placar ao vivo e atestação de licença.
+Versão depositada para registro no INPI.
+
+- **O que é da instalação sai do código.** Quem assina os certificados vem de
+  `HIKARI_CERTIFICATE_ISSUER` e `HIKARI_CERTIFICATE_INSTITUTION`, e o endereço
+  de conferência é o domínio em que a instalação responde. Os arquivos do Nginx
+  de `www` e do treino viram modelos preenchidos a partir de `HIKARI_DOMAIN`, e
+  os pacotes do treino vêm de `HIKARI_TREINO_CENARIOS`. Um teste impede que um
+  domínio ou instituição de instalação volte a ser escrito no código.
+- **O repositório é só da ferramenta.** O minicurso, obra conjunta com créditos
+  próprios, passa a ter repositório separado; a plataforma, de autor único, não
+  o carrega mais.
+
+## 1.2.3 — conferida em uso real
+
+Criação e edição de desafio pelas telas do painel, aviso por e-mail, SIEM,
+placar ao vivo e atestação de licença, numa instalação nova.
 
 - **O script de edição do tipo Hikari deixa de ser um arquivo vazio**, que o
   servidor web recusava enviar, registrando erro a cada abertura da tela.

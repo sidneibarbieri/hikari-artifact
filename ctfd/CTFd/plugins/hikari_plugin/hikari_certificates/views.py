@@ -50,7 +50,8 @@ def meu_certificado_em_pdf():
     if registro is None:
         abort(404)
     endereco = url_for("hikariplugin.certificado_publico", codigo=registro.code, _external=True)
-    return Response(gerar_pdf(service.para_exibir(registro), endereco), mimetype="application/pdf", headers={
+    documento = gerar_pdf(service.para_exibir(registro), service.emissor_desta_instalacao(endereco), endereco)
+    return Response(documento, mimetype="application/pdf", headers={
         "Content-Disposition": f'attachment; filename="certificado-hikari-{registro.code}.pdf"'})
 
 

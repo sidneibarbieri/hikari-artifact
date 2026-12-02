@@ -49,3 +49,11 @@ class Certificado(BaseModel):
     data: str
     duracao: str
     emitido_em: str
+
+
+class Emissor(BaseModel):
+    """Quem assina o certificado e onde ele é conferido; muda de instalação para instalação."""
+
+    nome: str
+    instituicao: str
+    endereco: str

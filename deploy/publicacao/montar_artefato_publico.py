@@ -23,7 +23,6 @@ CURADORIA = "deploy/local/curadoria/"
 FORA_DO_ARTEFATO = [
     "deploy/local/salvaguardas",
     "cenarios",
-    "minicurso-threat-hunting",
     "docs/BRISA-2026.md",
     "docs/CARTAO-DE-OPERACAO.md",
     "docs/ROADMAP.md",

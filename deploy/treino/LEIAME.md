@@ -24,14 +24,14 @@ uma: na produção, rode-os com `COMPOSE_PROJECT_NAME=hikari`. `backup.sh` e
 
 ## Roteiro
 
-O cenário são dois pacotes de `minicurso-threat-hunting/cenario/saida/`, gerados
-por `cenario/empacotar.py` e fora do Git: `minicurso-aurora.zip`, os três casos
+O cenário são dois pacotes de desafios: `minicurso-aurora.zip`, os três casos
 (impressão `e08347dafed5281f`), e `minicurso-ponte.zip`, a Ponte para a Arena no
-formato do QRadar (impressão `669fcfe0a4371246`). São os mesmos publicados em
-sidneibarbieri.github.io/hikari/minicurso. Copie os dois para o servidor antes de subir,
-como o usuário dono do repositório.
+formato do QRadar (impressão `669fcfe0a4371246`). Vêm do minicurso, que tem
+repositório próprio, e são os publicados em sidneibarbieri.github.io/hikari/minicurso.
+Copie os dois para `deploy/treino/cenarios/`, ou aponte `HIKARI_TREINO_CENARIOS`
+para a pasta em que estão, antes de subir.
 
-No servidor, com o DNS de `treino.hikari.seg.br` apontando para ele (o Docker
+No servidor, com o DNS de `treino.<domínio da prova>` apontando para ele (o Docker
 pede `sudo`):
 
 ```bash

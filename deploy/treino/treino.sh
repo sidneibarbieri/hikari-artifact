@@ -21,9 +21,14 @@ PASTA=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 LOCAL=$(cd "$PASTA/../local" && pwd)
 PROJETO=hikaritreino
 PROJETO_DA_PROVA=hikari
+source "$LOCAL/lib/modelos.sh"
 PORTA=${HIKARI_TREINO_PORTA:-8100}
-DOMINIO=${HIKARI_TREINO_DOMINIO:-treino.hikari.seg.br}
-CENARIOS="$PASTA/../../minicurso-threat-hunting/cenario/saida"
+DOMINIO_DA_PROVA=$(dominio_da_prova)
+DOMINIO=${HIKARI_TREINO_DOMINIO:-treino.$DOMINIO_DA_PROVA}
+NOME_DO_TREINO=${HIKARI_TREINO_NOME:-Treino Hikari}
+# Os pacotes de desafios do treino são da instalação: ficam numa pasta que o
+# operador escolhe, fora do repositório.
+CENARIOS=${HIKARI_TREINO_CENARIOS:-$PASTA/cenarios}
 PACOTE="$CENARIOS/minicurso-aurora.zip"
 # A Ponte para a Arena treina os mesmos gestos no formato de registro da competição.
 PACOTE_DA_PONTE="$CENARIOS/minicurso-ponte.zip"
@@ -94,7 +99,7 @@ subir() {
   hikari_compose up -d --build
   esperar_plataforma
   garantir_isolamento
-  export CTF_NAME="Minicurso Threat Hunting na Prática" USER_MODE=teams ADMIN_EMAIL=admin@treino.hikari.seg.br
+  export CTF_NAME="$NOME_DO_TREINO" USER_MODE=teams ADMIN_EMAIL="admin@$DOMINIO"
   for passo in setup_ctfd ensure_admin apply_theme apply_branding configure_siem import_siem_dashboards; do
     garantir_isolamento
     bash "$LOCAL/scripts/$passo.sh" | tail -1
@@ -149,12 +154,12 @@ recarregar_nginx() {
 publicar() {
   if [[ ! -s /etc/letsencrypt/live/$DOMINIO/fullchain.pem ]]; then
     sudo mkdir -p /var/www/certbot
-    sudo cp "$PASTA/nginx-treino-http.conf" "$SITE_DO_TREINO"
+    preencher_modelo "$PASTA/nginx-treino-http.conf" DOMINIO | sudo tee "$SITE_DO_TREINO" >/dev/null
     recarregar_nginx
     sudo certbot certonly --webroot -w /var/www/certbot -d "$DOMINIO" --non-interactive --agree-tos \
       --register-unsafely-without-email
   fi
-  sudo cp "$PASTA/nginx-treino.conf" "$SITE_DO_TREINO"
+  preencher_modelo "$PASTA/nginx-treino.conf" DOMINIO PORTA | sudo tee "$SITE_DO_TREINO" >/dev/null
   recarregar_nginx
   echo "publicado: https://$DOMINIO -> $(curl -s -o /dev/null -w '%{http_code}' "https://$DOMINIO/login")"
 }
@@ -193,7 +198,7 @@ atualizar() {
 despublicar() {
   sudo rm -f "$SITE_DO_TREINO"
   recarregar_nginx
-  echo "https://$DOMINIO fora do ar; https://hikari.seg.br -> $(curl -s -o /dev/null -w '%{http_code}' https://hikari.seg.br/)"
+  echo "https://$DOMINIO fora do ar; https://$DOMINIO_DA_PROVA -> $(curl -s -o /dev/null -w '%{http_code}' "https://$DOMINIO_DA_PROVA/")"
 }
 
 case "${1:-}" in

@@ -83,6 +83,31 @@ exigir([duracao(360), duracao(45), duracao(90), duracao(0)] == ["6 horas", "45 m
        "a duração diz a unidade certa")
 exigir(recusa("Maria") and recusa("h4ck3r 1337") and recusa("<b>Ana</b> Souza"),
        "apelido, dígitos e marcação não passam como nome")
+
+import os
+from CTFd.plugins.hikari_plugin.hikari_certificates.documento import gerar_pdf
+from CTFd.plugins.hikari_plugin.hikari_certificates.dto import Certificado
+from CTFd.plugins.hikari_plugin.hikari_certificates.service import emissor_desta_instalacao
+from CTFd.plugins.hikari_plugin.settings import settings
+
+endereco = "https://prova.exemplo.org/hikari/certificado/verificar/ABC123"
+os.environ.pop("HIKARI_CERTIFICATE_ISSUER", None)
+os.environ.pop("HIKARI_CERTIFICATE_INSTITUTION", None)
+settings.cache_clear()
+padrao = emissor_desta_instalacao(endereco)
+exigir(padrao.endereco == "prova.exemplo.org", "o endereço de conferência é o domínio em que a instalação responde")
+exigir(padrao.nome and not padrao.instituicao, "sem configuração, emite a organização do evento, sem instituição")
+os.environ["HIKARI_CERTIFICATE_ISSUER"] = "Organização Exemplo"
+os.environ["HIKARI_CERTIFICATE_INSTITUTION"] = "Instituto Exemplo"
+settings.cache_clear()
+configurado = emissor_desta_instalacao(endereco)
+exigir((configurado.nome, configurado.instituicao) == ("Organização Exemplo", "Instituto Exemplo"),
+       "quem assina vem da configuração da instalação")
+documento = gerar_pdf(Certificado(codigo="ABC123", nome_completo="Maria da Silva", equipe="Equipe",
+                                  evento="Prova", data="15/10/2026", duracao="6 horas",
+                                  emitido_em="16/10/2026"), configurado, endereco)
+exigir(documento.startswith(b"%PDF-"), "o PDF sai com o emissor da instalação")
+settings.cache_clear()
 PY
 
 curl -sS -c "$admin_jar" -b "$admin_jar" -o "$pagina" "$CTFD_URL/login"

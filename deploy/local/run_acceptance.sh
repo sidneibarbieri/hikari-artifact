@@ -75,6 +75,7 @@ steps=(
   "tests/verify_lesson_mode.sh|commented solution costs the challenge and opens only when the run allows"
   "tests/verify_study_after_end.sh|after the end, challenges and solutions stay reachable without scoring"
   "tests/verify_certificate.sh|participation certificate only after the end, with activity and questionnaire"
+  "tests/verify_instance_templates.sh|installation values come from configuration, never from the code"
   "tests/verify_tiebreak.sh|tied teams rank the same on the live board, the podium and the official scoreboard"
   "tests/verify_solution_catalog.sh|admins read every commented solution on one page"
   "tests/verify_answer_feedback.sh|answer messages and guide rules match the platform"

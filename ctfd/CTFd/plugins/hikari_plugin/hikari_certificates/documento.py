@@ -22,7 +22,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 
-from .dto import Certificado
+from .dto import Certificado, Emissor
 
 FONTES = Path(__file__).parent / "fontes"
 EMBLEMA = Path(__file__).resolve().parents[3] / "themes" / "hikari-theme" / "static" / "img" / "hikari-emblem.png"
@@ -39,8 +39,6 @@ OURO_CLARO = HexColor("#D9C39A")
 
 MESES = ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro",
          "outubro", "novembro", "dezembro")
-EMISSOR = "Time Hikari"
-INSTITUICAO = "Instituto Tecnológico de Aeronáutica"
 
 
 def registrar_fontes() -> None:
@@ -121,7 +119,7 @@ def corpo(tela: Canvas, certificado: Certificado) -> None:
     paragrafo.drawOn(tela, CENTRO - LARGURA_DO_TEXTO / 2, ALTURA - 110 * mm - altura)
 
 
-def emissor(tela: Canvas) -> None:
+def assinatura(tela: Canvas, emissor: Emissor) -> None:
     esquerda = MARGEM + 14 * mm
     base = MARGEM + 17 * mm
     tela.setStrokeColor(OURO)
@@ -129,11 +127,12 @@ def emissor(tela: Canvas) -> None:
     tela.line(esquerda, base + 13 * mm, esquerda + 62 * mm, base + 13 * mm)
     tela.setFillColor(TINTA)
     tela.setFont("TextoForte", 10.5)
-    tela.drawString(esquerda, base + 8 * mm, EMISSOR)
+    tela.drawString(esquerda, base + 8 * mm, emissor.nome)
     tela.setFillColor(TINTA_SUAVE)
     tela.setFont("Texto", 8.5)
-    tela.drawString(esquerda, base + 3.5 * mm, INSTITUICAO)
-    tela.drawString(esquerda, base - 1 * mm, "hikari.seg.br")
+    linhas = [linha for linha in (emissor.instituicao, emissor.endereco) if linha]
+    for ordem, linha in enumerate(linhas):
+        tela.drawString(esquerda, base + (3.5 - 4.5 * ordem) * mm, linha)
 
 
 def codigo_qr(tela: Canvas, url: str, lado: float, x: float, y: float) -> None:
@@ -161,7 +160,7 @@ def verificacao(tela: Canvas, certificado: Certificado, url: str) -> None:
     tela.drawRightString(texto, base - 1 * mm, endereco_curto(url))
 
 
-def gerar_pdf(certificado: Certificado, url_de_verificacao: str) -> bytes:
+def gerar_pdf(certificado: Certificado, emissor: Emissor, url_de_verificacao: str) -> bytes:
     registrar_fontes()
     saida = BytesIO()
     tela = Canvas(saida, pagesize=(LARGURA, ALTURA))
@@ -172,7 +171,7 @@ def gerar_pdf(certificado: Certificado, url_de_verificacao: str) -> bytes:
     cabecalho(tela)
     nome_do_participante(tela, certificado.nome_completo)
     corpo(tela, certificado)
-    emissor(tela)
+    assinatura(tela, emissor)
     verificacao(tela, certificado, url_de_verificacao)
     tela.showPage()
     tela.save()

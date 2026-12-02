@@ -4,6 +4,7 @@
 import secrets
 from datetime import datetime
 from typing import Optional
+from urllib.parse import urlsplit
 
 from CTFd.models import Teams, db
 
@@ -13,7 +14,9 @@ from CTFd.plugins.hikari_plugin.hikari_competitions.timezone import format_sched
 from CTFd.plugins.hikari_plugin.hikari_competitions.window import run_on_display
 from CTFd.plugins.hikari_plugin.hikari_feedback.models import FeedbackResponse
 
-from .dto import Certificado, NomeCompleto, SituacaoDoParticipante
+from CTFd.plugins.hikari_plugin.settings import settings
+
+from .dto import Certificado, Emissor, NomeCompleto, SituacaoDoParticipante
 from .models import ParticipationCertificate
 
 # Abrir um desafio, responder ou buscar no SIEM é atuar na prova. Entrar na conta
@@ -101,3 +104,11 @@ def para_exibir(registro: ParticipationCertificate) -> Certificado:
         data=format_schedule_time(registro.held_on).split(" ")[0],
         duracao=duracao(registro.duration_minutes),
         emitido_em=format_schedule_time(registro.issued_at).split(" ")[0])
+
+
+def emissor_desta_instalacao(url_de_verificacao: str) -> Emissor:
+    """Quem assina, pela configuração; onde conferir, pelo endereço em que a instalação responde."""
+    configuracao = settings()
+    return Emissor(nome=configuracao.certificate_issuer,
+                   instituicao=configuracao.certificate_institution,
+                   endereco=urlsplit(url_de_verificacao).netloc)

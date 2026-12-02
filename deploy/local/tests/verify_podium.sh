@@ -89,10 +89,10 @@ def destaques_de(**entradas):
     return {d.chave: d for d in montar_podio(disputa, "finished", EntradasDosDestaques(**entradas)).destaques}
 
 
-pessoas = [pessoa(1, "Ana", 600), pessoa(2, "Bruno", 600), pessoa(3, "Caio", 0)]
+pessoas = [pessoa(1, "Ana", 600), pessoa(2, "Davi", 600), pessoa(3, "Caio", 0)]
 completos = destaques_de(
     competidores=pessoas, equipe_de={101: "Alfa", 102: "Beta"},
-    primeiros_acertos=[contagem("Bruno", 4, "Beta"), contagem("Ana", 2)],
+    primeiros_acertos=[contagem("Davi", 4, "Beta"), contagem("Ana", 2)],
     precisao_das_equipes=[TeamPrecision(name="Alfa", solved=10, first_try=8),
                           TeamPrecision(name="Beta", solved=8, first_try=3),
                           TeamPrecision(name="Delta", solved=2, first_try=2)],
@@ -102,9 +102,9 @@ exigir(list(completos) == ["artilharia", "primeiro", "mira", "fase"],
 exigir(all(d.chave != "persistencia" for d in completos.values()), "nenhum destaque premia tentativa e erro")
 exigir(all(d.criterio for d in completos.values()), "todo destaque diz na tela o critério que o define")
 exigir(completos["artilharia"].nome == "Ana" and completos["artilharia"].equipe == "Alfa"
-       and "Bruno" in completos["artilharia"].nota,
+       and "Davi" in completos["artilharia"].nota,
        "empate individual em pontos é dito, com o critério de desempate")
-exigir(completos["primeiro"].nome == "Bruno" and completos["primeiro"].valor == "4 desafios resolvidos primeiro",
+exigir(completos["primeiro"].nome == "Davi" and completos["primeiro"].valor == "4 desafios resolvidos primeiro",
        "quem mais resolveu primeiro é nomeado com a contagem")
 exigir(completos["mira"].nome == "Alfa" and completos["mira"].valor == "80% na primeira resposta (8 de 10 desafios)",
        "a precisão é a equipe com maior proporção de desafios resolvidos na primeira resposta")
@@ -114,8 +114,8 @@ exigir(completos["fase"].nome == "Beta" and completos["fase"].valor == "3 fases 
 poucos = destaques_de(precisao_das_equipes=[TeamPrecision(name="Delta", solved=2, first_try=2)])
 exigir("mira" not in poucos, "equipe com poucos desafios não ganha a precisão por acaso")
 
-dividido = destaques_de(primeiros_acertos=[contagem("Ana", 3), contagem("Bruno", 3)])
-exigir(dividido["primeiro"].nome == "Ana e Bruno" and "dividida" in dividido["primeiro"].nota,
+dividido = destaques_de(primeiros_acertos=[contagem("Ana", 3), contagem("Davi", 3)])
+exigir(dividido["primeiro"].nome == "Ana e Davi" and "dividida" in dividido["primeiro"].nota,
        "primeiros acertos empatados dividem a marca, sem desempate inventado")
 
 ninguem = montar_podio(placar(equipe(1, "Alfa", 0)), "finished").destaques
