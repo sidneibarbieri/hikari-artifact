@@ -1,0 +1,488 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div id="team-edit-modal" class="modal fade">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-action text-center w-100">Editar equipe</h2>
+          <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="modal" aria-label="Fechar">
+          </button>
+        </div>
+
+        <div class="modal-body clearfix" x-data="TeamEditModal">
+          {% with form = Forms.teams.TeamSettingsForm(obj=team) %}
+            {% from "macros/forms.html" import render_extra_fields %}
+            <form id="team-info-form" method="POST" @submit.prevent="updateProfile()">
+
+              <div class="mb-2">
+                {{ form.name.label(class="form-label") }}
+                {{ form.name(class="form-control") }}
+                <small class="form-text text-muted">
+                  {{ form.name.description }}
+                </small>
+              </div>
+
+              <p class="hikari-muted mb-3">
+                Novos integrantes entram por solicitação aprovada pelo capitão.
+              </p>
+
+              <div class="mb-2">
+                {{ form.website.label(class="form-label") }}
+                {{ form.website(class="form-control") }}
+                <small class="form-text text-muted">
+                  {{ form.website.description }}
+                </small>
+              </div>
+
+              <div class="mb-2">
+                {{ form.affiliation.label(class="form-label") }}
+                {{ form.affiliation(class="form-control") }}
+                <small class="form-text text-muted">
+                  {{ form.affiliation.description }}
+                </small>
+              </div>
+
+              <div class="mb-2">
+                {{ form.country.label(class="form-label") }}
+                {{ form.country(class="form-select") }}
+                <small class="form-text text-muted">
+                  {{ form.country.description }}
+                </small>
+              </div>
+
+              <hr>
+
+              {{ render_extra_fields(form.extra) }}
+
+              <div id="results">
+                <div
+                    class="alert alert-success alert-dismissible submit-row"
+                    role="alert" x-cloak="success" x-show="success"
+                >
+                  <strong>Sucesso!</strong>
+                  O perfil da equipe foi atualizado.
+                  <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="alert" aria-label="Fechar">
+                  </button>
+                </div>
+
+                <template x-for="(msg, idx) in errors" :key="idx">
+                  <div class="alert alert-danger alert-dismissible" role="alert">
+                    <span class="sr-only">Erro:</span>
+                    <span x-text="msg"></span>
+
+                    <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="alert" aria-label="Fechar">
+                    </button>
+                  </div>
+                </template>
+              </div>
+
+              {{ form.submit(class="btn btn-primary float-end px-4 modal-action") }}
+            </form>
+          {% endwith %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="team-captain-modal" x-data="TeamCaptainModal" class="modal fade">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-action text-center w-100">Escolher capitão</h2>
+          <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="modal" aria-label="Fechar">
+          </button>
+        </div>
+        <div class="modal-body clearfix">
+          {% with form = Forms.teams.TeamCaptainForm(captain_id=team.captain_id) %}
+            <form id="team-captain-form" method="POST" @submit.prevent="updateCaptain()">
+              <div class="mb-3">
+                {{ form.captain_id.label(class="form-label") }}
+                {% for member in team.members %}
+                  {# Adiciona membros às opções do select #}
+                  {% set _ = form.captain_id.choices.append((member.id, member.name)) %}
+                {% endfor %}
+                {{ form.captain_id(class="form-select mb-2") }}
+              </div>
+              <div id="results">
+                <div
+                    class="alert alert-success alert-dismissible submit-row"
+                    role="alert"
+                    x-cloak="success"
+                    x-show="success"
+                >
+                  <strong>Sucesso!</strong>
+                  Os direitos de capitão foram transferidos.
+                  <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="alert" aria-label="Fechar">
+                  </button>
+                </div>
+                <template x-for="(msg, idx) in errors" :key="idx">
+                  <div class="alert alert-danger alert-dismissible" role="alert">
+                    <span class="sr-only">Erro:</span>
+                    <span x-text="msg"></span>
+                    <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="alert" aria-label="Fechar">
+                    </button>
+                  </div>
+                </template>
+              </div>
+              {{ form.submit(class="btn btn-primary float-end px-4 modal-action") }}
+            </form>
+          {% endwith %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="team-invite-modal" x-data="TeamInviteModal" class="modal fade">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-action text-center w-100">Convidar usuários</h2>
+          <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="modal" aria-label="Fechar">
+          </button>
+        </div>
+        <div class="modal-body clearfix">
+          {% with form = Forms.teams.TeamInviteForm() %}
+            <form method="POST">
+              <div class="mb-3">
+                <b>{{ form.link.label(class="form-label") }}</b>
+
+                <div class="input-group mb-3">
+                  {{ form.link(id="team-invite-link", class="form-control", **{"x-ref": "link", "x-bind:value": "$store.inviteToken"}) }}
+
+                  <button class="btn btn-outline-secondary px-3" type="button" @click="copy()">
+                    <i class="fas fa-clipboard"></i>
+                  </button>
+                </div>
+
+                <small class="form-text text-muted">
+                  Compartilhe este link com os membros da sua equipe para que eles possam entrar.
+                </small>
+                <small class="form-text text-muted">
+                  Os links de convite são reutilizáveis e expiram após 1 dia.
+                </small>
+              </div>
+            </form>
+          {% endwith %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="team-disband-modal" x-data="TeamDisbandModal" class="modal fade">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-action text-center w-100">Dissolver equipe</h2>
+          <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="modal" aria-label="Fechar">
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">Tem certeza de que deseja dissolver sua equipe?</p>
+
+          <div class="mt-3">
+            <template x-for="(msg, idx) in errors" :key="idx">
+              <div class="alert alert-danger" role="alert">
+                <span class="sr-only">Erro:</span>
+                <span x-text="msg"></span>
+              </div>
+            </template>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Não</button>
+          <button type="button" class="btn btn-primary" @click="disbandTeam()" :disabled="errors.length > 0">Sim</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="jumbotron">
+    <div class="container">
+      <h1 id="team-id" team-id="{{ team.id }}">{{ team.name }}</h1>
+      {% if team.oauth_id %}
+        <a href="https://majorleaguecyber.org/t/{{ team.name }}">
+          <h3><span class="badge bg-primary">Oficial</span></h3>
+        </a>
+      {% endif %}
+
+      {% if team.affiliation %}
+        <h3 class="d-inline-block">
+          <span class="badge bg-primary">{{ team.affiliation }}</span>
+        </h3>
+      {% endif %}
+
+      {% if team.country %}
+        <h3 class="d-inline-block">
+          <span class="badge bg-primary">
+            <i class="flag-{{ team.country.lower() }}"></i>
+            {{ lookup_country_code(team.country) }}
+          </span>
+        </h3>
+      {% endif %}
+
+      {% if team.bracket_id %}
+        <div class="pt-2">
+          <h2>
+            <span class="badge text-bg-light">
+              {{ team.bracket.name }}
+            </span>
+          </h2>
+        </div>
+      {% endif %}
+
+      {% for field in team.fields %}
+        <h3 class="d-block">
+          {{ field.name }}: {{ field.value }}
+        </h3>
+      {% endfor %}
+
+      <h2 id="team-place" class="text-center">
+        {# Oculta a posição da equipe quando os scores estão escondidos. #}
+        {% if scores_visible() %}
+          {% if place %}
+            {{ place }}
+            <small>º lugar</small>
+          {% endif %}
+        {% endif %}
+      </h2>
+
+      <h2 id="team-score" class="text-center">
+        {% if score %}
+          {{ score }}
+          <small>pontos</small>
+        {% endif %}
+      </h2>
+
+      <div x-data="CaptainMenu">
+        <a class="edit-team text-white" @click="editTeam()">
+          <i
+              class="cursor-pointer fas fa-cogs fa-2x px-2 pt-3"
+              data-bs-toggle="tooltip" data-bs-placement="top"
+              title="Editar equipe"
+          ></i>
+        </a>
+        <a class="edit-captain text-white" @click="chooseCaptain()">
+          <i
+              class="cursor-pointer fas fa-user-tag fa-2x px-2 pt-3"
+              data-bs-toggle="tooltip" data-bs-placement="top"
+              title="Escolher capitão"
+          ></i>
+        </a>
+
+        <a class="invite-members text-white" @click="inviteMembers()">
+          <i
+              class="cursor-pointer fas fa-ticket-alt fa-2x px-2 pt-3"
+              data-bs-toggle="tooltip" data-bs-placement="top"
+              title="Convidar usuários"
+          ></i>
+        </a>
+        <a class="disband-team text-white" @click="disbandTeam()">
+          <i
+              class="cursor-pointer fas fa-trash-alt fa-2x px-2 pt-3"
+              data-bs-toggle="tooltip" data-bs-placement="top"
+              title="Dissolver equipe"
+          ></i>
+        </a>
+      </div>
+
+      {% if user.id == team.captain_id %}
+      <div class="hikari-team-captain-actions">
+        <a class="hikari-action hikari-action-secondary" href="{{ url_for('hikariplugin.hikari_team_requests') }}">Solicitações de entrada</a>
+      </div>
+      {% endif %}
+
+      <div class="pt-3">{% if team.website and (team.website.startswith('http://') or team.website.startswith('https://')) %}
+          <a href="{{ team.website }}" target="_blank" style="color: inherit;" rel="noopener">
+            <i
+                class="fas fa-external-link-alt fa-2x px-2 pt-2"
+                data-toggle="tooltip" data-placement="top"
+                title="{{ team.website }}"
+            ></i>
+          </a>
+        {% endif %}
+        </div>
+      </div>
+
+  </div>
+
+  <div class="container">
+    {% include "components/errors.html" %}
+
+    <br>
+
+    <div class="row min-vh-25">
+      <div class="col-md-12">
+        <h3>Membros</h3>
+        <table class="table table-striped align-middle">
+          <thead>
+          <tr>
+            <th>Usuário</th>
+            <th>Pontuação</th>
+          </tr>
+          </thead>
+          <tbody>
+
+          {% for member in team.members %}
+            <tr>
+              <td>
+                <a href="{{ url_for('users.public', user_id=member.id) }}">
+                  {{ member.name }}
+                </a>
+                {% if member.bracket_id %}
+                  <span class="badge bg-secondary ms-2">{{ member.bracket.name }}</span>
+                {% endif %}
+                {% if team.captain_id == member.id %}
+                  <span class="badge bg-primary ms-2">Capitão</span>
+                {% endif %}
+              </td>
+              <td>{{ member.score }}</td>
+            </tr>
+          {% endfor %}
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {% if solves or awards %}
+      {% if awards %}
+        <div class="row">
+          <div class="col-md-12">
+            <h3>Prêmios</h3>
+          </div>
+
+          {% for award in awards %}
+            <div class="col-md-3 col-sm-6">
+              <p class="text-center">
+                <i class="award-icon award-{{ award.icon }} fa-2x"></i>
+                <br>
+                <strong>{{ award.name }}</strong>
+              </p>
+              {% if award.category %}<p class="text-center">{{ award.category }}</p>{% endif %}
+              {% if award.description %}<p class="text-center">{{ award.description }}</p>{% endif %}
+              <p class="text-center">{{ award.value }}</p>
+            </div>
+          {% endfor %}
+
+        </div>
+
+        <br>
+      {% endif %}
+
+      <div class="row">
+        <div class="col-md-12">
+          <h3>Soluções</h3>
+          <table class="table table-striped align-middle">
+            <thead>
+            <tr>
+              <th>Desafio</th>
+              <th class="d-none d-md-block d-lg-block">Categoria</th>
+              <th>Pontuação</th>
+              <th>Hora</th>
+            </tr>
+            </thead>
+            <tbody>
+
+            {% for solve in solves %}
+              <tr>
+                <td>
+                  <a href="{{ url_for('challenges.listing') }}#{{ solve.challenge.name }}-{{ solve.challenge.id }}">
+                    {{ solve.challenge.name }}
+                  </a>
+                </td>
+                <td class="d-none d-md-block d-lg-block">{{ solve.challenge.category }}</td>
+                <td>{{ solve.challenge.value }}</td>
+                <td class="solve-time">
+                  <span data-time="{{ solve.date | isoformat }}">{{ solve.date }}</span>
+                </td>
+              </tr>
+            {% endfor %}
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="clearfix"></div>
+
+      <div class="row" x-data="TeamGraphs">
+        <div class="col-md-6 d-none d-md-block d-lg-block py-4">
+          <div class="progress">
+            <div
+              class="progress-bar"
+              role="progressbar"
+              :style="{ width: `${getSolvePercentage()}%`, 'background-color': 'rgb(0, 209, 64)' }"
+            >
+            </div>
+            <div
+              class="progress-bar"
+              role="progressbar"
+              :style="{ width: `${getFailPercentage()}%`, 'background-color': 'rgb(207, 38, 0)' }"
+            >
+            </div>
+          </div>
+          <div class="ps-2 float-start">
+            <svg height="16" width="16">
+              <circle cx="8" cy="8" r="5" fill="rgb(0, 209, 64)" />
+            </svg>
+            <small x-text="`Acertos (${getSolvePercentage()}%)`"></small>
+          </div>
+          <div class="ps-2 float-start">
+            <svg height="16" width="16">
+              <circle cx="8" cy="8" r="5" fill="rgb(207, 38, 0)" />
+            </svg>
+            <small x-text="`Erros (${getFailPercentage()}%)`"></small>
+          </div>
+        </div>
+        <div class="col-md-6 d-none d-md-block d-lg-block py-4">
+          <div class="progress">
+            <template x-for="category in getCategoryBreakdown()" :key="category.name">
+              <div
+                class="progress-bar"
+                role="progressbar"
+                :style="{ width: `${category.percent}%`, 'background-color': category.color }"
+              >
+              </div>
+            </template>
+          </div>
+          <template x-for="category in getCategoryBreakdown()" :key="category.name">
+            <div class="ps-2 float-start">
+              <svg height="16" width="16">
+                <circle cx="8" cy="8" r="5" :fill="category.color" />
+              </svg>
+              <small x-text="`${category.name} (${category.percent}%)`"></small>
+            </div>
+          </template>
+        </div>
+
+        <br class="clearfix">
+
+        <div class="col-md-12 d-none d-md-block d-lg-block">
+          <div id="score-graph" x-ref="scoregraph" class="w-100 d-flex align-items-center">
+            <div class="text-center w-100">
+              <i class="fas fa-circle-notch fa-spin fa-3x fa-fw spinner"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <p class="hikari-vazio">Nenhuma solução ainda. Os acertos aparecem aqui, com a pontuação ao longo da prova.</p>
+    {% endif %}
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script>
+      window.stats_data = {{ {
+        'type': 'team',
+        'id': team.id,
+        'name': team.name,
+        'account_id': 'me',
+      } | tojson }};
+
+      window.team_captain = {{ (user.id == team.captain_id) | tojson }};
+  </script>
+  {{ Assets.js("assets/js/teams/private.js") }}
+{% endblock %}

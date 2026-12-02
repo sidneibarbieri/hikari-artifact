@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block stylesheets %}
+{{ super() }}
+<link rel="stylesheet" href="/plugins/hikari_plugin/assets/theme.css">
+<link rel="stylesheet" href="/plugins/hikari_plugin/assets/podio.css?v=20260915c">
+<link rel="stylesheet" href="/plugins/hikari_plugin/assets/tela-cheia.css?v=20260916d">
+{% endblock %}
+
+{% macro insignia(nome, classe="") %}
+<svg class="insignia {{ classe }}" aria-hidden="true" focusable="false"><use href="#insignia-{{ nome }}"></use></svg>
+{% endmacro %}
+
+{% macro degrau(equipe, lugar, altura) %}
+<div class="podio-degrau podio-degrau--{{ lugar }}">
+  <div class="podio-quem">
+    {# O troféu é só do campeão; o 2º e o 3º recebem medalha, cada uma no seu metal. #}
+    {{ insignia("trofeu" if lugar == 1 else "medalha", "podio-insignia") }}
+    <div class="podio-nome">{{ equipe.name }}</div>
+    <div class="podio-pontos">{{ equipe.score | milhar }}<span>pts</span></div>
+    <div class="podio-acertos">{{ equipe.solves }} de {{ board.published_challenges }} desafios</div>
+  </div>
+  <div class="podio-bloco" style="height: {{ altura }}px">
+    <span>{{ lugar }}º</span>
+  </div>
+</div>
+{% endmacro %}
+
+{% block content %}
+{% set equipes = board.team_standings | selectattr("score", "gt", 0) | list %}
+<main class="podio{% if not podio.anuncio.final %} podio--provisorio{% endif %}">
+{% include "hikari-insignias.html" %}
+
+  <header class="podio-cabecalho">
+    <div class="podio-acoes">
+      <a href="{{ url_for('hikariplugin.hikari_live') }}">Voltar ao placar ao vivo</a>
+      <button type="button" class="tela-cheia-botao" data-tela-cheia aria-pressed="false">Tela cheia</button>
+    </div>
+    <p class="hikari-eyebrow">{{ podio.anuncio.rotulo if podio.anuncio.final else "Cerimônia do pódio" }}</p>
+    {% set nome = (hikari_window.name if hikari_window else "Competição").split(" — ", 1) %}
+    <h1>{{ nome[0] }}</h1>
+    {% if nome | length > 1 %}<p class="podio-subtitulo">{{ nome[1] }}</p>{% endif %}
+    <p class="podio-resumo">
+      {{ board.active_teams }} equipes · {{ board.active_users }} competidores ·
+      {{ board.solved_challenges }} de {{ board.published_challenges }} desafios resolvidos
+    </p>
+  </header>
+
+  {% if not podio.anuncio.final %}
+  {# A cerimônia é o momento do anúncio. Antes do encerramento, a disputa se
+     acompanha no placar ao vivo, onde o pódio aparece como provisório. #}
+  <section class="podio-espera" aria-label="Pódio ainda não revelado">
+    <p>O pódio é revelado no encerramento{% if hikari_window and hikari_window.ends_at_label %}, em {{ hikari_window.ends_at_label }}{% endif %}.</p>
+    <a class="hikari-action hikari-action-primary" href="{{ url_for('hikariplugin.hikari_live') }}">Acompanhar o pódio provisório no placar ao vivo</a>
+  </section>
+  {% else %}
+  {% set degraus = podio.degraus %}
+  {% if degraus | length == 3 %}
+  <section class="podio-palco" aria-label="Pódio das equipes">
+    {{ degrau(degraus[1], 2, 132) }}
+    {{ degrau(degraus[0], 1, 196) }}
+    {{ degrau(degraus[2], 3, 96) }}
+  </section>
+  {% elif degraus %}
+  <section class="podio-palco podio-palco--curto" aria-label="Classificação">
+    {% for equipe in degraus %}{{ degrau(equipe, loop.index, 196 - (loop.index0 * 50)) }}{% endfor %}
+  </section>
+  {% elif podio.anuncio.mostra_classificacao %}
+  <p class="podio-margem">Nenhuma equipe pontuou ainda.</p>
+  {% endif %}
+
+  {% if podio.desfecho %}
+  <p class="podio-margem">{{ podio.desfecho }}</p>
+  {% endif %}
+
+  {% if podio.destaques %}
+  <section class="podio-destaques" aria-label="Destaques da competição">
+    {% for destaque in podio.destaques %}
+    <article class="podio-destaque">
+      {{ insignia(destaque.chave, "podio-destaque-insignia") }}
+      <p class="hikari-eyebrow">{{ destaque.titulo }}</p>
+      <p class="podio-destaque-nome">{{ destaque.nome }}</p>
+      {% if destaque.equipe %}<p class="podio-destaque-equipe">{{ destaque.equipe }}</p>{% endif %}
+      <p class="podio-destaque-valor">{{ destaque.valor }}</p>
+      <p class="podio-destaque-criterio">{{ destaque.criterio }}</p>
+      {% if destaque.nota %}<p class="podio-destaque-nota">{{ destaque.nota }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if podio.anuncio.mostra_classificacao and equipes %}
+  <section class="podio-colunas">
+    <article class="podio-painel">
+      <header>
+        <h2>Classificação das equipes</h2>
+        <span>pontos, já descontadas as dicas</span>
+      </header>
+      <ol class="podio-lista">
+        {% for equipe in equipes %}
+        <li{% if loop.index <= 3 %} class="podio-lista--destaque"{% endif %}>
+          <span class="podio-lista-pos">{{ loop.index }}</span>
+          <span class="podio-lista-nome">{{ equipe.name }}</span>
+          <span class="podio-lista-acertos">{{ equipe.solves }} desafios</span>
+          <span class="podio-lista-pontos">{{ equipe.score | milhar }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+    </article>
+
+    <article class="podio-painel">
+      <header>
+        <h2>Maiores contribuições</h2>
+        <span>pontuação individual dentro da equipe</span>
+      </header>
+      <ol class="podio-lista">
+        {% for pessoa in (board.individual_standings | selectattr("score", "gt", 0) | list)[:5] %}
+        <li{% if loop.index <= 3 %} class="podio-lista--destaque"{% endif %}>
+          <span class="podio-lista-pos">{{ loop.index }}</span>
+          <span class="podio-lista-nome">{{ pessoa.name }}</span>
+          <span class="podio-lista-acertos">{{ pessoa.solves }} desafios</span>
+          <span class="podio-lista-pontos">{{ pessoa.score | milhar }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+    </article>
+  </section>
+  {% endif %}
+
+  {% endif %}
+
+  <footer class="podio-rodape">
+    <span>{{ marca }} &middot; {{ slogan }}</span>
+    <span>Horários no fuso de Brasília</span>
+  </footer>
+</main>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="/plugins/hikari_plugin/assets/tela-cheia.js?v=20260915c"></script>
+{% endblock %}

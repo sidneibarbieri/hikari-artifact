@@ -1,0 +1,94 @@
+{% extends "admin/base.html" %}
+
+{% block stylesheets %}
+{{ super() }}
+<link rel="stylesheet" href="/plugins/hikari_plugin/assets/theme.css">
+{% endblock %}
+
+{# Crases marcam campo, valor ou busca a digitar. O texto é escapado como sempre;
+   só a marcação vira <code>. #}
+{% macro com_trechos(texto) -%}
+  {%- for parte in texto.split('`') -%}
+    {%- if loop.index is even %}<code>{{ parte }}</code>{% else %}{{ parte }}{% endif -%}
+  {%- endfor -%}
+{%- endmacro %}
+
+{% block content %}
+<main class="hikari-competition-admin hikari-solucoes">
+  <header class="hikari-admin-header">
+    <div>
+      <h1>Soluções comentadas</h1>
+      <p>A resposta, o caminho até ela e o que o caso ensina, para cada desafio desta instalação.
+        Esta página é só de quem administra.</p>
+    </div>
+    <button type="button" class="btn btn-outline-secondary" data-alternar-todas>Abrir todas</button>
+  </header>
+
+  <section class="hikari-admin-note">
+    <h2>Quem vê o quê</h2>
+    <p>Administradores veem tudo aqui, a qualquer momento. O competidor só vê a solução de um desafio
+      dentro do próprio desafio, e só depois do encerramento da execução; abrir antes de resolver
+      faz o desafio deixar de pontuar para a equipe. As contagens de acerto consideram apenas contas
+      de competidor visíveis.</p>
+  </section>
+
+  <section class="hikari-solucoes-resumo" aria-label="Resumo">
+    <div><strong>{{ catalogo.total }}</strong><span>desafios visíveis</span></div>
+    <div><strong>{{ catalogo.total - catalogo.without_lesson | length }}</strong><span>com solução comentada</span></div>
+    <div><strong>{{ catalogo.never_solved }}</strong><span>ainda sem acerto</span></div>
+  </section>
+
+  {% if catalogo.without_lesson %}
+  <p class="alert alert-warning">Sem solução comentada: {{ catalogo.without_lesson | join(", ") }}.</p>
+  {% endif %}
+
+  <form class="hikari-solucoes-filtro" role="search" onsubmit="return false">
+    <label>Buscar
+      <input class="form-control" type="search" data-busca placeholder="Nome, resposta ou campo">
+    </label>
+    <label>Categoria
+      <select class="form-control" data-categoria>
+        <option value="">Todas</option>
+        {% for categoria in catalogo.categories %}
+        <option>{{ categoria.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </form>
+
+  {% for categoria in catalogo.categories %}
+  <section class="hikari-solucoes-categoria" data-nome-da-categoria="{{ categoria.name }}">
+    <h2>{{ categoria.name }} <small>{{ categoria.entries | length }}</small></h2>
+    {% for entrada in categoria.entries %}
+    <details class="hikari-solucao" id="desafio-{{ entrada.challenge_id }}">
+      <summary>
+        <span class="hikari-solucao-nome">{{ entrada.name }}</span>
+        <span class="hikari-solucao-fatos">
+          {% if entrada.level %}<span>{{ entrada.level }}</span>{% endif %}
+          <span>{{ entrada.points }} pontos</span>
+          <span>{{ entrada.solved_by }} {{ "acerto" if entrada.solved_by == 1 else "acertos" }}</span>
+        </span>
+      </summary>
+      <dl>
+        <dt>{{ "Resposta aceita" if entrada.accepted_answers | length == 1 else "Respostas aceitas" }}</dt>
+        <dd>{% for resposta in entrada.accepted_answers %}<code>{{ resposta }}</code> {% endfor %}</dd>
+        {% if entrada.lesson %}
+        <dt>O raciocínio</dt>
+        <dd class="hikari-solucao-texto">{{ com_trechos(entrada.lesson.how_to_solve) }}</dd>
+        {% if entrada.lesson.worth_knowing %}
+        <dt>O que o caso ensina</dt>
+        <dd class="hikari-solucao-texto">{{ com_trechos(entrada.lesson.worth_knowing) }}</dd>
+        {% endif %}
+        {% endif %}
+      </dl>
+    </details>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="/plugins/hikari_plugin/assets/solucoes.js?v=20260914a"></script>
+{% endblock %}

@@ -1,0 +1,127 @@
+/* O cabeçalho de página: um só desenho para todas as telas.
+ *
+ * A plataforma acumulou dez classes de cabeçalho (as faixas do CTFd e uma por
+ * tela do Hikari), cada uma com margem, fundo e título próprios: o título ia de
+ * 1,3rem na análise científica a 5rem no SIEM, e o espaço abaixo do menu, de
+ * zero a 40px. Aqui fica a regra única. Cada tela mantém só o que é dela, como
+ * a grade que põe botões ao lado do título.
+ *
+ * As telas de exibição (ao vivo, pódio e a abertura da página inicial) seguem
+ * maiores de propósito e não entram nesta lista.
+ */
+
+:root {
+    --hikari-pagina-topo: clamp(1.5rem, 3.5vw, 2.5rem);
+    --hikari-titulo-da-pagina: clamp(1.85rem, 3.2vw, 2.6rem);
+}
+
+.hikari-cabecalho,
+.jumbotron,
+.jbig-header,
+.hikari-page-hero,
+.hikari-challenges-header,
+.hikari-questionnaire-header,
+.siem-header,
+.research-header,
+.classificacao-cabecalho,
+.certificado-cabecalho,
+.hikari-admin-header,
+.hikari-guide > .hikari-section-heading {
+    margin: var(--hikari-pagina-topo) 0 1.75rem;
+    padding: 0 0 1.25rem;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--hikari-border);
+    border-radius: 0;
+    text-align: left;
+}
+
+/* As faixas do CTFd envolvem o título num container próprio, fora do
+   container da página: a linha de baixo acompanha o conteúdo, e não a tela. */
+.jumbotron,
+.jbig-header,
+.hikari-page-hero {
+    margin-bottom: 1.75rem;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+.jumbotron > .container,
+.jbig-header > .container,
+.hikari-page-hero > .container {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--hikari-border);
+}
+
+.hikari-cabecalho h1,
+.jumbotron h1,
+.jbig-header h1,
+.hikari-challenges-header h1,
+.hikari-questionnaire-header h1,
+.siem-header h1,
+.research-header h1,
+.classificacao-cabecalho h1,
+.certificado-cabecalho h1,
+.hikari-admin-header h1,
+.hikari-guide > .hikari-section-heading h1 {
+    margin: 0;
+    color: var(--hikari-text);
+    font-family: var(--hikari-font-display);
+    font-size: var(--hikari-titulo-da-pagina);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-align: left !important;
+}
+
+.hikari-cabecalho .hikari-eyebrow,
+.jumbotron .hikari-eyebrow,
+.hikari-challenges-header .hikari-eyebrow,
+.hikari-questionnaire-header .hikari-eyebrow,
+.siem-header .hikari-eyebrow,
+.research-header .hikari-eyebrow,
+.classificacao-cabecalho .hikari-eyebrow,
+.certificado-cabecalho .hikari-eyebrow,
+.hikari-admin-header .hikari-eyebrow,
+.hikari-guide > .hikari-section-heading .hikari-eyebrow {
+    margin: 0 0 0.45rem;
+}
+
+.hikari-cabecalho > p:not(.hikari-eyebrow),
+.hikari-page-hero-copy,
+.hikari-challenges-header p:not(.hikari-eyebrow),
+.hikari-questionnaire-header > p:not(.hikari-eyebrow),
+.siem-subtitle,
+.research-subtitle,
+.classificacao-cabecalho > p:not(.hikari-eyebrow),
+.certificado-cabecalho > p:not(.hikari-eyebrow),
+.hikari-admin-header p:not(.hikari-eyebrow),
+.hikari-guide > .hikari-section-heading > p:not(.hikari-eyebrow) {
+    max-width: 68ch;
+    margin: 0.6rem 0 0;
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-base);
+    line-height: 1.6;
+}
+
+/* A faixa de horários, quando abre a página, respira como um cabeçalho. */
+.container > .hikari-window:first-child {
+    margin-top: var(--hikari-pagina-topo);
+}
+
+/* Páginas de aviso: acesso negado, página inexistente, falha do servidor. */
+.hikari-aviso {
+    padding-bottom: 3rem;
+}
+.hikari-aviso-texto {
+    max-width: 68ch;
+    margin: 0 0 1rem;
+    color: var(--hikari-text);
+    line-height: 1.6;
+}
+.hikari-aviso-texto--secundario {
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-sm);
+}
+.hikari-aviso .hikari-actions {
+    margin-top: 1.5rem;
+}

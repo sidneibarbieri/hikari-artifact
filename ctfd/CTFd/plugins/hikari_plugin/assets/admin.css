@@ -1,0 +1,1178 @@
+/* Hikari admin theme overrides. */
+
+@import url('fonts.css');
+
+@import url('tokens.css');
+@import url('cabecalho.css');
+@import url('navegacao.css');
+
+/* The administration rules were written against --hk-* names. Alias them onto
+   the canonical tokens so both surfaces share one palette. */
+:root {
+    --hk-bg:             var(--hikari-bg);
+    --hk-surface:        var(--hikari-surface);
+    --hk-surface-2:      var(--hikari-surface-2);
+    --hk-surface-3:      var(--hikari-surface-3);
+    --hk-border:         var(--hikari-border);
+    --hk-border-soft:    var(--hikari-border-soft);
+    --hk-text:           var(--hikari-text);
+    --hk-text-muted:     var(--hikari-text-muted);
+    --hk-text-dim:       var(--hikari-text-dim);
+    --hk-primary:        var(--hikari-primary);
+    --hk-primary-soft:   var(--hikari-primary-soft);
+    --hk-primary-strong: var(--hikari-primary-strong);
+    --hk-on-primary:     var(--hikari-on-primary);
+    --hk-danger:         var(--hikari-danger);
+    --hk-warning:        var(--hikari-warning);
+    --hk-radius:         var(--hikari-radius);
+    --hk-radius-sm:      var(--hikari-radius-sm);
+    --hk-font:           var(--hikari-font);
+    --hk-font-display:   var(--hikari-font-display);
+
+    /* A navbar do Hikari precisa ficar acima do conteúdo para que seus menus
+       escapem dos contextos de overflow do admin, e o Bootstrap coloca os
+       modais em 1050, abaixo dela. O resultado era a navbar pintando por cima
+       de toda caixa de diálogo. A escala inteira fica declarada aqui, em
+       ordem, para que uma regra nova não precise dar um lance maior que a
+       anterior para aparecer. */
+    --hk-camada-navbar:          3000;
+    --hk-camada-dropdown:        3001;
+    --hk-camada-modal-fundo:     3100;
+    --hk-camada-modal:           3101;
+}
+
+html, body {
+    background-color: var(--hk-bg);
+    color: var(--hk-text);
+}
+/* CTFd assigns Lato to containers; preserve the Hikari font through them. */
+body,
+body .container,
+body .container-fluid {
+    font-family: var(--hk-font);
+}
+/* CTFd's admin bundle sets Lato on the navbar and its menus. Override the
+   whole chrome so the admin uses one type system. */
+body .navbar,
+body .navbar .navbar-brand,
+body .navbar .nav-link,
+body .dropdown-menu,
+body .dropdown-item,
+body .dropdown-header,
+body .btn,
+body .form-control,
+body .custom-select,
+body .table {
+    font-family: var(--hk-font);
+}
+body h1, body h2, body h3,
+body .hikari-admin-brand {
+    font-family: var(--hk-font-display);
+}
+body .btn-primary {
+    background-color: var(--hk-primary);
+    border-color: var(--hk-primary);
+    color: var(--hikari-on-primary);
+}
+body .table {
+    color: var(--hk-text);
+    background-color: var(--hk-surface);
+}
+body .form-control,
+body .custom-select {
+    background-color: var(--hk-surface-2);
+    border-color: var(--hk-border);
+    color: var(--hk-text);
+}
+body .card {
+    background-color: var(--hk-surface);
+    border-color: var(--hk-border);
+    color: var(--hk-text);
+}
+main[role="main"] {
+    padding-bottom: 3rem;
+}
+a {
+    color: var(--hk-primary);
+}
+a:hover {
+    color: var(--hk-primary-strong);
+}
+hr {
+    border-color: var(--hk-border);
+}
+
+.jumbotron .btn,
+.jumbotron a {
+    color: var(--hk-text);
+}
+
+.btn-primary {
+    background-color: var(--hk-primary);
+    border-color: var(--hk-primary);
+    color: var(--hikari-on-primary);
+    font-weight: 600;
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary:not(:disabled):not(.disabled):active {
+    background-color: var(--hk-primary-strong);
+    border-color: var(--hk-primary-strong);
+    color: var(--hikari-on-primary);
+    box-shadow: 0 0 0 0.2rem var(--hk-primary-soft);
+}
+.btn-secondary {
+    background-color: var(--hk-surface-3);
+    border-color: var(--hk-border);
+    color: var(--hk-text);
+}
+.btn-secondary:hover {
+    background-color: var(--hk-surface-2);
+    border-color: var(--hk-border);
+    color: var(--hk-text);
+}
+.btn-outline-secondary {
+    color: var(--hk-text);
+    border-color: var(--hk-border);
+}
+.btn-outline-secondary:hover {
+    background-color: var(--hk-surface-3);
+    color: var(--hk-text);
+    border-color: var(--hk-border);
+}
+.btn-danger {
+    background-color: var(--hk-danger);
+    border-color: var(--hk-danger);
+}
+.btn-outline-danger {
+    color: var(--hk-danger);
+    border-color: var(--hk-danger);
+}
+.btn-outline-danger:hover {
+    background-color: var(--hk-danger);
+    color: #fff;
+    border-color: var(--hk-danger);
+}
+.btn-info {
+    background-color: var(--hk-surface-3);
+    border-color: var(--hk-border);
+    color: var(--hk-text);
+}
+
+.form-control,
+.custom-select,
+.input-group-text,
+textarea.form-control,
+select.form-control {
+    background-color: var(--hk-surface-2);
+    border: 1px solid var(--hk-border);
+    color: var(--hk-text);
+    border-radius: var(--hk-radius-sm);
+}
+.form-control:focus,
+.custom-select:focus {
+    background-color: var(--hk-surface-2);
+    border-color: var(--hk-primary);
+    color: var(--hk-text);
+    box-shadow: 0 0 0 0.15rem var(--hk-primary-soft);
+}
+.form-control::placeholder {
+    color: var(--hk-text-muted);
+}
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: var(--hk-surface);
+    color: var(--hk-text-muted);
+}
+.custom-select,
+select.form-control {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23edf3f8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.85rem center;
+    background-repeat: no-repeat;
+    background-size: 12px 12px;
+    padding-right: 2.4rem;
+}
+label,
+.col-form-label {
+    color: var(--hk-text);
+    font-weight: 600;
+}
+small.form-text,
+.form-text.text-muted,
+.text-muted {
+    color: var(--hk-text-muted) !important;
+}
+.custom-control-label {
+    color: var(--hk-text);
+}
+.custom-control-input:checked ~ .custom-control-label::before {
+    background-color: var(--hk-primary);
+    border-color: var(--hk-primary);
+}
+
+.table {
+    color: var(--hk-text);
+    background-color: var(--hk-surface);
+    border-color: var(--hk-border);
+}
+.table thead th {
+    background-color: var(--hk-surface-3);
+    color: var(--hk-text);
+    border-color: var(--hk-border);
+    border-bottom-width: 1px;
+    font-weight: 600;
+    font-size: var(--hikari-size-base);
+    letter-spacing: 0.01em;
+}
+.table td,
+.table th {
+    border-color: var(--hk-border-soft);
+    vertical-align: middle;
+}
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.018);
+    color: var(--hk-text);
+}
+.table-striped tbody tr:nth-of-type(even) {
+    background-color: transparent;
+    color: var(--hk-text);
+}
+.table-hover tbody tr:hover {
+    background-color: rgba(16, 185, 129, 0.06);
+    color: var(--hk-text);
+}
+.table a {
+    color: var(--hk-primary);
+}
+.table a:hover {
+    color: var(--hk-primary-strong);
+}
+
+/* ---------------------------------------------------------------- cards
+ * Statistics page wraps each chart in .card. Same with config sections.
+ */
+.card {
+    background-color: var(--hk-surface);
+    border: 1px solid var(--hk-border);
+    border-radius: var(--hk-radius);
+    color: var(--hk-text);
+}
+.card-header {
+    background-color: var(--hk-surface-2);
+    border-bottom: 1px solid var(--hk-border);
+    color: var(--hk-text);
+    font-weight: 600;
+}
+.card-body {
+    color: var(--hk-text);
+}
+.card-footer {
+    background-color: var(--hk-surface-2);
+    border-top: 1px solid var(--hk-border);
+}
+
+/* ---------------------------------------------------------------- modals */
+.modal-content {
+    background-color: var(--hk-surface);
+    color: var(--hk-text);
+    border: 1px solid var(--hk-border);
+    border-radius: var(--hk-radius);
+}
+.modal-header,
+.modal-footer {
+    border-color: var(--hk-border);
+}
+.modal-header .close {
+    color: var(--hk-text);
+    text-shadow: none;
+    opacity: 0.7;
+}
+.modal-header .close:hover {
+    opacity: 1;
+}
+.modal-backdrop {
+    z-index: var(--hk-camada-modal-fundo);
+}
+.modal {
+    z-index: var(--hk-camada-modal);
+}
+
+/* O CTFd monta vários formulários de modal em JavaScript com <select> e
+   <input> sem a classe .form-control do Bootstrap. O tema escuro só alcançava
+   os controles com classe, então esses formulários continuavam com o widget
+   claro do navegador dentro de uma caixa escura. Aqui o alvo é o elemento. */
+.modal-body label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--hk-text);
+    font-weight: 600;
+}
+.modal-body select,
+.modal-body textarea,
+.modal-body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+    display: block;
+    width: 100%;
+    padding: 0.375rem 0.65rem;
+    background-color: var(--hk-surface-2);
+    border: 1px solid var(--hk-border);
+    border-radius: var(--hk-radius-sm);
+    color: var(--hk-text);
+    font-family: var(--hk-font);
+}
+.modal-body select:focus,
+.modal-body textarea:focus,
+.modal-body input:focus {
+    outline: none;
+    border-color: var(--hk-primary);
+    box-shadow: 0 0 0 0.15rem var(--hk-primary-soft);
+}
+.modal-body select option {
+    background-color: var(--hk-surface-2);
+    color: var(--hk-text);
+}
+
+/* ---------------------------------------------------------------- toasts
+ * Bootstrap's .toast defaults to white; on the dark admin surface the
+ * resulting card glares and obscures content underneath. Match the
+ * Hikari modal palette so notifications stay readable. */
+.toast {
+    background-color: var(--hk-surface) !important;
+    color: var(--hk-text);
+    border: 1px solid var(--hk-border);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+}
+.toast-header {
+    background-color: var(--hk-surface-2);
+    color: var(--hk-text);
+    border-bottom: 1px solid var(--hk-border);
+}
+.toast-body {
+    color: var(--hk-text);
+}
+.toast .btn-close,
+.toast-header .btn-close {
+    filter: invert(1) brightness(1.3);
+}
+
+/* ---------------------------------------------------------------- notification history */
+#notifications-list .card,
+#notifications-list .card.bg-light {
+    background-color: var(--hk-surface) !important;
+    color: var(--hk-text) !important;
+    border: 1px solid var(--hk-border);
+    border-radius: var(--hk-radius);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+}
+#notifications-list .card-title {
+    color: var(--hk-text);
+}
+#notifications-list .blockquote {
+    border-left: 4px solid var(--hk-primary);
+    padding-left: 1rem;
+}
+#notifications-list .blockquote p {
+    color: var(--hk-text);
+}
+#notifications-list .text-muted {
+    color: var(--hk-text-muted) !important;
+}
+#notifications-list .close {
+    color: var(--hk-text);
+    text-shadow: none;
+    opacity: 0.72;
+}
+#notifications-list .close:hover {
+    opacity: 1;
+}
+.alert-secondary {
+    background-color: var(--hk-surface) !important;
+    border-color: var(--hk-border);
+    color: var(--hk-text);
+}
+
+/* ---------------------------------------------------------------- dropdowns */
+body .dropdown-menu {
+    background-color: var(--hk-surface) !important;
+    border: 1px solid var(--hk-border) !important;
+    border-radius: var(--hk-radius-sm);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+    z-index: var(--hk-camada-dropdown) !important;
+    padding: 0.35rem 0;
+}
+
+/* Below the navbar-expand-md breakpoint Bootstrap collapses the navbar and
+   switches its menus to position:static, so they flow inline instead of
+   floating under the trigger. Left unstyled that reads as a menu dropped in
+   the middle of the page. Indent it and drop the shadow so it reads as a
+   submenu of the item above it. */
+@media (max-width: 767.98px) {
+    body .navbar-nav .dropdown-menu {
+        margin: 0.25rem 0 0.5rem 0.75rem;
+        border-left: 2px solid var(--hk-primary) !important;
+        box-shadow: none;
+        background-color: var(--hk-surface-2) !important;
+    }
+    .hikari-stats-banner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    /* O menu aberto segue o do tema: lista à esquerda, um item por linha. */
+    body .navbar .navbar-collapse .navbar-nav {
+        align-items: stretch;
+        text-align: left;
+    }
+    body .navbar .navbar-collapse .nav-link {
+        padding: 0.6rem 0;
+    }
+    /* As listagens do CTFd têm colunas demais para o celular: a tabela rola
+       dentro de si, e a página continua do tamanho da tela. */
+    main .table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* The admin theme is Bootstrap 4, which lacks this class, so labels
+   meant only for screen readers were taking up room and wrapping inside the
+   controls they describe. */
+.hikari-competition-admin .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ------------------------------------------------------ executions */
+/* As telas do Hikari no painel carregam também theme.css, que prende o menu
+   com sticky; o painel do CTFd o fixa e compensa com o padding do main. */
+body .navbar.fixed-top {
+    position: fixed !important;
+}
+
+/* Mesma largura e mesmas margens do container das telas do CTFd, para que o
+   título não salte ao trocar de página no menu. */
+.hikari-competition-admin {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 15px 3rem;
+}
+.hikari-admin-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.hikari-admin-card h2,
+.hikari-admin-note h2 {
+    margin: 0;
+    color: var(--hk-text);
+}
+.hikari-admin-help,
+.hikari-admin-note p {
+    color: var(--hk-text-muted);
+}
+.hikari-admin-card,
+.hikari-admin-note {
+    margin-bottom: 1rem;
+    padding: 1.25rem;
+    background: var(--hk-surface);
+    border: 1px solid var(--hk-border);
+    border-radius: var(--hk-radius);
+}
+/* Fields start on the same line so the eye reads one row of labels instead of
+   four heights. Bottom alignment ragged them, because a field with a hint is
+   taller than one without. */
+.hikari-admin-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1.1rem;
+    align-items: start;
+}
+.hikari-admin-form label {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    color: var(--hk-text-muted);
+    font-size: var(--hikari-size-xs);
+    font-weight: 700;
+}
+/* A control sized by its own content overflows the column it sits in and lands
+   on top of the next one, which is what a missing framework class caused here.
+   Owning the width keeps that impossible whatever the theme provides. */
+.hikari-competition-admin select,
+.hikari-competition-admin input,
+.hikari-competition-admin .form-control {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+.hikari-form-submit {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-start;
+    padding-top: 0.2rem;
+}
+.hikari-admin-form .btn {
+    min-height: 2.65rem;
+}
+/* A fieldset defaults to min-width: min-content, which refuses to shrink and
+   breaks the surrounding grid, so the reset is what makes it a grid item. */
+.hikari-duration-field {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.hikari-duration-field legend {
+    float: none;
+    width: auto;
+    margin: 0 0 0.4rem;
+    padding: 0;
+    color: var(--hk-text-muted);
+    font-size: var(--hikari-size-xs);
+    font-weight: 700;
+}
+.hikari-duration-field .hikari-inline-control .form-control {
+    min-width: 0;
+}
+.hikari-duration-field label {
+    flex: 1;
+}
+/* One card per execution the operator can still act on. Inside a table cell
+   these controls fought for the same few pixels; here each one owns a row. */
+.hikari-run {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--hk-surface-2);
+    border: 1px solid var(--hk-border);
+    border-radius: var(--hk-radius);
+}
+.hikari-run:first-of-type {
+    margin-top: 0.75rem;
+}
+.hikari-run-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+.hikari-run-header code {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--hk-text-muted);
+    font-size: var(--hikari-size-xs);
+}
+.hikari-run-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 2rem;
+    margin: 0.85rem 0 0;
+    padding: 0.75rem 0 0;
+    border-top: 1px solid var(--hk-border);
+}
+.hikari-run-facts dt {
+    color: var(--hk-text-muted);
+    font-size: var(--hikari-size-2xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.hikari-run-facts dd {
+    margin: 0.1rem 0 0;
+    color: var(--hk-text);
+}
+.hikari-run-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--hk-border);
+}
+.hikari-run-action {
+    margin: 0;
+}
+.hikari-run-action-title {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--hk-text-muted);
+    font-size: var(--hikari-size-xs);
+    font-weight: 700;
+}
+.hikari-run-action .hikari-inline-control .form-control {
+    min-width: 0;
+}
+.hikari-run-buttons /* A challenge nobody can reach is the failure an operator finds during the
+   event, so it is stated before the counts rather than after them. */
+.hikari-sequence-alert {
+    margin: 0.9rem 0;
+    padding: 0.9rem 1rem;
+    background: var(--hk-surface-2);
+    border-left: 3px solid var(--hikari-danger, #ef4444);
+    border-radius: 0 var(--hk-radius) var(--hk-radius) 0;
+    color: var(--hk-text);
+}
+.hikari-sequence-alert ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.15rem;
+    color: var(--hk-text-muted);
+}
+.hikari-sequence-alert span {
+    color: var(--hk-text-muted);
+}
+.hikari-sequence-resumo {
+    margin: 0.9rem 0;
+    color: var(--hk-text-muted);
+}
+.hikari-sequence-resumo strong {
+    color: var(--hk-text);
+}
+
+.hikari-admin-actions {
+    align-items: center;
+    min-height: 2.65rem;
+}
+.hikari-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+.hikari-status-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.9rem;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--hk-border);
+    border-radius: var(--hikari-radius-pill);
+    color: var(--hk-text-muted);
+    font-size: var(--hikari-size-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.hikari-status-chip--running { border-color: var(--hk-accent); color: var(--hk-accent); }
+.hikari-status-chip--paused { border-color: var(--hk-gold); color: var(--hk-gold); }
+.hikari-status-chip--finished { border-color: var(--hk-text-muted); }
+@media (max-width: 1100px) {
+    .hikari-admin-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+    .hikari-competition-admin { padding: 0 15px 2rem; }
+    .hikari-admin-header { align-items: flex-start; flex-direction: column; }
+    .hikari-admin-form { grid-template-columns: 1fr; }
+}
+body .dropdown-item {
+    color: var(--hk-text) !important;
+    padding: 0.5rem 1rem;
+    font-size: var(--hikari-size-sm);
+}
+body .dropdown-item:hover,
+body .dropdown-item:focus,
+body .dropdown-item.active {
+    background-color: var(--hk-surface-3) !important;
+    color: var(--hk-primary) !important;
+}
+body .dropdown-divider {
+    border-color: var(--hk-border);
+}
+
+/* ---------------------------------------------------------------- nav tabs / pills */
+.nav-tabs {
+    border-bottom-color: var(--hk-border);
+}
+.nav-tabs .nav-link {
+    color: var(--hk-text-muted);
+    border-color: transparent;
+}
+.nav-tabs .nav-link:hover {
+    color: var(--hk-text);
+    border-color: transparent;
+}
+.nav-tabs .nav-link.active {
+    color: var(--hk-text);
+    background-color: var(--hk-surface);
+    border-color: var(--hk-border) var(--hk-border) var(--hk-surface);
+}
+.nav-pills .nav-link.active {
+    background-color: var(--hk-primary);
+    color: var(--hikari-on-primary);
+}
+
+/* ---------------------------------------------------------------- pagination */
+.pagination .page-link {
+    background-color: var(--hk-surface-2);
+    border-color: var(--hk-border);
+    color: var(--hk-text);
+}
+.pagination .page-link:hover {
+    background-color: var(--hk-surface-3);
+    color: var(--hk-text);
+}
+.pagination .page-item.active .page-link {
+    background-color: var(--hk-primary);
+    border-color: var(--hk-primary);
+    color: var(--hikari-on-primary);
+}
+.pagination .page-item.disabled .page-link {
+    background-color: var(--hk-surface);
+    color: var(--hk-text-dim);
+}
+
+/* ---------------------------------------------------------------- badges */
+.badge-primary,
+.badge.bg-primary {
+    background-color: var(--hk-primary);
+    color: var(--hikari-on-primary);
+}
+.badge-secondary {
+    background-color: var(--hk-surface-3);
+    color: var(--hk-text);
+}
+.badge-success {
+    background-color: var(--hk-primary);
+    color: var(--hikari-on-primary);
+}
+.badge-danger {
+    background-color: var(--hk-danger);
+}
+.badge-warning {
+    background-color: var(--hk-warning);
+    color: var(--hikari-on-primary);
+}
+.badge-info {
+    background-color: var(--hk-surface-3);
+    color: var(--hk-text);
+}
+
+/* ---------------------------------------------------------------- alerts */
+.alert {
+    border-radius: var(--hk-radius-sm);
+    border-width: 1px;
+}
+.alert-success {
+    background-color: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: var(--hk-text);
+}
+.alert-danger {
+    background-color: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.45);
+    color: var(--hk-text);
+}
+.alert-warning {
+    background-color: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.45);
+    color: var(--hk-text);
+}
+.alert-info {
+    background-color: var(--hk-surface-2);
+    border-color: var(--hk-border);
+    color: var(--hk-text);
+}
+
+/* ---------------------------------------------------------------- list groups */
+.list-group-item {
+    background-color: var(--hk-surface);
+    border-color: var(--hk-border);
+    color: var(--hk-text);
+}
+
+/* ---------------------------------------------------------------- charts background fix
+ * Statistics page uses Chart.js inside .card. The default canvas BG is
+ * white; force it transparent so the dark card shows through.
+ */
+.card canvas {
+    background-color: transparent;
+}
+
+/* ---------------------------------------------------------------- search bars
+ * Several admin pages render a search form: <select>+<input>+<button>.
+ * Bootstrap 4's .btn padding makes the button taller than siblings.
+ */
+.form-row .btn,
+.input-group .btn {
+    height: calc(1.5em + 0.75rem + 2px);
+    line-height: 1;
+}
+
+/* ---------------------------------------------------------------- icons */
+.fas, .far, .fab {
+    color: inherit;
+}
+.trash-icon {
+    color: var(--hk-danger);
+}
+
+/* ---------------------------------------------------------------- navbar */
+body .navbar.bg-dark,
+body .navbar.navbar-dark.bg-dark {
+    /* Opaca de propósito: com a barra fixa e um fundo translúcido, o conteúdo
+       rolando por baixo aparecia como fantasma atrás dos itens do menu. */
+    background-color: var(--hikari-bg) !important;
+    border-bottom: 1px solid var(--hk-border);
+    min-height: 3.75rem;
+    z-index: var(--hk-camada-navbar);
+    overflow: visible;
+}
+/* O menu do admin ganhou as páginas do Hikari e não cabe mais em uma linha nas
+   larguras comuns de notebook. Sem quebra, a página inteira passava a rolar na
+   horizontal e os últimos itens ficavam fora da tela. */
+body .navbar > .container,
+body .navbar .navbar-collapse,
+body .navbar .navbar-nav {
+    flex-wrap: wrap;
+    min-width: 0;
+}
+body .navbar > .container {
+    row-gap: 0.2rem;
+}
+body .navbar .container,
+body .navbar-collapse,
+body .navbar-nav,
+body .nav-item.dropdown {
+    overflow: visible;
+}
+body .navbar .navbar-brand,
+body .navbar .nav-link {
+    color: var(--hk-text) !important;
+    font-weight: 600;
+    font-size: var(--hikari-size-sm);
+}
+body .navbar .nav-link:hover,
+body .navbar .nav-link:focus {
+    color: var(--hk-primary) !important;
+}
+body .navbar .nav-link.dropdown-toggle::after {
+    margin-left: 0.35rem;
+    border-top-color: currentColor;
+}
+body .hikari-admin-brand img {
+    filter: drop-shadow(0 0 16px rgba(212, 163, 90, 0.26));
+}
+body .hikari-admin-brand {
+    font-family: inherit;
+}
+
+body .navbar .nav-link {
+    white-space: nowrap;
+}
+body .navbar > .container {
+    max-width: 1400px;
+}
+@media (max-width: 1100px) {
+    body .navbar .nav-link {
+        padding: 0.4rem 0.45rem !important;
+        font-size: var(--hikari-size-sm);
+    }
+}
+
+/* ---------------------------------------------------------------- stats page */
+.hikari-stats-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+.hikari-stats-card {
+    background-color: var(--hk-surface);
+    border: 1px solid var(--hk-border);
+    border-radius: var(--hk-radius);
+    padding: 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+.hikari-stats-label {
+    color: var(--hk-text-muted);
+    font-size: var(--hikari-size-2xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+}
+.hikari-stats-note {
+    margin-top: 0.2rem;
+    color: var(--hk-text-muted);
+    font-size: var(--hikari-size-xs);
+}
+.hikari-stats-value {
+    color: var(--hk-text);
+    font-size: var(--hikari-size-2xl);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+.hikari-stats-extremes {
+    background-color: var(--hk-surface);
+    border: 1px solid var(--hk-border);
+    border-radius: var(--hk-radius);
+    padding: 1rem 1.3rem;
+    margin: 1.2rem 0;
+    color: var(--hk-text);
+}
+.hikari-stats-extremes p {
+    margin: 0.35rem 0;
+}
+.hikari-stats-strong {
+    color: var(--hk-primary);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- footer */
+.footer {
+    background-color: transparent;
+    color: var(--hk-text-muted);
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--hk-border-soft);
+    margin-top: 2rem;
+}
+
+/* ---------------------------------------------------------------- misc text */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--hk-text);
+}
+code, pre {
+    color: var(--hk-text);
+    background-color: var(--hk-surface);
+    border-radius: var(--hk-radius-sm);
+}
+pre {
+    border: 1px solid var(--hk-border);
+    padding: 0.75rem;
+}
+
+/* Keep CodeMirror readable inside the dark admin surface. */
+.CodeMirror {
+    background-color: var(--hk-surface-2) !important;
+    color: var(--hk-text) !important;
+    border: 1px solid var(--hk-border);
+    border-radius: var(--hk-radius-sm);
+}
+.CodeMirror-cursor {
+    border-left-color: var(--hk-text);
+}
+.CodeMirror-selected {
+    background: rgba(16, 185, 129, 0.22) !important;
+}
+
+/* A barra do editor veio pensada para tema claro: ícones escuros sobre branco.
+   No painel escuro eles somem, e o autor do desafio fica sem saber que existem
+   negrito, lista e pré-visualização. */
+.editor-toolbar {
+    background-color: var(--hk-surface-2);
+    border: 1px solid var(--hk-border);
+    border-bottom: none;
+    border-radius: var(--hk-radius-sm) var(--hk-radius-sm) 0 0;
+    opacity: 1;
+}
+.editor-toolbar button,
+.editor-toolbar button i,
+.editor-toolbar a {
+    color: var(--hk-text) !important;
+}
+.editor-toolbar button:hover,
+.editor-toolbar button.active {
+    background-color: var(--hk-surface-3, var(--hk-surface));
+    border-color: var(--hk-border);
+    color: var(--hk-primary) !important;
+}
+.editor-toolbar i.separator {
+    border-left-color: var(--hk-border);
+    border-right-color: transparent;
+}
+.editor-statusbar {
+    color: var(--hk-text-muted, var(--hk-text));
+}
+/* A pré-visualização e o modo lado a lado herdam o fundo claro do EasyMDE. */
+.editor-preview,
+.editor-preview-side {
+    background-color: var(--hk-surface-2);
+    color: var(--hk-text);
+    border-color: var(--hk-border);
+}
+
+/* ---------------------------------------------------------------- update banner */
+.bg-warning.text-center {
+    background-color: var(--hk-warning) !important;
+    color: var(--hikari-on-primary) !important;
+}
+
+/* ---------------------------------------------------------------- stats redirect banner */
+.hikari-stats-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    padding: 1rem 1.3rem;
+    margin: 0 0 1.6rem;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.10), rgba(16, 185, 129, 0.02));
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-left: 3px solid var(--hk-primary);
+    border-radius: var(--hk-radius);
+    color: var(--hk-text);
+    font-size: var(--hikari-size-base);
+    line-height: 1.5;
+}
+.hikari-stats-banner strong {
+    color: var(--hk-text);
+    font-weight: 700;
+}
+.hikari-stats-banner a:not(.btn) {
+    color: var(--hk-primary);
+    text-decoration: underline;
+}
+.hikari-stats-banner .btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    color: var(--hikari-on-primary) !important;
+    text-decoration: none;
+}
+
+
+/* Os utilitários de borda do Bootstrap trazem um cinza-claro pensado para tema
+   claro, e o painel é escuro: as linhas da tabela saíam quase brancas sobre
+   fundo quase preto. Passam a usar a borda da paleta. O `!important` é o que a
+   própria folha do Bootstrap usa nesses utilitários; sem ele a regra não vence. */
+.border,
+.border-top,
+.border-right,
+.border-bottom,
+.border-left {
+    border-color: var(--hikari-border) !important;
+}
+
+
+/* Os botões de sucesso do Bootstrap trazem o verde da própria distribuição,
+   diferente da primária do Hikari. Ficavam lado a lado com botões da paleta em
+   várias telas do painel, e a diferença aparecia. */
+.btn-success,
+.btn-success:hover,
+.btn-success:focus {
+    color: var(--hikari-on-primary);
+    background-color: var(--hikari-primary);
+    border-color: var(--hikari-primary);
+}
+
+/* ------------------------------------------------- commented solutions */
+.hikari-solucoes-resumo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.hikari-solucoes-resumo div {
+    display: grid;
+    padding: 1rem 1.25rem;
+    background: var(--hk-surface);
+    border: 1px solid var(--hk-border);
+    border-radius: var(--hk-radius);
+}
+.hikari-solucoes-resumo strong {
+    color: var(--hk-text);
+    font-size: var(--hikari-size-xl);
+    font-variant-numeric: tabular-nums;
+}
+.hikari-solucoes-resumo span,
+.hikari-solucoes-categoria h2 small,
+.hikari-solucao-fatos {
+    color: var(--hk-text-muted);
+    font-size: var(--hikari-size-xs);
+}
+.hikari-solucoes-filtro {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+.hikari-solucoes-filtro label {
+    display: grid;
+    gap: 0.4rem;
+    color: var(--hk-text-muted);
+    font-size: var(--hikari-size-xs);
+    font-weight: 700;
+}
+.hikari-solucoes-categoria h2 {
+    margin: 1.75rem 0 0.75rem;
+    color: var(--hk-text);
+    font-size: var(--hikari-size-lg);
+}
+.hikari-solucao {
+    margin-bottom: 0.5rem;
+    background: var(--hk-surface);
+    border: 1px solid var(--hk-border);
+    border-radius: var(--hk-radius-sm);
+}
+.hikari-solucao summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    cursor: pointer;
+}
+.hikari-solucao-nome {
+    color: var(--hk-text);
+    font-weight: 600;
+}
+.hikari-solucao-fatos {
+    display: flex;
+    flex-shrink: 0;
+    gap: 1rem;
+    font-variant-numeric: tabular-nums;
+}
+.hikari-solucao dl {
+    margin: 0;
+    padding: 0 1rem 1rem;
+    border-top: 1px solid var(--hk-border-soft);
+}
+.hikari-solucao dt {
+    margin-top: 0.9rem;
+    color: var(--hk-text-muted);
+    font-size: var(--hikari-size-2xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.hikari-solucao dd {
+    margin: 0.3rem 0 0;
+    color: var(--hk-text);
+}
+/* O raciocínio traz passos numerados e a busca recuada numa linha própria. */
+.hikari-solucao-texto {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+    .hikari-solucoes-filtro { grid-template-columns: 1fr; }
+    .hikari-solucao summary { flex-direction: column; gap: 0.25rem; }
+}
+@media print {
+    .hikari-solucoes-filtro,
+    .hikari-admin-header button { display: none; }
+    .hikari-solucao { break-inside: avoid; }
+}
+
+/* Cabeçalho do desafio no painel: estado e pontos numa linha, ações discretas. */
+.hikari-desafio-resumo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.75rem 0 0;
+    color: var(--hk-text-muted);
+}
+.hikari-desafio-acoes {
+    display: flex;
+    gap: 0.25rem;
+    margin-top: 0.75rem;
+    font-size: 1.25rem;
+}
+.hikari-desafio-acoes a {
+    cursor: pointer;
+}

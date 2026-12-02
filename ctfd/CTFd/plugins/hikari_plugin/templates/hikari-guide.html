@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="container hikari-guide">
+  <header class="hikari-section-heading">
+    <p class="hikari-eyebrow">Orientação ao competidor</p>
+    <h1>Como participar</h1>
+    <p>Leia estas instruções antes do início. Elas valem para toda a competição.</p>
+  </header>
+
+  <ol class="hikari-guide-steps">
+    <li><strong>Crie sua conta.</strong> Use <em>Cadastro</em> no menu do alto. Você escolhe um nome de usuário e informa um e-mail, ou entra com sua conta Google.</li>
+    <li><strong>Entre em uma equipe.</strong> Quem pontua é sempre uma equipe — e a equipe pode ser só você. Quem cria a equipe é o capitão dela; quem chega depois entra pelo convite do capitão ou pede entrada e aguarda a aprovação.</li>
+    <li><strong>Aguarde o início.</strong> Até a hora marcada dá para se cadastrar e montar a equipe, mas os desafios e o SIEM ainda não abrem. O horário de início e de término fica no alto da página inicial.</li>
+    <li><strong>Investigue no SIEM.</strong> Abra o desafio, procure a evidência nos eventos do SIEM e envie a flag que a investigação revelar.</li>
+    <li><strong>Acompanhe a competição.</strong> Consulte o placar ao vivo para ver a classificação e os últimos acertos. A organização pode pausar, estender ou encurtar o prazo.</li>
+    <li><strong>Registre sua experiência.</strong> Ao terminar, responda ao questionário de feedback. As respostas complementam os dados técnicos da competição.</li>
+  </ol>
+
+  <section class="hikari-guide-rules" aria-labelledby="guide-team-title">
+    <h2 id="guide-team-title">Conta, equipe e capitão</h2>
+    <p>
+      <strong>Sem equipe você não vê os desafios.</strong> A conta sozinha
+      serve para entrar na plataforma; quem pontua é a equipe.
+      <strong>Competir sozinho é permitido</strong>: basta criar uma equipe só
+      sua. Se você abrir <em>Desafios</em> sem estar em uma equipe, a plataforma
+      leva você para a tela <strong>Equipe</strong>, que é onde isso se resolve.
+      Faça isso antes do início, não na hora da largada.
+    </p>
+    {% if Configs.team_size %}
+    <p>
+      <strong>Cada equipe tem no máximo {{ Configs.team_size }} integrantes</strong>,
+      contando o capitão. Com a equipe completa, novos pedidos e convites são recusados.
+    </p>
+    {% endif %}
+    <h3>Se você vai criar a equipe</h3>
+    <ul>
+      <li>Abra <strong>Equipe</strong> no menu, no canto direito, e clique em <strong>Criar equipe, inclusive individual</strong>.</li>
+      <li><strong>Quem cria a equipe é o capitão.</strong> Não há outro passo: o papel é de quem clicou.</li>
+      <li><strong>Vai competir sozinho? Então acabou aqui.</strong> Uma equipe com você dentro já é uma equipe, e você já pode jogar.</li>
+      <li>Avise o nome exato da equipe aos seus colegas. É por esse nome que eles vão encontrá-la.</li>
+      <li>Existem dois caminhos para os demais entrarem, e <strong>os dois dependem de você</strong>: aprovar os pedidos que chegarem, ou enviar o link de convite (ícone <strong>Convidar usuários</strong> na tela da equipe). Quem recebe o link entra direto, sem esperar aprovação.</li>
+      <li>Fique atento aos pedidos pendentes: enquanto você não aprovar, seu colega não consegue jogar.</li>
+    </ul>
+    <h3>Se você vai entrar em uma equipe existente</h3>
+    <ul>
+      <li>Abra <strong>Equipe</strong> no menu, clique em <strong>Encontrar equipe</strong>, procure a equipe pelo nome e clique em <strong>Solicitar entrada</strong>.</li>
+      <li>O pedido fica pendente até o capitão aprovar. Não existe senha de equipe: <strong>quem decide é sempre o capitão</strong>.</li>
+      <li>Mais rápido ainda: peça ao capitão o <strong>link de convite</strong>. Quem abre esse link entra na equipe na hora, sem fila de aprovação.</li>
+      <li>Você só pode ter um pedido pendente e só pode pertencer a uma equipe.</li>
+    </ul>
+    <h3>Se você é o capitão e precisa aprovar</h3>
+    <ul>
+      <li>Abra <strong>Equipe</strong> no menu (a sua equipe, no canto direito) e clique em <strong>Solicitações de entrada</strong>.</li>
+      <li>Cada pedido tem <strong>Aprovar</strong> e <strong>Recusar</strong>. Aprovar já coloca a pessoa na equipe.</li>
+      <li>Só o capitão vê essa tela. Se você não a encontra, você não é o capitão desta equipe.</li>
+    </ul>
+  </section>
+
+  <section class="hikari-guide-rules" aria-labelledby="guide-scoring-title">
+    <h2 id="guide-scoring-title">Como se pontua</h2>
+    <ul>
+      <li>Cada desafio tem uma <strong>flag</strong>: um valor que você encontra investigando os eventos. Escreva-a no campo de resposta do desafio, no formato <code>flag{valor}</code>.</li>
+      <li>Maiúsculas e minúsculas não importam. O que importa é o valor certo.</li>
+      <li>Cada desafio mostra o <strong>nível</strong> — Fácil, Médio ou Difícil — e vale 100, 200 ou 300 pontos. Os fáceis rendem menos, mas costumam ser o caminho mais curto para a primeira pontuação da equipe.</li>
+      <li>O acerto vale para a <strong>equipe inteira</strong>: um integrante resolve, todos pontuam.</li>
+      <li>Os desafios <strong>não limitam as tentativas</strong>, e <strong>errar não tira pontos</strong>. Se algum desafio limitar, ele mesmo avisa quantas tentativas restam.</li>
+      <li>Toda dica <strong>custa pontos</strong>, e o preço aparece antes de você confirmar. Nenhum desafio precisa de dica para ser resolvido; a dica é atalho, não requisito.</li>
+    </ul>
+
+    <h3 id="guide-ranking-title">Classificação e desempate</h3>
+    <ol class="hikari-guide-criterios">
+      <li><strong>Pontos.</strong> Fica à frente quem tem mais pontos, já descontado o que foi gasto em dicas.</li>
+      <li><strong>Quem chegou antes.</strong> Com os pontos empatados, fica à frente a equipe que chegou primeiro àquela pontuação: vale o horário do último acerto ou da última dica aberta, porque os dois mudam a pontuação.</li>
+      <li><strong>Ordem de registro.</strong> Se o horário também coincidir, fica à frente a equipe cujo último acerto ou dica foi gravado primeiro pela plataforma.</li>
+    </ol>
+    <p>
+      Duas equipes que resolvem todos os desafios com o mesmo gasto em dicas
+      terminam empatadas em pontos, e a campeã é a que terminou primeiro. Não há
+      bônus por tempo: resolver com calma não tira pontos de ninguém, e a
+      velocidade decide exatamente o empate. O placar ao vivo, o pódio e o
+      placar oficial usam esta mesma ordem.
+    </p>
+  </section>
+
+  <section class="hikari-guide-siem" aria-labelledby="guide-siem-title">
+    <h2 id="guide-siem-title">Como investigar no SIEM</h2>
+    <p>
+      O SIEM é onde ficam os registros da rede investigada. Ele abre quando a
+      competição começa: clique em <strong>Abrir SIEM</strong>, botão que fica
+      no alto da tela <strong>Desafios</strong> e também dentro de cada
+      desafio. A busca fica no alto da tela: você escreve o que procura e a
+      lista abaixo mostra os eventos correspondentes. A ferramenta é o
+      <strong>Kibana</strong> e a linguagem de busca chama-se <strong>KQL</strong>.
+      Vale saber os nomes se quiser estudar mais por fora.
+    </p>
+
+    <h3>Quatro buscas para começar</h3>
+    <dl class="hikari-query-list">
+      <div>
+        <dt><code>event.outcome:denied</code></dt>
+        <dd>Eventos que as fontes registraram como negados. Restrinja por <code>event.dataset</code> para encontrar a fonte relevante.</dd>
+      </div>
+      <div>
+        <dt><code>destination.port:445</code></dt>
+        <dd>Conversas em uma porta específica. Troque o número pela porta que o desafio citar.</dd>
+      </div>
+      <div>
+        <dt><code>source.ip:"198.18.0.0/16"</code></dt>
+        <dd>Tudo que partiu de uma faixa de rede inteira. Use quando o desafio falar de uma sub-rede.</dd>
+      </div>
+      <div>
+        <dt><code>user.name:"ana.lima"</code></dt>
+        <dd>Tudo que uma pessoa fez. Vale também para <code>host.name</code> e <code>source.ip</code>.</dd>
+      </div>
+    </dl>
+    <p class="hikari-guide-note">
+      Combine buscas com <code>AND</code> para restringir e <code>OR</code> para
+      ampliar. Use aspas quando o valor tiver ponto, arroba ou espaço.
+    </p>
+
+    <h3>Onde procurar</h3>
+    <p>
+      Cada registro pertence a um conjunto, identificado pelo campo
+      <code>event.dataset</code>. O desafio quase sempre indica qual olhar.
+      Para ver um conjunto inteiro, busque <code>event.dataset:dns</code>.
+    </p>
+    <p>
+      Os conjuntos são de três tipos. Há a telemetria das ferramentas de
+      segurança da rede, como <code>auth</code> (autenticação),
+      <code>firewall</code>, <code>dns</code>, <code>edr</code> (endpoints),
+      <code>vpn</code>, <code>waf</code>, <code>ips</code>, <code>nac</code>,
+      <code>email</code>, <code>ddos</code> e <code>appdb</code> (banco da
+      aplicação).
+    </p>
+    <p>
+      Há casos inteiros já correlacionados pelo SIEM, com o nome da regra que os
+      agrupou, como <code>CS-Execution-PowerShell</code> ou
+      <code>Possible Local Worm Detected</code>, e há <code>credenciais</code>,
+      com o despejo de um serviço de exportação. E há as fases do incidente em
+      curso, como <code>portal</code> e <code>varredura</code>, que surgem no
+      SIEM conforme a investigação avança.
+    </p>
+    <p>
+      Você nunca precisa adivinhar quais existem: a tela do SIEM lista os
+      conjuntos, a contagem e os campos de cada um, e a lista cresce conforme a
+      competição progride. Os casos com nome de regra aparecem ali juntos,
+      como demais registros.
+    </p>
+
+    <h3>Como é a resposta</h3>
+    <p>
+      A flag tem o formato <code>flag{valor}</code>. Às vezes o valor está
+      escrito no log, como um endereço IP ou um nome de usuário. Outras vezes é
+      a conclusão a que você chega depois de somar os eventos, como uma
+      contagem. Escreva a resposta entre as chaves e envie no campo do desafio.
+      Maiúsculas e minúsculas não importam.
+    </p>
+
+    <h3>Se a busca não trouxer nada</h3>
+    <ul>
+      <li><strong>Aumente o período.</strong> É o motivo mais comum, e o primeiro a conferir. Os registros desta competição não são de hoje: cada fase investiga um período diferente. No seletor de datas, no canto superior direito, escolha um período largo, como <strong>Last 5 years</strong>. Os atalhos da tela do SIEM já abrem com um período que cobre tudo.</li>
+      <li><strong>Confira o campo.</strong> <code>source.ip</code> é quem enviou; <code>destination.ip</code> é quem recebeu. Campos exportados do QRadar têm espaço no nome e vão entre aspas: <code>"Source IP":"192.0.2.10"</code>.</li>
+      <li><strong>Procure por pedaço.</strong> <code>message:*varredura*</code> encontra a palavra em qualquer lugar do texto do evento.</li>
+    </ul>
+  </section>
+
+  <section class="hikari-guide-rules" aria-labelledby="guide-pace-title">
+    <h2 id="guide-pace-title">Por que resolver logo</h2>
+    <p>
+      Guardar uma flag para enviar depois não protege sua equipe: prejudica.
+      Cada desafio resolvido libera o próximo, e liberar o próximo
+      <strong>injeta novos eventos no SIEM</strong>, para todo mundo e ao
+      mesmo tempo. A base fica maior e mais ruidosa a cada avanço da investigação.
+    </p>
+    <p>
+      Quem envia cedo trabalha numa base limpa e já pontuou. Quem segura a flag
+      continua procurando na base que os outros acabaram de sujar, e recebe os
+      mesmos pontos por um trabalho que ficou mais difícil. Envie assim que
+      tiver certeza.
+    </p>
+    <p>
+      Os eventos novos levam alguns segundos para entrar no SIEM — no máximo
+      cerca de um minuto, para as levas maiores. Se você resolver um desafio e
+      abrir o seguinte na mesma hora, pode ver a busca ainda enchendo. Não é
+      erro: repita a busca daqui a pouco.
+    </p>
+    <p>
+      Quem chega primeiro em cada desafio recebe a marca de
+      <strong>Primeira a resolver</strong> no placar ao vivo. Ela não vale pontos e
+      só pode acontecer uma vez por desafio. O pódio também anuncia quatro
+      destaques, que não valem pontos: <strong>Maior pontuação</strong> (maior
+      pontuação individual), <strong>Pioneirismo</strong> (mais desafios
+      resolvidos antes de qualquer outra equipe), <strong>Precisão</strong> (equipe
+      com a maior proporção de desafios resolvidos na primeira resposta) e
+      <strong>Abertura de fases</strong> (equipe que mais liberou fases da
+      investigação para todas). Nenhum destaque premia tentativa e erro: chutar
+      a flag não ensina a investigar.
+    </p>
+    {% if Configs.view_after_ctf %}
+    <p>
+      Encerrada a competição, cada desafio passa a mostrar a sua
+      <strong>solução comentada</strong>: a resposta, o caminho até ela e o que o
+      caso ensina. Acertar depois do encerramento é conferido, mas não pontua.
+    </p>
+    {% endif %}
+    <p>
+      Depois do encerramento, quem atuou na competição e respondeu ao
+      questionário emite o <strong>certificado de participação</strong>, com o
+      nome completo, a equipe e um código que qualquer pessoa confere.
+    </p>
+  </section>
+
+  <section class="hikari-guide-rules" aria-labelledby="guide-rules-title">
+    <h2 id="guide-rules-title">Regras de conduta</h2>
+    <ul>
+      <li>Use somente sua conta e os recursos liberados pela organização.</li>
+      <li>Não compartilhe flags, credenciais, sessões ou dados de outra equipe.</li>
+      <li>Não automatize tentativas de flag nem execute ações contra a infraestrutura da plataforma.</li>
+      <li>Registre problemas técnicos com a organização, sem explorar falhas da plataforma.</li>
+    </ul>
+  </section>
+</main>
+{% endblock %}

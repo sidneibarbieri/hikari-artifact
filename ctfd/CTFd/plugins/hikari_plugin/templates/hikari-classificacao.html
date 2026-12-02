@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block stylesheets %}
+{{ super() }}
+<link rel="stylesheet" href="/plugins/hikari_plugin/assets/theme.css">
+<link rel="stylesheet" href="/plugins/hikari_plugin/assets/classificacao.css?v=20260917a">
+{% endblock %}
+
+{% macro tabela(linhas, rotulo, minha_id, vazio, prefixo) %}
+<table class="classificacao-tabela">
+  <caption class="visually-hidden">{{ rotulo }}</caption>
+  <thead>
+    <tr><th scope="col">Posição</th><th scope="col">Nome</th><th scope="col">Pontos</th><th scope="col">Desafios</th></tr>
+  </thead>
+  <tbody>
+    {% for linha in linhas if linha.score > 0 %}
+    <tr id="{{ prefixo }}-{{ linha.account_id }}"{% if linha.account_id == minha_id %} class="classificacao-minha"{% endif %}>
+      <td class="classificacao-posicao">{{ linha.position }}º</td>
+      <td class="classificacao-nome">{{ linha.name }}</td>
+      <td class="classificacao-pontos">{{ linha.score | milhar }}</td>
+      <td>{{ linha.solves }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="classificacao-vazia">{{ vazio }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% block content %}
+<main class="classificacao" data-classificacao>
+  <header class="classificacao-cabecalho">
+    <p class="hikari-eyebrow">Placar ao vivo</p>
+    <h1>Classificação completa</h1>
+    <p>Pontos, já descontadas as dicas. No empate, fica à frente quem chegou antes àquela pontuação.
+      Atualiza sozinha a cada 15 segundos.</p>
+    <div class="classificacao-ferramentas">
+      <label class="classificacao-busca">
+        <span>Buscar pelo nome</span>
+        <input type="search" data-classificacao-busca autocomplete="off" placeholder="Equipe ou competidor">
+      </label>
+      {% if ranking.my_team_id %}<a class="hikari-action hikari-action-secondary" href="#equipe-{{ ranking.my_team_id }}" data-classificacao-minha>Ir até a minha equipe</a>{% endif %}
+      <a class="hikari-action hikari-action-secondary" href="{{ url_for('hikariplugin.hikari_live') }}">Voltar ao placar ao vivo</a>
+    </div>
+  </header>
+
+  <div class="classificacao-colunas">
+    <section aria-labelledby="equipes-titulo">
+      <h2 id="equipes-titulo">Equipes</h2>
+      <div data-classificacao-equipes>{{ tabela(ranking.teams, "Equipes", ranking.my_team_id, "Nenhuma equipe pontuou ainda.", "equipe") }}</div>
+    </section>
+    <section id="competidores" aria-labelledby="competidores-titulo">
+      <h2 id="competidores-titulo">Competidores</h2>
+      <div data-classificacao-competidores>{{ tabela(ranking.competitors, "Competidores", ranking.my_user_id, "Nenhum competidor pontuou ainda.", "competidor") }}</div>
+    </section>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="/plugins/hikari_plugin/assets/classificacao.js?v=20260918a"></script>
+{% endblock %}

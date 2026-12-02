@@ -1,0 +1,42 @@
+{% extends "admin/base.html" %}
+
+{% block stylesheets %}
+{{ super() }}
+<link rel="stylesheet" href="/plugins/hikari_plugin/assets/theme.css">
+{% endblock %}
+
+{% block content %}
+<main class="hikari-competition-admin">
+  <header class="hikari-admin-header">
+    <div>
+      <h1>Avisos por e-mail</h1>
+      <p>Mensagem enviada ao e-mail de cada competidor das equipes escolhidas. Para um aviso que
+        aparece dentro da plataforma, use <a href="{{ url_for('admin.notifications') }}">Notificações</a>.</p>
+    </div>
+  </header>
+
+  {% if not email_configurado %}
+  <section class="hikari-admin-note">
+    <h2>E-mail não configurado nesta instalação</h2>
+    <p>Sem servidor de e-mail nenhuma mensagem sai daqui. Durante a competição, avise as equipes por
+      <a href="{{ url_for('admin.notifications') }}">Notificações</a>, que chegam na tela de quem está jogando.</p>
+  </section>
+  {% endif %}
+
+  <section class="hikari-admin-card">
+    <form class="hikari-admin-form" action="{{ url_for('hikariplugin.hikari_notify') }}" method="POST">
+      <label style="grid-column: 1 / -1">Mensagem
+        {{ form.message(class="form-control", rows="8") }}
+      </label>
+      <label>Equipes
+        {{ form.team_selection(class="form-control", size="8") }}
+        <span class="hikari-admin-help">Segure Ctrl (ou ⌘) para escolher mais de uma.</span>
+      </label>
+      {{ form.nonce() }}
+      <div class="hikari-form-submit">
+        {{ form.submit(class="btn btn-primary", disabled=not email_configurado) }}
+      </div>
+    </form>
+  </section>
+</main>
+{% endblock %}

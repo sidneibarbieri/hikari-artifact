@@ -1,0 +1,111 @@
+LICENÇA DE USO — HIKARI
+Copyright (c) 2025-2026 Sidnei Barbieri <sidneibarbieri@gmail.com>
+Todos os direitos reservados.
+
+EM RESUMO: É VEDADO TODO USO COMERCIAL DESTA OBRA SEM NEGOCIAÇÃO PRÉVIA E
+CONTRATO ESCRITO DE LICENÇA ONEROSA COM O TITULAR. Ensino e pesquisa sem fins
+lucrativos dependem de autorização escrita, que pode ser gratuita. Sem licença
+escrita, nenhum uso é permitido.
+
+IN SHORT (English summary; the Portuguese text below governs): all rights
+reserved. Any commercial use requires prior negotiation and a written, paid
+license from the copyright holder. Non-profit teaching and research require a
+written authorization, which may be free of charge. Without a written license,
+no use is permitted.
+
+A obra chama-se Hikari. O nome pode mudar, e mudar não transfere nem divide a
+titularidade sobre a obra.
+
+1. TITULARIDADE
+
+Esta obra — o programa de computador Hikari descrito neste repositório — foi
+concebida e implementada por Sidnei Barbieri, seu único autor, que detém sobre
+ela os direitos patrimoniais e morais de autor.
+
+A titularidade alcança integralmente os plugins `hikari_plugin` e
+`hikari_challenge`, as ferramentas de operação e curadoria sob `deploy/` e a
+documentação sob `docs/`. Alcança, quanto ao tema `hikari-theme` e aos arquivos
+do CTFd listados em `deploy/registro/alterados-do-ctfd-3.7.3.txt`, apenas as
+modificações introduzidas sobre a obra de terceiros da qual derivam. Não
+alcança o conteúdo de desafios — enunciados, respostas e dados de cenário —
+escrito por terceiros, que segue com seus autores. `NOTICE` detalha a
+separação.
+
+2. OBRAS DE TERCEIROS INCORPORADAS
+
+Esta obra incorpora e estende o CTFd, licenciado sob Apache License 2.0, cuja
+licença e avisos permanecem em `ctfd/LICENSE` e são preservados conforme aquela
+licença exige. As modificações introduzidas por esta obra estão declaradas em
+`NOTICE`. Componentes de terceiros mantêm suas licenças originais, e nada nesta
+licença restringe os direitos que elas concedem sobre os próprios componentes.
+
+3. OBRA DISTINTA DO PROJETO HIKARI ANTERIOR
+
+Esta obra é implementação independente. Ela não é derivada do código do projeto
+de mesmo nome publicado em https://github.com/c2dc/hikari, que não declara
+licença, e sua arquitetura difere daquela descrita no artigo original.
+Compartilhar o nome não implica continuidade de código nem sucessão de
+titularidade. `NOTICE` registra a distinção e a medição que a sustenta.
+
+4. MODALIDADES DE LICENÇA
+
+Nenhum direito de uso existe sem licença concedida por escrito pelo titular. O
+acesso ao código, por qualquer meio, não constitui licença.
+
+4.1 Uso não comercial. O titular pode conceder licença gratuita para ensino,
+pesquisa acadêmica e avaliação técnica, sem finalidade de lucro, direta ou
+indireta. A licença identifica o licenciado, a finalidade e o prazo, e exige
+que a obra seja citada como "Hikari, de Sidnei Barbieri" em toda publicação ou
+divulgação que dela resulte.
+
+4.2 Uso comercial. É vedado todo uso comercial sem negociação prévia com o
+titular e sem contrato escrito de licença onerosa, com remuneração ao titular
+nos termos desse contrato. É uso comercial,
+entre outros:
+
+  a) executar a obra em evento, competição, treinamento ou capacitação pelo
+     qual se cobre inscrição, se receba patrocínio ou se preste serviço a
+     terceiros;
+  b) oferecer a obra, no todo ou em parte, como serviço hospedado, plataforma
+     ou produto, a qualquer título;
+  c) usar a obra em capacitação interna de empresa ou de órgão que a contrate
+     como serviço;
+  d) incorporar a obra, ou trabalho derivado dela, a produto ou serviço
+     comercializado.
+
+4.3 Quando houver dúvida sobre a natureza do uso, prevalece a interpretação de
+que é comercial até que o titular declare o contrário por escrito.
+
+5. VEDAÇÕES
+
+Salvo autorização expressa no instrumento de licença, é vedado ao licenciado:
+sublicenciar, ceder, vender, alugar ou emprestar a obra; distribuir o código;
+criar trabalho derivado para distribuição; remover ou alterar avisos de autoria
+e de licença; e alterar, remover ou falsear a atestação descrita no item 6.
+
+6. ATESTAÇÃO
+
+Toda instância em execução declara o licenciado e a vigência, conforme
+`ctfd/CTFd/plugins/hikari_plugin/hikari_license`. Alterar, remover ou falsear
+essa declaração caracteriza uso não autorizado.
+
+7. VIOLAÇÃO
+
+O uso sem licença, ou além do que ela concede, viola os direitos do titular e
+sujeita o infrator às medidas civis e penais da Lei 9.609/1998, inclusive à
+abstenção do uso, à apreensão de cópias e à indenização por perdas e danos, sem
+prejuízo da remuneração que seria devida pela licença comercial.
+
+8. AUSÊNCIA DE GARANTIA
+
+A obra é fornecida "no estado em que se encontra", sem garantia de qualquer
+natureza, salvo o que o instrumento de licença comercial dispuser. O titular
+não responde por danos decorrentes do uso.
+
+9. LEI APLICÁVEL E FORO
+
+Aplica-se a legislação brasileira, em especial a Lei 9.609/1998 (Programa de
+Computador) e a Lei 9.610/1998 (Direitos Autorais). Fica eleito o foro do
+domicílio do titular, salvo disposição diversa no instrumento de licença.
+
+Licenciamento: sidneibarbieri@gmail.com — https://sidneibarbieri.github.io/hikari/

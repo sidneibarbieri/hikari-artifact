@@ -1,0 +1,128 @@
+{% block header %}
+{% for tipo, aviso in get_flashed_messages(with_categories=true) %}
+<p class="alert alert-{{ tipo }}" role="alert">{{ aviso }}</p>
+{% endfor %}
+{% endblock %}
+
+<form id="HikariUpdateChallengeForm" method="POST" action="{{ url_for('hikariplugin.hk_patch_challenge') }}" enctype="multipart/form-data">
+	{% block name %}
+	<div class="form-group">
+		<label>
+			Nome<br>
+			<small class="form-text text-muted">O título que as equipes veem.</small>
+		</label>
+		<input type="text" class="form-control chal-name" name="name" value="{{ challenge.name }}">
+	</div>
+	{% endblock %}
+
+	{% block category %}
+	<div class="form-group">
+		<label>
+			Categoria<br>
+			<small class="form-text text-muted">A tática em que o desafio aparece agrupado.</small>
+		</label>
+		<input type="text" class="form-control chal-category" name="category" value="{{ challenge.category }}">
+	</div>
+	{% endblock %}
+
+	{% block message %}
+	<div class="form-group">
+		<label>
+			Enunciado<br>
+			<small class="form-text text-muted">
+				O texto que apresenta o desafio às equipes.
+			</small>
+		</label>
+		<textarea id="desc-editor" class="form-control chal-desc-editor markdown" name="description" rows="10">{{ challenge.description }}</textarea>
+	</div>
+	{% endblock %}
+
+	{% block connection_info %}
+	<div class="form-group">
+		<label>
+			Informação de conexão<br>
+			<small class="form-text text-muted">
+				Link, endereço ou instrução de acesso, se o desafio precisar.
+			</small>
+		</label>
+		<input type="text" class="form-control chal-connection-info" name="connection_info" value="{{ challenge.connection_info | default('', true) }}">
+	</div>
+	{% endblock %}
+
+	{% block value %}
+	<div class="form-group">
+		<label for="value">
+			Pontos<br>
+			<small class="form-text text-muted">
+				Quantos pontos a equipe recebe ao resolver o desafio.
+			</small>
+		</label>
+		<input type="number" class="form-control chal-value" name="value" value="{{ challenge.value }}" required>
+	</div>
+	{% endblock %}
+
+	{% block max_attempts %}
+	<div class="form-group">
+		<label>
+			Tentativas<br>
+			<small class="form-text text-muted">Máximo de respostas por equipe. Deixe 0 para não limitar.</small>
+		</label>
+
+		<input type="number" class="form-control chal-attempts" name="max_attempts" value="{{ challenge.max_attempts }}">
+	</div>
+	{% endblock %}
+
+	{% block state %}
+	<div class="form-group">
+		<label>
+			Estado<br>
+			<small class="form-text text-muted">Visível para as equipes ou oculto.</small>
+		</label>
+
+		<select class="form-control custom-select" name="state">
+			<option value="visible" {% if challenge.state == "visible" %}selected{% endif %}>Visível</option>
+			<option value="hidden" {% if challenge.state == "hidden" %}selected{% endif %}>Oculto</option>
+		</select>
+	</div>
+	{% endblock %}
+
+	{% block file_upload %}
+	<div id="uploadForm">
+        <label>
+            Arquivo de eventos (JSON): {{challenge.log_filename}}
+            <br>
+            <small class="form-text text-muted">
+                O arquivo JSON com os eventos que o desafio injeta no SIEM.
+            </small>
+        </label>
+        <input type="file" id="fileInput" name="file_log">
+    </div>
+
+    <input type="text" class="form-control-file" id="fileName" name="log_filename" value="{{challenge.log_filename}}" hidden>
+    {% endblock %}
+
+
+	{% block submit %}
+	<div>
+		<input type="hidden" name="nonce" id="nonce">
+		<input type="hidden" name="challenge_id" id="challengeId">
+		<button id="updateFormBtn" class="btn btn-success btn-outlined float-right" type="submit">
+			Salvar
+		</button>
+	</div>
+	{% endblock %}
+</form>
+
+<script>
+// O CTFd injeta o nonce e o id do desafio só no carregamento; o formulário os leva ao salvar.
+document.getElementById("updateFormBtn").addEventListener("click", (clique) => {
+	clique.preventDefault();
+	const formulario = document.getElementById("HikariUpdateChallengeForm");
+	formulario.elements.nonce.value = CTFd.config.csrfNonce;
+	formulario.elements.challenge_id.value = CHALLENGE_ID;
+	HTMLFormElement.prototype.submit.call(formulario);
+});
+</script>
+
+{% block footer %}
+{% endblock %}

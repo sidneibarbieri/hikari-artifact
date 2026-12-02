@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block stylesheets %}
+{{ super() }}
+<link rel="stylesheet" href="/plugins/hikari_plugin/assets/theme.css">
+<link rel="stylesheet" href="/plugins/hikari_plugin/assets/research.css">
+{% endblock %}
+
+{% block content %}
+<main class="hikari-siem">
+  <header class="siem-header">
+    <div>
+      <p class="hikari-eyebrow">{{ slogan[:1]|upper }}{{ slogan[1:] }}</p>
+      <h1>Operação SIEM</h1>
+      <p class="siem-subtitle">
+        Onde está cada tipo de registro e quais campos ele traz. As respostas estão nos eventos:
+        esta página mostra onde procurar, e o Discover é onde se procura.
+      </p>
+    </div>
+    <div class="siem-actions">
+      <a class="hikari-action hikari-action-primary" href="{{ discover_url }}{{ estado_do_discover('') }}">Abrir Discover</a>
+      <a class="hikari-action hikari-action-secondary" href="{{ dashboard_url }}">Painel no Kibana</a>
+      <a class="hikari-action hikari-action-secondary" href="/challenges">Ver desafios</a>
+    </div>
+  </header>
+
+  <section class="siem-cobertura" aria-label="Cobertura do índice">
+    <div>
+      <span>Eventos no índice</span>
+      <strong>{{ '{:,}'.format(mapa.eventos).replace(',', '.') }}</strong>
+    </div>
+    <div>
+      <span>Primeiro evento</span>
+      <strong class="siem-data">{{ mapa.primeiro_evento[:10] if mapa.primeiro_evento else '—' }}</strong>
+    </div>
+    <div>
+      <span>Último evento</span>
+      <strong class="siem-data">{{ mapa.ultimo_evento[:10] if mapa.ultimo_evento else '—' }}</strong>
+    </div>
+  </section>
+
+  <section class="siem-bloco" aria-labelledby="siem-atalhos">
+    <header class="siem-bloco-cabecalho">
+      <h2 id="siem-atalhos">Atalhos de caça</h2>
+      <p>Buscas prontas, abertas no Discover com o período que cobre toda a evidência.</p>
+    </header>
+    <ul class="siem-atalhos">
+      {% for atalho in atalhos %}
+      <li>
+        <a class="siem-atalho" href="{{ discover_url }}{{ estado_do_discover(atalho.kql) }}">
+          <strong>{{ atalho.titulo }}</strong>
+          <span>{{ atalho.descricao }}</span>
+          <code>{{ atalho.kql }}</code>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="siem-bloco" aria-labelledby="siem-consulta">
+    <header class="siem-bloco-cabecalho">
+      <h2 id="siem-consulta">Como escrever a busca</h2>
+      <p>O índice reúne dois formatos de registro. Os nomes de campo mudam de um para o outro.</p>
+    </header>
+    <dl class="siem-sintaxe">
+      <div>
+        <dt><code>event.dataset:"vpn" AND event.outcome:"failure"</code></dt>
+        <dd>Campos no padrão ECS, com ponto no nome. Combine com <code>AND</code> e <code>OR</code>.</dd>
+      </div>
+      <div>
+        <dt><code>"Source IP":"192.0.2.10"</code></dt>
+        <dd>Campos exportados do QRadar têm espaço no nome. Ponha o nome do campo entre aspas.</dd>
+      </div>
+      <div>
+        <dt><code>"Command (custom)":*</code></dt>
+        <dd>O asterisco no valor traz todo evento em que o campo existe.</dd>
+      </div>
+      <div>
+        <dt>Valores mais frequentes</dt>
+        <dd>No Discover, clique no nome de um campo, na coluna da esquerda, para ver os valores que mais aparecem na busca atual.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="siem-bloco" aria-labelledby="siem-fontes">
+    <header class="siem-bloco-cabecalho">
+      <h2 id="siem-fontes">Fontes de registro</h2>
+      <p>Cada fonte abre no Discover já filtrada. Os campos listados são os que aparecem em ao menos um evento dela.</p>
+    </header>
+    {% if mapa.fontes %}
+    <ol class="siem-fontes">
+      {% for fonte in mapa.fontes %}
+      <li class="siem-fonte">
+        <div class="siem-fonte-identidade">
+          <a href="{{ discover_url }}{{ estado_do_discover(fonte.kql) }}">{{ fonte.nome }}</a>
+          <span class="siem-fonte-formato">{{ fonte.formato }}</span>
+        </div>
+        <span class="siem-fonte-volume">{{ '{:,}'.format(fonte.eventos).replace(',', '.') }} eventos</span>
+        {% if fonte.agrupada %}
+        <details class="siem-campos-agrupados">
+          <summary>Casos correlacionados pelo SIEM, com o nome da regra no lugar da fonte. Ver os {{ fonte.campos|length }} campos</summary>
+          <ul class="siem-campos" aria-label="Campos de {{ fonte.nome }}">
+            {% for campo in fonte.campos %}<li>{{ campo }}</li>{% endfor %}
+          </ul>
+        </details>
+        {% else %}
+        <ul class="siem-campos" aria-label="Campos de {{ fonte.nome }}">
+          {% for campo in fonte.campos %}<li>{{ campo }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="siem-vazio">Nenhum evento publicado ainda. A evidência chega quando a competição começa.</p>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

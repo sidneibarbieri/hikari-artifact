@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "components/pagina-de-aviso.html" import pagina_de_aviso %}
+
+{% block content %}
+{% call pagina_de_aviso("Serviço indisponível", "A plataforma não respondeu") %}
+  <p class="hikari-aviso-texto">O serviço pode estar reiniciando. Aguarde alguns segundos e recarregue a página.</p>
+{% endcall %}
+{% endblock %}

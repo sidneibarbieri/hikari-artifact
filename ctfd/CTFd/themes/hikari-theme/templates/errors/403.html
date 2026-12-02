@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "components/pagina-de-aviso.html" import pagina_de_aviso %}
+
+{% block content %}
+{% call pagina_de_aviso("Acesso", error) %}
+  {% if hikari_window and hikari_window.status == "scheduled" %}
+    {% include "components/hikari-window.html" %}
+    <p class="hikari-aviso-texto">Enquanto a competição não começa, você já pode formar sua equipe e ler as instruções.</p>
+  {% endif %}
+  <div class="hikari-actions">
+    <a class="hikari-action hikari-action-primary" href="{{ url_for('hikariplugin.hikari_guide') }}">Como participar</a>
+    <a class="hikari-action hikari-action-secondary" href="{{ url_for('hikariplugin.hikari_live') }}">Placar ao vivo</a>
+  </div>
+{% endcall %}
+{% endblock %}

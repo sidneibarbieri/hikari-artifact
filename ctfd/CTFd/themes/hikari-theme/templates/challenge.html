@@ -1,0 +1,274 @@
+<div :class="getStyles()" role="document" x-data="Challenge" x-init="id = {{ challenge.id }}; max_attempts = {{ max_attempts }}; attempts = {{ attempts }}; showSolves();">
+  <div class="modal-content">
+  <div class="jchallenge">
+      <div class="jchall-box1">
+        <header class="jchallenge-header">
+          <div>
+            <p class="jchallenge-kicker">Investigação atual</p>
+            <p class="jchall-title">{{ challenge.name }}</p>
+          </div>
+          <div class="jchallenge-meta">
+            <span>{{ challenge.value }} pontos</span>
+          </div>
+        </header>
+
+        <nav class="jchallenge-actions" aria-label="Ações de investigação">
+          <a class="jchallenge-button jchallenge-button-primary" href="/hikari/siem" target="_blank" rel="noopener">
+            Abrir SIEM
+          </a>
+          <a class="jchallenge-button" href="/hikari/live" target="_blank" rel="noopener">
+            Placar ao vivo
+          </a>
+        </nav>
+
+        <section class="jchallenge-investigation">
+          <div class="jchallenge-tags text-left">
+            {% if tags %}
+              {% block tags %}
+                {% for tag in tags %}
+                  <span class="jchallenge-tag">{{ tag }}</span>
+                {% endfor %}
+              {% endblock %}
+            {% else %}
+              <span></span>
+            {% endif %}
+          </div>
+        </section>
+        
+        <div>
+          <div class="jchall-description">
+            <div class="jchall-text">{{ challenge.html | safe }}
+
+
+              <br>
+              <br>
+              {% if challenge.connection_info %}
+                <div>
+                  <h4>Informações de conexão</h4>
+                  <span class="challenge-connection-info">
+                    {% block connection_info %}
+                      {% set conn = challenge.connection_info %}
+                      {% if not conn %}
+                      {% elif conn.startswith("http") %}
+                        {{ conn | urlize(target="_blank") }}
+                      {% else %}
+                        <code>{{ conn }}</code>
+                      {% endif %}
+                    {% endblock %}
+                  </span>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+
+        <div>
+          {% if files %}
+            <div class="jchallenge-files text-center">
+              {% for file in files %}
+                <div class="jchallenge-file">
+                  {% set segments = file.split('/') %}
+                  {% set token = file.split('?') | last %}
+                  {% if token %}
+                    {% set filename = segments | last | replace("?" + token, "") %}
+                  {% else %}
+                    {% set filename = segments | last %}
+                  {% endif %}
+                  <a
+                      class="d-inline-block text-truncate"
+                      href="{{ file }}"
+                      title="{{ filename }}"
+                  >
+                    <i class="fas fa-download"></i>
+                    <small>
+                      {{ filename }}
+                    </small>
+                  </a>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="jchall-box2">
+        <section class="jchallenge-submit-panel" aria-label="Enviar flag">
+          <h3>Enviar resposta</h3>
+          <p>Use o SIEM para investigar os eventos e envie a flag quando tiver evidência suficiente.</p>
+          <p class="jchall-format">Formato: <code>flag{resposta}</code>. Escreva sua resposta entre as chaves. Maiúsculas e minúsculas não importam.</p>
+          <div class="jchall-input-form">
+            {% block input %}
+              <input
+                  id="challenge-id" class="challenge-id" type="hidden"
+                  value="{{ challenge.id }}"
+              >
+              <input
+                  id="challenge-input" class="jchallenge-input"
+                  type="text" name="submission"
+                  @keyup.enter="submitChallenge()"
+                  placeholder="flag{sua resposta}" x-model="submission"
+              >
+            {% endblock %}
+            {% block submit %}
+              <button
+                  id="challenge-submit"
+                  class="jchallenge-submit" type="submit"
+                  @click.debounce.500ms="submitChallenge()"
+              >
+                Enviar
+              </button>
+            {% endblock %}
+          </div>
+
+          <template x-if="max_attempts > 0">
+            <p class="text-center jchall-attempts">
+              <span x-text="attempts"></span>/<span x-text="max_attempts"></span> {% trans c=max_attempts %}attempt{% pluralize %}attempts{% endtrans %}
+            </p>
+          </template>
+            <div class="row notification-row">
+              <div class="col-12">
+                <template x-if="response">
+                  {# This alert is re-used for all alerts, so it's important not to make it dismissible #}
+                  <div class="alert text-center w-100 mt-3"
+                      :class="{
+                        'alert-success': response.data.status == 'correct',
+                        'alert-info': response.data.status == 'already_solved',
+                        'alert-danger': response.data.status == 'incorrect',
+                        'alert-warning': response.data.status == 'paused',
+                      }" role="alert"
+                  >
+                    <strong x-text="response.data.message"></strong>
+                    <div x-show="(response.data.status == 'correct' || response.data.status == 'already_solved')">
+                      <div x-show="getNextId()">
+                        <button @click="nextChallenge()" class="btn btn-info mt-3">
+                          {% trans %}Next Challenge{% endtrans %}
+                        </button>
+                      </div>
+                      {% if Configs.social_shares %}
+                      <div>
+                        <button x-show="!share_url" @click="getShareUrl()" class="btn btn-sm btn-outline-info mt-3">
+                          {% trans %}Share{% endtrans %}
+                        </button>
+                        <div class="btn-group mt-3" role="group" x-show="share_url">
+                          <button type="button" class="btn btn-sm btn-outline-secondary" @click="copyShareUrl()" data-bs-toggle="tooltip" data-bs-title="Copied!">
+                            <i class="fa-solid fa-copy"></i>
+                          </button>
+                          <a :href="'https://twitter.com/intent/tweet?url=' + encodeURIComponent(share_url)" role="button" class="btn btn-sm btn-outline-secondary" target="_blank">
+                            <i class="fa-brands fa-twitter"></i>
+                          </a>
+                          <a :href="'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(share_url)" role="button" class="btn btn-sm btn-outline-secondary" target="_blank">
+                            <i class="fa-brands fa-facebook-f"></i>
+                          </a>
+                          <a :href="'http://www.linkedin.com/shareArticle?url=' + encodeURIComponent(share_url)" role="button" class="btn btn-sm btn-outline-secondary" target="_blank">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                          </a>
+                        </div>
+                      </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </div>
+        </section>
+
+
+      
+
+        
+        
+        <div class="jsub-box-2">
+          <details class="jchallenge-solves" id="solves">
+            <summary>
+              <span>Quem já resolveu</span>
+              <span x-text="solves.length"></span>
+            </summary>
+            <div class="jtable-header">
+              <ul>
+                <li>Nome</li>
+                <li>Data</li>
+              </ul>
+            </div>
+            <template x-for="solve in solves">
+              <div class="jsolve-entry">
+                <p><b><a :href="solve.account_url" x-text="solve.name"></a></b></p>
+                <p x-text="solve.date"></p>
+              </div>
+            </template>
+          </details>
+
+
+          {% if hints %}
+          <div class="jchallenge-hints"> 
+            <div class="col-12 mb-3">
+              {% for hint in hints | sort(attribute="cost") %}
+                <div class="jchallenge-hint" x-data="Hint" x-init="id = {{ hint.id }}">
+                  {% if hint.content %}
+                  <details>
+                    <summary>Ver dica{% if hint.title %}: {{ hint.title }}{% endif %}</summary>
+                    <div>{{ hint.html | safe }}</div>
+                  </details>
+                  {% else %}
+                  <details @toggle="showHint(event)">
+                    {% if hint.title %}
+                    <summary>{{ hint.title }} (custo: {{ hint.cost }} ponto{{ hint.cost|pluralize }})</summary>
+                    {% else %}
+                    <summary>Desbloquear dica por {{ hint.cost }} ponto{{ hint.cost|pluralize }}</summary>
+                    {% endif %}
+                    <div x-html="html"></div>
+                  </details>
+                  {% endif %}
+                </div>
+              {% endfor %}
+              </div>
+          </div>
+
+          {% endif %}
+
+          {# A dica ajuda a chegar lá. A solução comentada entrega o caminho
+             inteiro, e por isso custa o desafio: quem abre estuda, não pontua.
+             Só aparece quando há solução cadastrada e a prova a libera. #}
+          <div class="jchallenge-lesson" x-data="Lesson" x-init="load({{ challenge.id }})"
+               x-show="exists && available" x-cloak>
+            <template x-if="!opened">
+              <div class="jlesson-offer">
+                <div>
+                  <strong>Solução comentada</strong>
+                  <span x-show="costsScore">A resposta, o raciocínio que chega até
+                    ela e o que o caso ensina. Ao abrir, este desafio deixa de
+                    pontuar para a sua equipe.</span>
+                  <span x-show="!costsScore">Você já resolveu este desafio. Ler a
+                    solução não custa nada.</span>
+                </div>
+                <button type="button" class="jlesson-button" @click="open()"
+                        x-text="costsScore ? 'Encerrar e ver a solução' : 'Ver a solução'">
+                </button>
+              </div>
+            </template>
+            <template x-if="opened">
+              <div class="jlesson-content">
+                <div class="jlesson-part">
+                  <h4>A resposta</h4>
+                  <p x-text="content.answer"></p>
+                </div>
+                <div class="jlesson-part">
+                  <h4>O raciocínio</h4>
+                  <p class="jlesson-text"><template x-for="(parte, indice) in content.how_to_solve.split('`')" :key="indice"><span :class="indice % 2 ? 'jlesson-code' : ''" x-text="parte"></span></template></p>
+                </div>
+                <template x-if="content.worth_knowing">
+                  <div class="jlesson-part">
+                    <h4>O que o caso ensina</h4>
+                    <p class="jlesson-text"><template x-for="(parte, indice) in content.worth_knowing.split('`')" :key="indice"><span :class="indice % 2 ? 'jlesson-code' : ''" x-text="parte"></span></template></p>
+                  </div>
+                </template>
+              </div>
+            </template>
+          </div>
+
+        </div>
+
+      </div>
+  </div>
+</div>
+</div>

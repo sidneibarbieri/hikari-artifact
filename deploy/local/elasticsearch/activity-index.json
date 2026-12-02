@@ -1,0 +1,50 @@
+{
+  "mappings": {
+    "date_detection": false,
+    "dynamic_templates": [
+      {
+        "carga_em_texto": {
+          "path_match": "payload.*",
+          "match_mapping_type": "string",
+          "mapping": {
+            "type": "keyword",
+            "ignore_above": 1024
+          }
+        }
+      }
+    ],
+    "properties": {
+      "@timestamp": {
+        "type": "date"
+      },
+      "occurred_at": {
+        "type": "date"
+      },
+      "event_type": {
+        "type": "keyword"
+      },
+      "competition_key": {
+        "type": "keyword"
+      },
+      "actor_role": {
+        "type": "keyword"
+      },
+      "target_kind": {
+        "type": "keyword"
+      },
+      "actor_id": {
+        "type": "long"
+      },
+      "team_id": {
+        "type": "long"
+      },
+      "target_id": {
+        "type": "long"
+      },
+      "request_ip": {
+        "type": "ip",
+        "ignore_malformed": true
+      }
+    }
+  }
+}

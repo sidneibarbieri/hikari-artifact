@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="container">
+    {# Na página de entrada, quem chega precisa saber quando a competição
+       acontece antes de qualquer outra coisa — é o primeiro lugar onde um
+       competidor ou um convidado procura a data. Nas demais páginas de
+       conteúdo a tarja seria ruído. #}
+    {% if request.path == "/" %}
+      {% include "components/hikari-window.html" %}
+    {% endif %}
+    {{ content | safe }}
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  {% if Session.id %}
+    {{ Assets.js("assets/js/page.js") }}
+  {% endif %}
+{% endblock %}

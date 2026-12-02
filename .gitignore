@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.tox/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local runtime state
+ctfd/.data/
+ctfd/data.zip
+deploy/local/artifacts/
+.playwright-cli/
+output/playwright/
+
+# Secrets and credentials
+.env
+.env.production
+.compose.env
+*.local.env
+
+# Data
+data_backup.zip
+
+# Build
+dist/
+build/
+
+# Archived editions: database copies and competitor telemetry. Personal data,
+# never versioned. O ponto de restauração de uma competição — desafios e
+# evidência, sem dado de competidor — mora em deploy/local/salvaguardas/.
+deploy/local/arquivo/
+
+# Production backups are operational data, not source code.
+backups/
+deploy/local/seguranca/ctfd-api.swagger.json
+
+# Instância de treino: senhas da turma e do administrador ficam só no servidor.
+deploy/treino/.credenciais
+deploy/treino/turma.csv
+deploy/treino/.treino.env
+deploy/treino/cartoes-turma.pdf

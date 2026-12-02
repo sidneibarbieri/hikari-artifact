@@ -1,0 +1,352 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_extra_fields %}
+
+{% block content %}
+  <div class="jumbotron hikari-page-hero">
+    <div class="container">
+      <h1>Configurações</h1>
+      <p class="hikari-page-hero-copy">
+        Perfil, senha e tokens de acesso à API.
+      </p>
+    </div>
+  </div>
+
+  <div class="container hikari-settings">
+    {% include "components/errors.html" %}
+
+    <div class="hikari-settings-layout">
+      <aside class="hikari-settings-nav" aria-label="Seções de configuração">
+        <div class="nav flex-column nav-pills hikari-settings-tabs" role="tablist">
+          <a
+              class="nav-link active" id="settings-profile-tab" data-settings-target="#profile"
+              href="#profile" role="tab" aria-controls="profile" aria-selected="true"
+          >Perfil
+          </a>
+          <a
+              class="nav-link" id="settings-tokens-tab" data-settings-target="#tokens"
+              href="#tokens" role="tab" aria-controls="tokens" aria-selected="false"
+          >Tokens de API
+          </a>
+        </div>
+      </aside>
+
+      <section class="hikari-settings-panel">
+        <div class="tab-content" id="v-pills-tabContent">
+          <div class="tab-pane fade show active" id="profile" role="tabpanel">
+            {% with form = Forms.self.SettingsForm(language=language, country=country) %}
+              <form
+                  method="post" accept-charset="utf-8" autocomplete="off" role="form"
+                  x-data="SettingsForm"
+                  @submit.prevent="updateProfile()"
+                  class="hikari-settings-form"
+              >
+                <header class="hikari-settings-section">
+                  <h2>Perfil do competidor</h2>
+                  <p>Use dados que ajudem a organização a identificar sua conta durante a competição.</p>
+                </header>
+
+                <div class="hikari-field">
+                  <label class="form-label" for="{{ form.name.id }}">Nome de usuário</label>
+                  {{ form.name(class="form-control", value=name) }}
+                </div>
+
+                <div class="hikari-field">
+                  <label class="form-label" for="{{ form.email.id }}">E-mail</label>
+                  {{ form.email(class="form-control", value=email) }}
+                </div>
+
+                <div class="hikari-field">
+                  <label class="form-label" for="{{ form.language.id }}">Idioma</label>
+                  {{ form.language(class="form-select") }}
+                </div>
+
+                <header class="hikari-settings-section">
+                  <h2>Senha</h2>
+                  <p>Preencha a senha atual e a nova senha somente quando quiser alterar o acesso da conta.</p>
+                </header>
+
+                <div class="hikari-field">
+                  <label class="form-label" for="{{ form.confirm.id }}">Senha atual</label>
+                  {{ form.confirm(class="form-control", autocomplete="current-password") }}
+                </div>
+                <div class="hikari-field">
+                  <label class="form-label" for="{{ form.password.id }}">Nova senha</label>
+                  {{ form.password(class="form-control", autocomplete="new-password") }}
+                </div>
+
+                <header class="hikari-settings-section">
+                  <h2>Dados públicos</h2>
+                  <p>Essas informações aparecem no perfil público quando a competição permite listagem de participantes.</p>
+                </header>
+
+                <div class="hikari-field">
+                  <label class="form-label" for="{{ form.affiliation.id }}">Instituição</label>
+                  {{ form.affiliation(class="form-control", value=affiliation or "") }}
+                </div>
+                <div class="hikari-field">
+                  <label class="form-label" for="{{ form.website.id }}">Site</label>
+                  {{ form.website(class="form-control", value=website or "") }}
+                </div>
+                <div class="hikari-field">
+                  <label class="form-label" for="{{ form.country.id }}">País</label>
+                  {{ form.country(class="form-select") }}
+                </div>
+
+                {{ render_extra_fields(form.extra) }}
+
+                <div id="results" class="mb-3">
+                  <div
+                      class="alert alert-success alert-dismissible submit-row" role="alert"
+                      x-cloak="success" x-show="success"
+                  >
+                    <strong>Perfil atualizado.</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar">
+                    </button>
+                  </div>
+
+
+                  <template x-for="(msg, idx) in errors" :key="idx">
+                    <div class="alert alert-danger alert-dismissible" role="alert">
+                      <span class="sr-only">{% trans %}Error:{% endtrans %}</span>
+                      <span x-text="msg"></span>
+                      <button
+                          type="button" class="btn-close" data-bs-dismiss="alert"
+                          aria-label="Fechar"
+                      >
+                      </button>
+                    </div>
+                  </template>
+                </div>
+
+                <div class="hikari-settings-actions">
+                  {{ form.submit(class="btn btn-primary px-4", value="Salvar alterações") }}
+                </div>
+              </form>
+            {% endwith %}
+          </div>
+
+          <div class="tab-pane fade" id="tokens" role="tabpanel">
+
+            {% with form = Forms.self.TokensForm() %}
+              <form method="POST" x-data="TokensForm" @submit.prevent="generateToken()" class="hikari-settings-form">
+                <div class="modal fade" tabindex="-1" x-ref="tokenModal">
+                  <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title">Token gerado</h5>
+                        <button
+                            type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Fechar"
+                        ></button>
+                      </div>
+
+                      <div class="modal-body">
+                        <p>Copie o token agora. Ele não será exibido novamente.</p>
+
+                        <div class="input-group mb-3">
+                          <input
+                              type="text" class="form-control bg-white" x-ref="token"
+                              x-model="token" readonly
+                          >
+                          <button
+                              class="btn btn-outline-secondary px-3" type="button"
+                              @click="copyToken()"
+                          >
+                            <i class="fas fa-clipboard"></i>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                          Entendi
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <header class="hikari-settings-section">
+                  <h2>Tokens de API</h2>
+                  <p>Use tokens apenas para integrações controladas. Revogue tokens que não estiverem mais em uso.</p>
+                </header>
+
+                <div class="hikari-field">
+                  <label class="form-label" for="{{ form.expiration.id }}">Vencimento</label>
+                  {{ form.expiration(class="form-control") }}
+                </div>
+
+                <div class="hikari-field">
+                  <label class="form-label" for="{{ form.description.id }}">Descrição de uso</label>
+                  {{ form.description(class="form-control", rows="3") }}
+                </div>
+
+                <div class="hikari-settings-actions">
+                  {{ form.submit(class="btn btn-primary px-4", value="Gerar token") }}
+                </div>
+              </form>
+            {% endwith %}
+
+            {# Alpine scope wraps both the table and its delete modal so $refs resolve correctly #}
+            <div x-data="Tokens">
+              <div
+                  class="modal fade" x-ref="confirmModal" tabindex="-1" role="dialog"
+                  aria-modal="true"
+              >
+                <div class="modal-dialog" role="document">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title">Excluir token</h5>
+                      <button
+                          type="button" class="btn-close" data-bs-dismiss="modal"
+                          aria-label="Fechar"
+                      ></button>
+                    </div>
+
+                    <div class="modal-body">
+                      <p>Esta ação é irreversível. O token será revogado imediatamente.</p>
+                    </div>
+
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancelar
+                      </button>
+                      <button
+                          type="button" class="btn btn-danger" data-bs-dismiss="modal"
+                          @click="deleteSelectedToken()"
+                      >
+                        Excluir token
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {% if tokens %}
+                <header class="hikari-settings-section" style="margin-top:1.6rem">
+                  <h2>Tokens ativos</h2>
+                  <p>Revogue qualquer token que não esteja mais em uso para reduzir superfície de ataque.</p>
+                </header>
+
+                <table class="table table-striped" aria-label="Tokens de API ativos">
+                  <thead>
+                    <tr>
+                      <th scope="col" class="text-center">Criado em</th>
+                      <th scope="col">Vencimento</th>
+                      <th scope="col">Descrição</th>
+                      <th scope="col" class="text-center">Revogar</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for token in tokens %}
+                      <tr x-ref="token-{{ token.id }}">
+                        <td class="text-center">
+                          <span data-time="{{ token.created | isoformat }}"></span>
+                        </td>
+                        <td>
+                          <span data-time="{{ token.expiration | isoformat }}"></span>
+                        </td>
+                        <td>
+                          <span>{{ token.description | default('—', true) }}</span>
+                        </td>
+                        <td class="text-center">
+                          <span
+                              class="delete-token"
+                              role="button"
+                              aria-label="Revogar token"
+                              style="cursor:pointer"
+                              @click="deleteTokenModal({{ token.id }})"
+                          >
+                            <i class="fas fa-times"></i>
+                          </span>
+                        </td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+
+              {% else %}
+                <p class="mt-3" style="color:var(--hikari-text-muted);font-size:0.92rem">
+                  Nenhum token ativo. Gere um token acima para integrações externas.
+                </p>
+              {% endif %}
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/settings.js") }}
+  <script>
+    (() => {
+      const settingsRoot = document.querySelector(".hikari-settings");
+      if (!settingsRoot) {
+        return;
+      }
+
+      const tabButtons = Array.from(settingsRoot.querySelectorAll("[data-settings-target]"));
+      const tabPanes = Array.from(settingsRoot.querySelectorAll(".tab-pane"));
+
+      const activateTab = (selectedTab, options = {}) => {
+        const targetSelector = selectedTab.getAttribute("data-settings-target");
+        const selectedPane = settingsRoot.querySelector(targetSelector);
+        if (!selectedPane) {
+          return;
+        }
+
+        tabButtons.forEach((tabButton) => {
+          const isSelected = tabButton === selectedTab;
+          tabButton.classList.toggle("active", isSelected);
+          tabButton.setAttribute("aria-selected", isSelected ? "true" : "false");
+        });
+
+        tabPanes.forEach((tabPane) => {
+          const isSelected = tabPane === selectedPane;
+          tabPane.classList.toggle("active", isSelected);
+          tabPane.classList.toggle("show", isSelected);
+        });
+
+        if (options.updateHash) {
+          window.history.replaceState(null, "", targetSelector);
+        }
+      };
+
+      tabButtons.forEach((tabButton) => {
+        tabButton.addEventListener("click", (event) => {
+          event.preventDefault();
+          activateTab(tabButton, { updateHash: true });
+        });
+      });
+
+      const tabForHash = () => {
+        if (!window.location.hash) {
+          return null;
+        }
+        return tabButtons.find((tabButton) => {
+          return tabButton.getAttribute("data-settings-target") === window.location.hash;
+        });
+      };
+
+      const activateInitialTab = () => {
+        const activeTab = tabButtons.find((tabButton) => tabButton.classList.contains("active"));
+        const initialTab = tabForHash() || activeTab || tabButtons[0];
+        if (initialTab) {
+          activateTab(initialTab);
+        }
+      };
+
+      window.addEventListener("hashchange", () => {
+        const selectedTab = tabForHash();
+        if (selectedTab) {
+          activateTab(selectedTab);
+        }
+      });
+
+      activateInitialTab();
+    })();
+  </script>
+{% endblock %}

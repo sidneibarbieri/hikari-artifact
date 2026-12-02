@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block stylesheets %}
+{{ super() }}
+<link rel="stylesheet" href="/plugins/hikari_plugin/assets/theme.css">
+<link rel="stylesheet" href="/plugins/hikari_plugin/assets/research.css">
+{% endblock %}
+
+{% block content %}
+<main class="hikari-questionnaire">
+  <header class="hikari-questionnaire-header">
+    <p class="hikari-eyebrow">Instrumento de pesquisa</p>
+    <h1>Questionário da competição</h1>
+    <p>
+      As respostas ficam armazenadas na plataforma e vinculadas à sua conta, equipe
+      e competição. Preencha após a competição. O formulário registra perfil,
+      experiência, carga de trabalho, usabilidade, aprendizado percebido,
+      etapas investigadas e observações qualitativas.
+    </p>
+    <p class="hikari-questionnaire-certificado">
+      Depois do encerramento, responder ao questionário libera o
+      <a href="{{ url_for('hikariplugin.certificado') }}">certificado de participação</a>.
+    </p>
+  </header>
+
+  <form method="post" class="hikari-questionnaire-form" novalidate>
+    {{ form.nonce() }}
+    {{ form.phase() }}
+
+    {% for section_id, title, description, fields in sections %}
+      <section class="hikari-question-group" id="hq-{{ section_id }}">
+        <header>
+          <h2>{{ title }}</h2>
+          <p>{{ description }}</p>
+        </header>
+        <div class="hikari-question-grid">
+          {% for field in fields %}
+            <div class="hikari-question hikari-question--{{ field.type|lower }}">
+              <label for="{{ field.id }}">{{ field.label.text }}</label>
+              {% if field.type == 'TextAreaField' %}
+                {% if field.name == 'most_valuable_technique' %}
+                  {{ field(rows=3, class="hikari-input hikari-input--text", placeholder="Ex.: correlacionei eventos por endereço IP e horário.") }}
+                {% elif field.name == 'biggest_learning_blocker' %}
+                  {{ field(rows=3, class="hikari-input hikari-input--text", placeholder="Ex.: faltaram exemplos de consulta; uma dica inicial ajudaria.") }}
+                {% else %}
+                  {{ field(rows=3, class="hikari-input hikari-input--text") }}
+                {% endif %}
+              {% elif field.type in ['SelectMultipleField', '_MultiCheckbox'] %}
+                {{ field(class="hikari-checkboxes") }}
+              {% elif field.type == 'SelectField' %}
+                {{ field(class="hikari-input hikari-input--select") }}
+              {% else %}
+                {{ field(class="hikari-input") }}
+              {% endif %}
+              {% if field.errors %}
+                <ul class="hikari-field-errors">
+                  {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+
+    <footer class="hikari-questionnaire-submit">
+      {{ form.submit(class="hikari-action hikari-action-primary") }}
+    </footer>
+  </form>
+</main>
+{% endblock %}

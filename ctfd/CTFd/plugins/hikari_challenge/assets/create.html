@@ -1,0 +1,93 @@
+{% block header %}
+{% for tipo, aviso in get_flashed_messages(with_categories=true) %}
+<p class="alert alert-{{ tipo }}" role="alert">{{ aviso }}</p>
+{% endfor %}
+{% endblock %}
+
+<form id="HikariChallengeForm" method="POST" action="{{url_for('hikariplugin.hk_add_challenge')}}" enctype="multipart/form-data">
+{% block name %}
+<div class="form-group">
+    <label>
+        Nome<br>
+        <small class="form-text text-muted">
+            O título que as equipes veem.
+        </small>
+    </label>
+    <input type="text" class="form-control" name="name" placeholder="Título do desafio" required>
+</div>
+{% endblock %}
+
+{% block category %}
+	<div class="form-group">
+		<label>
+			Categoria<br>
+			<small class="form-text text-muted">
+				A tática em que o desafio aparece agrupado.
+			</small>
+		</label>
+		<input type="text" class="form-control" name="category" placeholder="Categoria do desafio" required>
+	</div>
+{% endblock %}
+
+
+{% block message %}
+<div class="form-group">
+    <label>
+        Enunciado<br>
+        <small class="form-text text-muted">
+            O texto que apresenta o desafio às equipes.
+        </small>
+    </label>
+    <textarea id="new-desc-editor" class="form-control markdown" name="description" rows="10" required></textarea>
+</div>
+{% endblock %}
+
+{% block value %}
+<div class="form-group">
+    <label>
+        Pontos<br>
+        <small class="form-text text-muted">
+            Quantos pontos a equipe recebe ao resolver o desafio.
+        </small>
+    </label>
+    <input type="number" class="form-control" name="value" placeholder="Pontos" required>
+</div>
+
+{% endblock %}
+
+{% block UploadForm %}
+<div id="uploadForm">
+    <input type="file" name="file_log" id="fileInput">
+</div>
+
+
+<br>
+<br>
+<div id="MessageStatus">
+    <span>       
+    </span>
+</div>
+
+{% endblock %}
+
+{% block type %}
+	<input type="hidden" value="hikari" name="type" id="chaltype">
+{% endblock %}
+
+{% block submit %}
+<input type="hidden" name="nonce" id="nonce">
+<input id="createBtn" class="btn btn-primary float-right" type="submit" value="Criar desafio">
+
+<script>
+// O nonce só existe depois que o CTFd carrega; entra no formulário no momento de enviar.
+document.getElementById("createBtn").addEventListener("click", (clique) => {
+    clique.preventDefault();
+    const formulario = document.getElementById("HikariChallengeForm");
+    formulario.elements.nonce.value = CTFd.config.csrfNonce;
+    HTMLFormElement.prototype.submit.call(formulario);
+});
+</script>
+
+{% endblock %}
+
+</form>

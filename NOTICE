@@ -1,0 +1,132 @@
+AVISOS DE PROVENIÊNCIA — HIKARI
+
+Este arquivo registra o que é autoria própria, o que é de terceiros, e o que
+distingue esta obra do projeto anterior de nome semelhante.
+
+A obra chama-se Hikari, nome declarado em `hikari_version` e legível em
+/hikari/versao. Este arquivo existe para que a proveniência seja verificável
+sem depender de memória.
+
+--------------------------------------------------------------------------
+AUTORIA PRÓPRIA
+--------------------------------------------------------------------------
+
+Sidnei Barbieri <sidneibarbieri@gmail.com>, 2025-2026.
+
+  ctfd/CTFd/plugins/hikari_plugin/     plugin da plataforma
+  ctfd/CTFd/plugins/hikari_challenge/  tipo de desafio e liberação por onda
+
+    Escritos para esta obra; a medição em "Distinção em relação ao Hikari
+    original" confirma que nada neles vem do projeto anterior.
+  deploy/                              operação, curadoria e conferências
+  docs/                                documentação
+
+OBRA DERIVADA, com titularidade limitada às modificações:
+
+  ctfd/CTFd/themes/hikari-theme/       bifurcação do tema core-beta do CTFd
+
+    O tema não é obra original. Nasceu do core-beta do CTFd, mantém a licença
+    Apache 2.0 daquele projeto em ctfd/CTFd/themes/hikari-theme/LICENSE, e
+    treze dos seus quatorze templates descendem de homônimos do original. A
+    titularidade reivindicada aqui alcança apenas as modificações: identidade
+    visual, tradução para português, bloco da solução comentada, ajustes de
+    acessibilidade e a classificação renderizada no servidor.
+
+    Declarar isto com precisão é o que sustenta a reivindicação sobre o que é
+    de fato original. Reivindicação excessiva enfraquece o documento inteiro.
+
+  ctfd/ (arquivos do núcleo do CTFd 3.7.3 alterados)
+
+    Os 45 arquivos listados em deploy/registro/alterados-do-ctfd-3.7.3.txt,
+    gerado por comparação com a versão publicada do CTFd. A titularidade
+    alcança só as alterações.
+
+CONTEÚDO DE DESAFIOS, fora da titularidade desta obra:
+
+    Enunciados, respostas e dados de cenário escritos por colaboradores das
+    edições seguem com seus autores. Os módulos de curadoria que os carregam
+    estão fora do pacote depositado no INPI (deploy/registro/montar_pacote_inpi.py).
+
+--------------------------------------------------------------------------
+OBRA DE TERCEIROS INCORPORADA
+--------------------------------------------------------------------------
+
+CTFd — Copyright CTFd LLC — Apache License 2.0
+  Licença preservada em ctfd/LICENSE.
+
+  Modificações introduzidas por esta obra, conforme exige a seção 4(b) da
+  Apache 2.0:
+
+    - tipo de desafio próprio, com liberação progressiva de evidência
+    - tema próprio, substituindo core-beta na superfície do competidor
+    - registro de atividade com atribuição por pessoa e por equipe
+    - passarela autenticada para Kibana, com classificação forense da consulta
+    - controle de execução cronometrada, com pausa, extensão e reagendamento
+    - placar ao vivo e tela de premiação próprios
+    - painel de análise científica e questionário local
+    - solução comentada, com renúncia de pontuação registrada
+    - portão de curadoria: solubilidade, determinismo, estabilidade temporal
+
+Elasticsearch, Kibana, Logstash, Kafka, MariaDB, Redis — componentes de
+infraestrutura, executados sem modificação, sob suas licenças originais.
+
+--------------------------------------------------------------------------
+DISTINÇÃO EM RELAÇÃO AO HIKARI ORIGINAL
+--------------------------------------------------------------------------
+
+Existe um projeto anterior de mesmo nome, publicado em
+https://github.com/c2dc/hikari e descrito no artigo "HIKARI – Desafios Reais,
+Ameaças Ocultas" (SBSeg 2025),
+https://sol.sbc.org.br/index.php/sbseg/article/view/36637
+
+Aquele repositório não declara licença: o GitHub não registra nenhuma, os
+únicos arquivos de licença nele são o Apache 2.0 do próprio CTFd, e o README
+atribui a manutenção ao laboratório C2DC do ITA. Seus 18 commits, de 17 de
+maio a 2 de junho de 2025, são de Sidnei Barbieri.
+
+Esta obra não descende daquele código. Medida em 1º de dezembro de 2026 com
+deploy/local/proveniencia/medir.py, 41 das 31.337 linhas significativas do
+código próprio (0,13%) também aparecem naquele repositório, descontadas as que
+os dois têm por descenderem do CTFd, as idiomáticas e a sintaxe pura dos
+formatos. Nenhuma delas é escolha de expressão: são o que a ferramenta de
+terceiros impõe a quem a usa.
+
+  - parâmetros do Logstash e do Kafka (endereço do broker, codec, índice)
+  - o formato do papel de acesso da API do Kibana
+  - instruções de import de bibliotecas
+  - nomes que o CTFd exige do tipo de desafio e dos seus templates
+  - o "location / {" do Nginx e o "import random" do Python
+
+O que antes vinha daquele projeto — o esqueleto do tipo de desafio, o modelo,
+os formulários, o aviso por e-mail, o cadastro de desafio pelo painel e as
+folhas de estilo — foi reescrito ou removido entre 14 de setembro e 1º de
+dezembro de 2026 (143 linhas, 0,52%, na primeira medição). A medição é refeita
+por qualquer pessoa com os dois repositórios, e é essa possibilidade — não a
+afirmação — que dá valor a este registro.
+
+A arquitetura difere da descrita naquele artigo. As diferenças estruturais
+são:
+
+  - injeção progressiva de evidência governada por pré-requisitos de desafio,
+    com reserva atômica antes da publicação
+  - plano de dados Kafka -> Logstash -> Elasticsearch, com retenção declarada
+  - atribuição forense da consulta ao SIEM, por pessoa e por equipe
+  - portão de curadoria que reprova gabarito discordante, resposta empatada e
+    resposta que muda quando a evidência cresce
+  - execução cronometrada como entidade de primeira classe, com controle de
+    janela em andamento
+
+"Hikari" é hoje a marca de interface desta implantação, mantida por decisão do
+autor. A marca e o slogan são declarados em constantes e chegam às telas por
+um único ponto, de modo que podem ser trocados sem alterar a obra.
+
+--------------------------------------------------------------------------
+PROVENIÊNCIA VERIFICÁVEL
+--------------------------------------------------------------------------
+
+  histórico   commits assinados por sidneibarbieri@gmail.com
+  marcações   v1.0.0-reseg2026 é a construção que rodou o RESEG 2026
+              v1.1.0 é a estabilização posterior
+              v1.2.0 é a linhagem da Ciber Week Brisanet 2026
+              v1.2.3 é a versão depositada no INPI
+  registro    CHANGELOG.md descreve cada linhagem

@@ -1,0 +1,12 @@
+{# A página que diz por que a pessoa não chegou aonde queria, e para onde ir
+   agora. Um só desenho para acesso negado, página inexistente, excesso de
+   pedidos e falha do servidor, com o mesmo cabeçalho das demais telas. #}
+{% macro pagina_de_aviso(sobretitulo, titulo) %}
+<main class="container hikari-aviso">
+  <header class="hikari-cabecalho">
+    <p class="hikari-eyebrow">{{ sobretitulo }}</p>
+    <h1>{{ titulo }}</h1>
+  </header>
+  {{ caller() }}
+</main>
+{% endmacro %}

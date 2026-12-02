@@ -1,0 +1,304 @@
+/* A tela da premiação.
+ *
+ * Não é o placar: ninguém acompanha uma disputa aqui, anuncia-se um resultado.
+ * Por isso o pódio ocupa o centro, o troféu marca só o campeão, e a margem sobre
+ * o segundo vem escrita — é a informação que a plateia quer e que um pódio
+ * sozinho não dá.
+ */
+
+.podio {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.podio-cabecalho {
+    text-align: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--hikari-border);
+}
+.podio-cabecalho h1 {
+    margin: 0.35rem 0 0.6rem;
+    font-family: var(--hikari-font-display);
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.05;
+}
+.podio-subtitulo {
+    margin: 0 0 0.9rem;
+    color: var(--hikari-text-muted);
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
+}
+.podio-resumo {
+    margin: 0;
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-md);
+}
+
+.podio-palco {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: end;
+    justify-items: center;
+}
+.podio-palco--curto {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 240px));
+    justify-content: center;
+}
+
+.podio-degrau {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+}
+.podio-quem { text-align: center; }
+.podio-degrau { --podio-metal: #d4a35a; }
+.podio-degrau--2 { --podio-metal: #b9c2cc; }
+.podio-degrau--3 { --podio-metal: #c08457; }
+.insignias-definicoes { position: absolute; width: 0; height: 0; overflow: hidden; }
+.insignia { flex: none; width: 1.5rem; height: 1.5rem; }
+.podio-insignia {
+    display: block;
+    width: 2.6rem;
+    height: 2.6rem;
+    margin: 0 auto 0.4rem;
+    color: var(--podio-metal);
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--podio-metal) 40%, transparent));
+}
+.podio-degrau--1 .podio-insignia {
+    width: 3.6rem;
+    height: 3.6rem;
+    animation: podio-brilho-do-trofeu 4.5s ease-in-out infinite;
+}
+@keyframes podio-brilho-do-trofeu {
+    0%, 100% { filter: drop-shadow(0 0 6px rgba(212, 163, 90, 0.3)); }
+    50% { filter: drop-shadow(0 0 18px rgba(212, 163, 90, 0.7)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .podio-degrau--1 .podio-insignia { animation: none; }
+}
+
+.podio-nome {
+    font-size: var(--hikari-size-lg);
+    font-weight: 600;
+    line-height: 1.25;
+}
+.podio-degrau--1 .podio-nome {
+    font-family: var(--hikari-font-display);
+    font-size: var(--hikari-size-xl);
+}
+.podio-pontos {
+    margin-top: 0.3rem;
+    font-family: var(--hikari-font-display);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--hikari-primary-strong);
+}
+.podio-degrau--1 .podio-pontos {
+    font-size: 2.6rem;
+    color: var(--hikari-accent);
+}
+.podio-pontos span {
+    margin-left: 0.3rem;
+    color: var(--hikari-text-muted);
+    font-family: var(--hikari-font);
+    font-size: var(--hikari-size-sm);
+    font-weight: 600;
+}
+.podio-acertos {
+    margin-top: 0.25rem;
+    color: var(--hikari-text-dim);
+    font-size: var(--hikari-size-sm);
+}
+
+.podio-bloco {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    padding-top: 0.9rem;
+    border: 1px solid var(--hikari-border);
+    border-bottom: none;
+    border-radius: var(--hikari-radius) var(--hikari-radius) 0 0;
+    background: linear-gradient(180deg, var(--hikari-surface-2), var(--hikari-surface));
+    color: var(--hikari-text-muted);
+    font-family: var(--hikari-font-display);
+    font-size: var(--hikari-size-xl);
+}
+.podio-degrau--2 .podio-bloco,
+.podio-degrau--3 .podio-bloco {
+    border-top: 2px solid var(--podio-metal);
+    color: var(--podio-metal);
+}
+.podio-degrau--1 .podio-bloco {
+    border-color: rgba(212, 163, 90, 0.4);
+    background: linear-gradient(180deg, var(--hikari-accent-soft), var(--hikari-surface));
+    color: var(--hikari-accent);
+}
+
+.podio-margem {
+    margin: 0;
+    text-align: center;
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-md);
+}
+.podio-margem strong { color: var(--hikari-text); font-weight: 600; }
+
+/* Os prêmios individuais ficam abaixo do pódio e acima das listas: são anunciados
+   logo depois das equipes, e cada um traz o número que o sustenta. */
+.podio-destaques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+}
+.podio-destaque {
+    padding: 1.2rem 1.1rem;
+    text-align: center;
+    border: 1px solid var(--hikari-border);
+    border-top: 2px solid var(--hikari-accent);
+    border-radius: var(--hikari-radius);
+    background: var(--hikari-surface);
+}
+.podio-destaque p { margin: 0; }
+.podio-destaque-insignia {
+    display: block;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin: 0 auto 0.6rem;
+    padding: 0.45rem;
+    color: var(--hikari-accent);
+    border-radius: var(--hikari-radius-pill);
+    background: var(--hikari-accent-soft);
+}
+.podio-destaque-criterio {
+    margin-top: 0.35rem !important;
+    color: var(--hikari-text-dim);
+    font-size: var(--hikari-size-xs);
+}
+.podio-destaque-nome {
+    margin-top: 0.5rem !important;
+    font-family: var(--hikari-font-display);
+    font-size: var(--hikari-size-xl);
+    line-height: 1.2;
+}
+.podio-destaque-equipe {
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-sm);
+}
+.podio-destaque-valor {
+    margin-top: 0.6rem !important;
+    color: var(--hikari-accent);
+    font-family: var(--hikari-font-display);
+    font-size: var(--hikari-size-lg);
+}
+.podio-destaque-nota {
+    margin-top: 0.5rem !important;
+    color: var(--hikari-text-dim);
+    font-size: var(--hikari-size-sm);
+}
+
+.podio-colunas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.25rem;
+}
+
+.podio-painel {
+    padding: 1.1rem;
+    border: 1px solid var(--hikari-border);
+    border-radius: var(--hikari-radius);
+    background: var(--hikari-surface);
+}
+.podio-painel header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.podio-painel h2 {
+    margin: 0;
+    font-size: var(--hikari-size-lg);
+}
+.podio-painel header span {
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-2xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.podio-lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+.podio-lista li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto auto;
+    gap: 0.9rem;
+    align-items: baseline;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--hikari-border-soft);
+    border-radius: var(--hikari-radius-sm);
+    background: var(--hikari-surface-2);
+}
+.podio-lista--destaque {
+    border-color: rgba(16, 185, 129, 0.3);
+    background: var(--hikari-primary-soft);
+}
+.podio-lista-pos {
+    font-family: var(--hikari-font-display);
+    color: var(--hikari-text-muted);
+}
+.podio-lista--destaque .podio-lista-pos { color: var(--hikari-primary-strong); }
+.podio-lista-nome { font-weight: 600; }
+.podio-lista-acertos { color: var(--hikari-text-dim); font-size: var(--hikari-size-sm); }
+.podio-lista-pontos {
+    min-width: 4.5rem;
+    text-align: right;
+    font-family: var(--hikari-font-display);
+    font-size: var(--hikari-size-lg);
+}
+
+.podio-rodape {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--hikari-border);
+    color: var(--hikari-text-dim);
+    font-size: var(--hikari-size-sm);
+}
+
+@media (max-width: 640px) {
+    .podio-palco { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+    .podio-bloco { height: auto !important; padding: 0.6rem 0; }
+}
+
+.podio-acoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    text-align: left;
+}
+.podio-espera {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-lg);
+}
+.podio-espera p { margin: 0; }

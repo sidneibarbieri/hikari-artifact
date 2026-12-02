@@ -1,0 +1,2 @@
+# O certificado de participação é desenhado em PDF no servidor.
+reportlab==4.0.4

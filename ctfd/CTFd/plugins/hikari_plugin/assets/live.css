@@ -1,0 +1,1076 @@
+.hikari-live {
+    width: min(1320px, 100% - 2rem);
+    margin: 1.5rem auto 3rem;
+    color: var(--hikari-text);
+}
+
+.live-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.5rem;
+    align-items: end;
+    min-height: 8rem;
+    padding: 1.2rem 0 1.35rem;
+    border-bottom: 1px solid var(--hikari-border);
+}
+
+.live-header h1 {
+    max-width: none;
+    margin: 0.15rem 0 0.75rem;
+    font-family: var(--hikari-font-display);
+    /* Agora é o nome da competição, mais longo que "Placar ao vivo". */
+    font-size: clamp(2.2rem, 4.4vw, 4.2rem);
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+.live-subtitle {
+    max-width: 78ch;
+    margin: 0;
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-md);
+}
+
+.live-clock {
+    min-width: 14rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--hikari-border);
+    border-radius: var(--hikari-radius);
+    background: linear-gradient(180deg, rgba(18, 27, 39, 0.9), rgba(12, 18, 27, 0.9));
+}
+
+.live-clock span,
+.live-panel header span {
+    display: block;
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-2xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.live-clock strong {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--hikari-primary-strong);
+    font-family: var(--hikari-font-display);
+    font-size: var(--hikari-size-lg);
+}
+
+.live-panel {
+    border: 1px solid var(--hikari-border);
+    border-radius: var(--hikari-radius);
+    background:
+        radial-gradient(500px 240px at 86% 0%, rgba(16, 185, 129, 0.08), transparent 62%),
+        var(--hikari-surface);
+}
+
+.live-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1.4fr) minmax(20rem, 0.8fr);
+    margin-bottom: 1rem;
+}
+
+.live-grid--lower {
+    grid-template-columns: 1fr;
+}
+
+.live-panel {
+    padding: 1.1rem;
+    overflow: hidden;
+}
+
+.live-panel header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+    margin-bottom: 1rem;
+}
+
+.live-panel h2 {
+    margin: 0;
+    font-size: var(--hikari-size-lg);
+}
+
+.live-bars {
+    display: grid;
+    gap: 0.72rem;
+}
+
+.live-rank-row {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr) 5.5rem;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.live-rank-row > span:first-child {
+    color: var(--hikari-accent);
+    font-family: var(--hikari-font-display);
+    font-weight: 700;
+    text-align: right;
+}
+
+.live-rank-main {
+    min-width: 0;
+}
+
+.live-rank-title {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+    margin-bottom: 0.35rem;
+    color: var(--hikari-text);
+    font-weight: 700;
+}
+
+.live-rank-title span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.live-rank-title span:last-child {
+    white-space: nowrap;
+}
+
+.live-track {
+    height: 0.62rem;
+    overflow: hidden;
+    border-radius: var(--hikari-radius-pill);
+    background: rgba(154, 167, 183, 0.12);
+}
+
+.live-fill {
+    width: var(--live-width, 0%);
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--hikari-primary), var(--hikari-accent));
+    transition: width 500ms ease;
+}
+
+.live-rank-meta {
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-xs);
+    text-align: right;
+}
+
+.live-chart-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.28fr);
+    gap: 1.15rem;
+    align-items: stretch;
+}
+
+.live-chart {
+    display: block;
+    width: 100%;
+    height: clamp(22rem, 38vw, 30rem);
+    border-radius: var(--hikari-radius);
+    background:
+        linear-gradient(rgba(154, 167, 183, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(154, 167, 183, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.live-chart path {
+    fill: none;
+    stroke: var(--live-line, var(--hikari-primary-strong));
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.live-chart circle {
+    fill: var(--live-line, var(--hikari-accent));
+}
+
+.live-chart text {
+    fill: var(--hikari-text);
+    font-family: var(--hikari-font-body);
+    font-size: var(--hikari-size-sm);
+    font-weight: 700;
+    paint-order: stroke;
+    stroke: rgba(3, 7, 13, 0.86);
+    stroke-width: 4px;
+}
+
+.live-chart text.live-axis-label {
+    fill: var(--hikari-text-muted);
+    font-size: var(--hikari-size-2xs);
+    font-weight: 800;
+    stroke: none;
+}
+
+/* Sem linha para desenhar, a grade vazia ocuparia meia tela: fica só o aviso. */
+.live-chart-shell--vazio {
+    grid-template-columns: minmax(0, 1fr);
+}
+.live-chart-shell--vazio .live-chart {
+    display: none;
+}
+.live-chart-shell--vazio .live-chart-legend {
+    min-height: 6rem;
+    place-content: center;
+}
+.live-chart-legend {
+    display: grid;
+    align-content: stretch;
+    gap: 0.55rem;
+    min-width: 0;
+}
+
+.live-legend-row {
+    display: grid;
+    grid-template-columns: 0.8rem minmax(0, 1fr) auto;
+    gap: 0.55rem;
+    align-items: center;
+    padding: 0.8rem 0.85rem;
+    border: 1px solid rgba(154, 167, 183, 0.15);
+    border-radius: var(--hikari-radius);
+    background: rgba(8, 13, 21, 0.68);
+}
+
+.live-legend-swatch {
+    width: 0.72rem;
+    height: 0.72rem;
+    border-radius: var(--hikari-radius-pill);
+    background: var(--live-line, var(--hikari-primary-strong));
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--live-line, var(--hikari-primary-strong)) 16%, transparent);
+}
+
+.live-legend-main {
+    min-width: 0;
+}
+
+.live-legend-main strong,
+.live-legend-main span {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.live-legend-main span,
+.live-legend-score {
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-xs);
+}
+
+.live-legend-score {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.live-ticker {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.live-solve {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.live-solve:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.live-solve strong,
+.live-solve span {
+    overflow-wrap: anywhere;
+}
+
+.live-solve p {
+    margin: 0.2rem 0 0;
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-sm);
+}
+
+/* First blood. A quiet marker: it should read as a fact on the board, not as
+   an ornament competing with the standings for attention. */
+.live-solve-first {
+    border-left: 2px solid var(--hikari-accent);
+    padding-left: 0.6rem;
+    margin-left: -0.6rem;
+}
+
+.live-first-blood {
+    display: inline-block;
+    padding: 0.1rem 0.4rem;
+    color: var(--hikari-accent);
+    background-color: var(--hikari-accent-soft);
+    border: 1px solid var(--hikari-accent-soft);
+    border-radius: var(--hikari-radius-pill);
+    font-family: var(--hikari-font);
+    font-size: var(--hikari-size-2xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+}
+
+.live-solve-value {
+    color: var(--hikari-primary-strong);
+    font-family: var(--hikari-font-display);
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .live-header,
+    .live-grid,
+    .live-grid--lower {
+        grid-template-columns: 1fr;
+    }
+
+    .live-header {
+        min-height: auto;
+    }
+
+    .live-clock {
+        min-width: 0;
+    }
+
+    .live-chart-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .live-panel header {
+        display: block;
+    }
+
+    .live-rank-row {
+        grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    .live-rank-meta {
+        grid-column: 2;
+        text-align: left;
+    }
+}
+
+/* ------------------------------------------------ o tempo e o movimento */
+/* Emotion here comes from what the board says, not from decoration: the clock
+   appears only when it changes how people watch, and motion marks the moment
+   something happened. Everything stops for a viewer who asked for less. */
+.live-header-side {
+    display: flex;
+    align-items: stretch;
+    gap: 0.75rem;
+}
+/* Durante a prova o relógio é sóbrio, no verde da plataforma. Na reta final
+   ele assume o dourado, e no último minuto o vermelho que respira. */
+.live-countdown {
+    min-width: 11rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid color-mix(in srgb, var(--hikari-primary) 55%, var(--hikari-border));
+    border-radius: var(--hikari-radius);
+    background: linear-gradient(180deg, rgba(8, 28, 22, 0.92), rgba(6, 16, 14, 0.92));
+    animation: live-surgir 420ms ease-out;
+}
+.live-countdown strong { color: var(--hikari-primary-strong) !important; }
+.live-countdown--reta-final {
+    border-color: var(--hikari-accent);
+    background: linear-gradient(180deg, rgba(30, 24, 12, 0.92), rgba(18, 14, 8, 0.92));
+}
+.live-countdown--reta-final strong { color: var(--hikari-accent) !important; }
+.live-countdown span {
+    display: block;
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-2xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.live-countdown strong {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--hikari-accent);
+    font-family: var(--hikari-font-display);
+    font-size: var(--hikari-size-xl);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+/* The final minute is the only moment that earns a pulse, and even then it is
+   the breathing kind rather than a blink. */
+.live-countdown--urgente {
+    border-color: var(--hikari-danger, #f87171);
+}
+.live-countdown--urgente strong {
+    color: var(--hikari-danger, #f87171) !important;
+    animation: live-respirar 1s ease-in-out infinite;
+}
+
+.live-rank-row--subiu {
+    animation: live-subiu 1.6s ease-out;
+}
+.live-solve--novo {
+    animation: live-chegou 620ms ease-out;
+}
+
+@keyframes live-surgir {
+    from { opacity: 0; transform: translateY(-0.35rem); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes live-respirar {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.55; }
+}
+@keyframes live-subiu {
+    0%   { background-color: rgba(52, 211, 153, 0.16); }
+    100% { background-color: transparent; }
+}
+@keyframes live-chegou {
+    from { opacity: 0; transform: translateX(-0.5rem); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Terminada a disputa, o placar aponta para o resultado. */
+.live-podio-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--hikari-accent, #d4a35a);
+  border-radius: 0.5rem;
+  color: var(--hikari-accent, #d4a35a);
+  font-weight: 600;
+  text-decoration: none;
+}
+.live-podio-link:hover,
+.live-podio-link:focus-visible { background: rgba(212, 163, 90, 0.12); }
+
+@media (prefers-reduced-motion: reduce) {
+    .live-countdown,
+    .live-countdown--urgente strong,
+    .live-rank-row--subiu,
+    .live-solve--novo {
+        animation: none;
+    }
+}
+
+@media (max-width: 48rem) {
+    .live-header-side {
+        flex-direction: column;
+    }
+}
+
+/* O convite ao questionário só existe depois do encerramento, e precisa ser a
+   coisa mais visível da tela sem parecer anúncio. */
+.live-convite {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 1.25rem;
+    padding: 1rem 1.25rem;
+    background-color: var(--hikari-primary-soft);
+    border: 1px solid var(--hikari-primary);
+    border-radius: var(--hikari-radius-sm, 8px);
+}
+.live-convite strong {
+    display: block;
+    color: var(--hikari-text);
+    font-size: 1.1rem;
+}
+.live-convite span {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-sm);
+}
+
+/* ------------------------------------------------------------- pódio vivo */
+/* O pódio acompanha a disputa: quem está no 1º, 2º e 3º agora, e os dois
+   prêmios individuais. Provisório até o encerramento, e dito assim. */
+.live-podio {
+    margin: 0 0 1rem;
+    padding: 1.1rem;
+    border: 1px solid rgba(212, 163, 90, 0.35);
+    border-radius: var(--hikari-radius);
+    background:
+        radial-gradient(600px 220px at 50% 0%, rgba(212, 163, 90, 0.10), transparent 70%),
+        var(--hikari-surface);
+}
+.live-podio > header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1rem;
+}
+.live-podio h2 {
+    margin: 0;
+    color: var(--hikari-accent);
+    font-size: var(--hikari-size-lg);
+}
+.live-podio > header span {
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-sm);
+}
+/* O pódio no centro, e os destaques numa faixa logo abaixo: cada prêmio com
+   largura para dizer nome, número e critério sem quebrar em quatro linhas. */
+.live-podio-corpo {
+    display: grid;
+    gap: 1rem;
+}
+/* 2º, 1º, 3º: a ordem de um pódio de verdade, com o campeão mais alto. */
+.live-degraus {
+    display: grid;
+    width: min(100%, 60rem);
+    margin: 0 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 0.75rem;
+}
+.live-degrau {
+    --live-metal: var(--hikari-accent);
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    overflow: hidden;
+    padding: 1rem 0.9rem 1.1rem;
+    text-align: center;
+    border: 1px solid color-mix(in srgb, var(--live-metal) 45%, var(--hikari-border));
+    border-bottom: 3px solid var(--live-metal);
+    border-radius: var(--hikari-radius) var(--hikari-radius) 0 0;
+    background:
+        radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--live-metal) 14%, transparent), transparent 70%),
+        linear-gradient(180deg, var(--hikari-surface-2), var(--hikari-surface));
+}
+/* Ouro, prata e bronze. O metal colore a insígnia, a borda e o número do lugar. */
+.live-degrau--1 { --live-metal: #d4a35a; order: 2; min-height: 11rem; }
+.live-degrau--2 { --live-metal: #b9c2cc; order: 1; min-height: 9rem; }
+.live-degrau--3 { --live-metal: #c08457; order: 3; min-height: 7.5rem; }
+.insignias-definicoes { position: absolute; width: 0; height: 0; overflow: hidden; }
+.insignia { flex: none; width: 1.5rem; height: 1.5rem; }
+.live-degrau-insignia {
+    width: 2.1rem;
+    height: 2.1rem;
+    color: var(--live-metal);
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--live-metal) 35%, transparent));
+}
+.live-degrau--1 .live-degrau-insignia {
+    width: 2.8rem;
+    height: 2.8rem;
+    animation: live-brilho-do-trofeu 4.5s ease-in-out infinite;
+}
+.live-degrau-lugar {
+    color: var(--live-metal);
+    font-family: var(--hikari-font-display);
+    font-size: var(--hikari-size-lg);
+    line-height: 1;
+}
+.live-degrau-nome {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: var(--hikari-size-md);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.live-degrau--1 .live-degrau-nome { font-family: var(--hikari-font-display); font-size: var(--hikari-size-xl); }
+.live-degrau-pontos {
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+/* Um reflexo atravessa o degrau do campeão de tempos em tempos: movimento que
+   se nota de longe sem disputar atenção com os números. */
+.live-degrau--1::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255, 236, 200, 0.10) 50%, transparent 60%);
+    transform: translateX(-100%);
+    animation: live-reflexo 7s ease-in-out infinite;
+    pointer-events: none;
+}
+.live-degrau--vago { border-style: dashed; border-bottom-style: solid; }
+.live-degrau--vago .live-degrau-insignia { opacity: 0.35; filter: none; animation: none; }
+.live-degrau--vago::after { display: none; }
+.live-degrau--vago .live-degrau-nome {
+    color: var(--hikari-text-dim);
+    font-family: var(--hikari-font);
+    font-size: var(--hikari-size-md);
+    font-weight: 600;
+}
+.live-degrau--chegou { animation: live-chegou 1.8s ease-out; }
+
+.live-destaques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.75rem;
+}
+.live-destaques:empty { display: none; }
+.live-destaque {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.7rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--hikari-border);
+    border-radius: var(--hikari-radius-sm, 8px);
+    background: var(--hikari-surface-2);
+    animation: live-surgir 500ms ease-out;
+}
+.live-destaque > div { display: grid; min-width: 0; gap: 0.1rem; }
+.live-destaque-insignia {
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0.3rem;
+    color: var(--hikari-accent);
+    border-radius: var(--hikari-radius-pill);
+    background: var(--hikari-accent-soft);
+}
+.live-destaque-titulo {
+    color: var(--hikari-accent);
+    font-size: var(--hikari-size-2xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.live-destaque strong {
+    overflow: hidden;
+    font-size: var(--hikari-size-md);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.live-destaque em {
+    color: var(--hikari-text);
+    font-size: var(--hikari-size-sm);
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+}
+.live-destaque small {
+    color: var(--hikari-text-dim);
+    font-size: var(--hikari-size-2xs);
+    line-height: 1.3;
+}
+
+@keyframes live-brilho-do-trofeu {
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(212, 163, 90, 0.25)); }
+    50% { filter: drop-shadow(0 0 14px rgba(212, 163, 90, 0.6)); }
+}
+@keyframes live-reflexo {
+    0%, 70% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+@keyframes live-chegou {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live-metal) 60%, transparent); }
+    100% { box-shadow: 0 0 0 18px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .live-degrau--1 .live-degrau-insignia,
+    .live-degrau--1::after,
+    .live-degrau--chegou,
+    .live-destaque {
+        animation: none;
+    }
+}
+
+
+/* --------------------------------------------------- situação da competição */
+/* Dois blocos lado a lado. À esquerda, o que é do líder; à direita, o que é da
+   competição inteira. Cada número traz embaixo a frase que diz o que ele conta. */
+.live-situacao {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+    margin: 1rem 0;
+}
+.live-situacao:has(> [hidden]) { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) {
+    .live-situacao { grid-template-columns: minmax(0, 1fr); }
+}
+.live-bloco {
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--hikari-border);
+    border-radius: var(--hikari-radius);
+    background: var(--hikari-surface);
+}
+.live-bloco--lider {
+    border-color: rgba(212, 163, 90, 0.4);
+    background:
+        radial-gradient(520px 200px at 0% 0%, rgba(212, 163, 90, 0.10), transparent 70%),
+        var(--hikari-surface);
+}
+.live-bloco h2 {
+    margin: 0 0 0.6rem;
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-2xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.live-bloco--lider h2 { color: var(--hikari-accent); }
+.live-lider-nome {
+    margin: 0 0 0.6rem;
+    font-family: var(--hikari-font-display);
+    font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+    line-height: 1.1;
+}
+.live-numeros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.75rem 1rem;
+    margin: 0 0 0.9rem;
+}
+.live-numeros div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.15rem;
+}
+.live-numeros dd {
+    margin: 0;
+    color: var(--hikari-primary-strong);
+    font-family: var(--hikari-font-display);
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+.live-bloco--lider .live-numeros dd { color: var(--hikari-accent); }
+.live-numeros dd small {
+    color: var(--hikari-text-muted);
+    font-family: var(--hikari-font);
+    font-size: var(--hikari-size-sm);
+    font-weight: 600;
+}
+.live-numeros dt {
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-xs);
+    font-weight: 600;
+    line-height: 1.3;
+}
+.live-niveis {
+    display: grid;
+    gap: 0.45rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--hikari-border-soft);
+}
+.live-niveis-legenda {
+    margin: 0 0 0.15rem;
+    color: var(--hikari-text-dim);
+    font-size: var(--hikari-size-xs);
+}
+.live-nivel {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) 5.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--hikari-size-sm);
+}
+.live-nivel-nome { font-weight: 700; }
+.live-nivel[data-nivel="Fácil"] .live-nivel-nome { color: var(--hikari-success-text); }
+.live-nivel[data-nivel="Médio"] .live-nivel-nome { color: var(--hikari-warning-text); }
+.live-nivel[data-nivel="Difícil"] .live-nivel-nome { color: var(--hikari-danger-text); }
+.live-nivel-trilha {
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: var(--hikari-radius-pill);
+    background: rgba(154, 167, 183, 0.12);
+}
+.live-nivel-trilha span {
+    display: block;
+    width: var(--live-width, 0%);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--hikari-primary);
+    transition: width 500ms ease;
+}
+.live-bloco--lider .live-nivel-trilha span { background: var(--hikari-accent); }
+.live-nivel-conta {
+    color: var(--hikari-text-muted);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* Em tela cheia o placar ocupa a largura do projetor, e o texto de apresentação
+   dá lugar aos números: quem olha de longe não lê parágrafo. */
+body.tela-cheia-ativa .hikari-live {
+    width: min(1840px, 100% - 3rem);
+    margin-top: 1rem;
+}
+body.tela-cheia-ativa .live-header {
+    min-height: auto;
+    padding-top: 0.5rem;
+}
+body.tela-cheia-ativa .live-header h1 {
+    margin-bottom: 0.25rem;
+    font-size: clamp(2.2rem, 3.4vw, 3.6rem);
+    white-space: nowrap;
+}
+body.tela-cheia-ativa .live-subtitle { display: none; }
+
+
+/* ---------------------------------------------------------- líder em aberto */
+.live-bloco--vago { border-style: dashed; }
+.live-lider-nome--vago { color: var(--hikari-text-dim); }
+.live-bloco-nota { margin: 0; color: var(--hikari-text-muted); font-size: var(--hikari-size-sm); }
+
+/* ------------------------------------------------------------------ fases */
+/* Uma trilha de segmentos: cada fase que cai acende, da esquerda para a direita. */
+.live-fases { display: grid; gap: 0.45rem; margin: 0 0 0.9rem; }
+.live-fases-trilha {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.live-fase {
+    height: 0.55rem;
+    border-radius: var(--hikari-radius-pill);
+    background: rgba(154, 167, 183, 0.12);
+    transition: background 600ms ease, box-shadow 600ms ease;
+}
+.live-fase--aberta {
+    background: linear-gradient(90deg, var(--hikari-primary), var(--hikari-primary-strong));
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.35);
+}
+
+/* --------------------------------------------------------- ranking: selos */
+.live-selo-concluiu {
+    padding: 0.1rem 0.45rem;
+    color: var(--hikari-on-primary);
+    background: var(--hikari-accent);
+    border-radius: var(--hikari-radius-pill);
+    font-size: var(--hikari-size-2xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.live-empate {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--hikari-text-dim);
+    font-size: var(--hikari-size-2xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.live-ver-tudo {
+    display: inline-block;
+    margin-top: 0.9rem;
+    color: var(--hikari-primary-strong);
+    font-size: var(--hikari-size-sm);
+    font-weight: 600;
+    text-decoration: none;
+}
+.live-ver-tudo:hover, .live-ver-tudo:focus-visible { text-decoration: underline; }
+
+/* ------------------------------------------------------------- sua equipe */
+.live-minha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin: 0 0 1rem;
+    padding: 0.85rem 1.1rem;
+    border: 1px solid color-mix(in srgb, var(--hikari-primary) 45%, var(--hikari-border));
+    border-left: 3px solid var(--hikari-primary-strong);
+    border-radius: var(--hikari-radius);
+    background: linear-gradient(90deg, var(--hikari-primary-soft), var(--hikari-surface) 60%);
+    animation: live-surgir 420ms ease-out;
+}
+.live-minha-principal, .live-minha-disputa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; }
+.live-minha-rotulo {
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-2xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.live-minha-nome { font-family: var(--hikari-font-display); font-size: var(--hikari-size-lg); }
+.live-minha-posicao { color: var(--hikari-primary-strong); font-family: var(--hikari-font-display); font-size: var(--hikari-size-xl); }
+.live-minha-pontos, .live-minha-lider { color: var(--hikari-text-muted); font-variant-numeric: tabular-nums; }
+.live-minha-vizinho { display: inline-flex; align-items: baseline; gap: 0.4rem; }
+.live-minha-gap { color: var(--hikari-accent); font-variant-numeric: tabular-nums; }
+body.tela-cheia-ativa .live-minha { display: none; }
+
+/* ---------------------------------------------------------------- momentos */
+/* Anúncios curtos no canto do telão. Entram deslizando, ficam alguns segundos e
+   saem sozinhos; nunca cobrem o pódio nem o relógio. */
+.live-momentos {
+    position: fixed;
+    right: clamp(0.75rem, 2vw, 1.75rem);
+    bottom: clamp(0.75rem, 2vw, 1.75rem);
+    z-index: 40;
+    display: grid;
+    gap: 0.6rem;
+    width: min(26rem, calc(100vw - 1.5rem));
+    pointer-events: none;
+}
+.live-momento {
+    --momento-cor: var(--hikari-primary-strong);
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.8rem;
+    align-items: start;
+    overflow: hidden;
+    padding: 0.9rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--momento-cor) 50%, var(--hikari-border));
+    border-left: 3px solid var(--momento-cor);
+    border-radius: var(--hikari-radius);
+    background: rgba(9, 14, 21, 0.94);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+    animation: live-momento-entra 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.live-momento::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--momento-cor) 18%, transparent) 50%, transparent 65%);
+    transform: translateX(-100%);
+    animation: live-reflexo 1.6s ease-out 200ms 1 forwards;
+    pointer-events: none;
+}
+.live-momento--fase { --momento-cor: #5ddeff; }
+.live-momento--lider, .live-momento--concluiu { --momento-cor: var(--hikari-accent); }
+.live-momento--primeiro { --momento-cor: var(--hikari-primary-strong); }
+.live-momento-insignia { width: 2rem; height: 2rem; color: var(--momento-cor); }
+.live-momento > div { display: grid; gap: 0.15rem; min-width: 0; }
+.live-momento-rotulo {
+    color: var(--momento-cor);
+    font-size: var(--hikari-size-2xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.live-momento-titulo { font-family: var(--hikari-font-display); font-size: var(--hikari-size-lg); line-height: 1.2; }
+.live-momento-detalhe { color: var(--hikari-text-muted); font-size: var(--hikari-size-sm); }
+.live-momento--saindo { animation: live-momento-sai 420ms ease-in forwards; }
+
+@keyframes live-momento-entra {
+    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes live-momento-sai {
+    to { opacity: 0; transform: translateX(24px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .live-momento, .live-momento::after, .live-minha { animation: none; }
+    .live-momento--saindo { animation: live-momento-sai 1ms forwards; }
+}
+
+/* --------------------------------------------------------------- pulso */
+.live-pulso {
+    margin: 0 0 0.9rem;
+    padding: 0.75rem 0.9rem 0.1rem;
+    border: 1px solid var(--hikari-border-soft);
+    border-radius: var(--hikari-radius);
+    background: linear-gradient(90deg, rgba(93, 222, 255, 0.07), transparent 70%);
+}
+.live-pulso-rotulo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.5rem;
+    color: #5ddeff;
+    font-size: var(--hikari-size-2xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.live-pulso-rotulo::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #5ddeff;
+    box-shadow: 0 0 0 0 rgba(93, 222, 255, 0.6);
+    animation: live-batimento 2.4s ease-out infinite;
+}
+.live-pulso .live-numeros dd { color: #8ae9ff; }
+@keyframes live-batimento {
+    0% { box-shadow: 0 0 0 0 rgba(93, 222, 255, 0.55); }
+    70%, 100% { box-shadow: 0 0 0 0.6rem rgba(93, 222, 255, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .live-pulso-rotulo::before { animation: none; }
+}
+
+/* Blocos com display próprio precisam respeitar o atributo hidden. */
+.live-minha[hidden], .live-countdown[hidden] { display: none; }
+
+.live-bloco--lider.live-bloco--vago { display: flex; flex-direction: column; }
+.live-bloco--vago [data-live-lider] { display: grid; flex: 1; align-content: center; justify-items: start; }
+
+/* ------------------------------------------------ ordem de leitura */
+/* O placar se lê de cima para baixo na ordem das perguntas da plateia: quem
+   está no pódio, em que posição cada equipe está, como a disputa anda e, por
+   último, os destaques do campeonato. */
+.live-destaques-secao {
+    margin: 1rem 0 0;
+    padding: 1.1rem;
+    border: 1px solid var(--hikari-border);
+    border-radius: var(--hikari-radius);
+    background: var(--hikari-surface);
+}
+.live-destaques-secao h2 {
+    margin: 0 0 1rem;
+    color: var(--hikari-accent);
+    font-size: var(--hikari-size-lg);
+}
+.live-destaques-secao:has(.live-destaques:empty) { display: none; }
+
+/* O último acerto do líder ocupa a base do bloco, alinhada com a do vizinho. */
+.live-bloco--lider { display: flex; flex-direction: column; }
+.live-bloco--lider > [data-live-lider] { display: flex; flex: 1; flex-direction: column; }
+.live-lider-ultimo {
+    margin: auto 0 0;
+    padding-top: 0.9rem;
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-sm);
+}
+.live-lider-ultimo:empty { display: none; }
+.live-lider-ultimo strong { color: var(--hikari-text); }
+
+@media (max-width: 900px) {
+    .live-chart { height: 16rem; }
+    /* Na coluna estreita, desafios e empate ficam logo abaixo do nome. */
+    .live-rank-row { row-gap: 0.15rem; }
+    .live-rank-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; }
+}
+
+/* No celular a tela cheia não faz sentido, e o relógio vale mais que a hora
+   da última atualização. O pódio empilha, do campeão ao terceiro, para que
+   nenhum nome seja cortado. */
+@media (max-width: 600px) {
+    .tela-cheia-botao,
+    .live-clock { display: none; }
+    .live-countdown { min-width: 0; }
+    .live-degraus { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+    .live-degrau {
+        grid-template-columns: auto auto minmax(0, 1fr);
+        grid-template-areas: "insignia lugar nome" "insignia lugar pontos";
+        justify-items: start;
+        align-items: center;
+        column-gap: 0.75rem;
+        min-height: 0;
+        text-align: left;
+        border-radius: var(--hikari-radius-sm, 8px);
+    }
+    .live-degrau--1 { order: 1; min-height: 0; }
+    .live-degrau--2 { order: 2; min-height: 0; }
+    .live-degrau--3 { order: 3; min-height: 0; }
+    .live-degrau-insignia { grid-area: insignia; }
+    .live-degrau-lugar { grid-area: lugar; }
+    .live-degrau-nome { grid-area: nome; white-space: normal; }
+    .live-degrau-pontos { grid-area: pontos; }
+    .live-degrau--1 .live-degrau-nome { font-size: var(--hikari-size-lg); }
+}

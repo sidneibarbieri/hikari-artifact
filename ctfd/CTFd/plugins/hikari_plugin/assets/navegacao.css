@@ -1,0 +1,38 @@
+/* O botão do menu no celular, igual no tema (Bootstrap 5) e no painel
+ * (Bootstrap 4). O ícone é desenhado aqui: o Bootstrap do tema não traz a
+ * imagem das três linhas, e o do painel tem outro tamanho e outro traço.
+ */
+@media (max-width: 767.98px) {
+    body .navbar .navbar-toggler {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        margin-left: auto;
+        padding: 0;
+        color: var(--hikari-text);
+        background: transparent;
+        border: 1px solid var(--hikari-border);
+        border-radius: var(--hikari-radius);
+    }
+    body .navbar .navbar-toggler:focus {
+        box-shadow: none;
+    }
+    body .navbar .navbar-toggler:focus-visible {
+        outline: 2px solid var(--hikari-primary);
+        outline-offset: 2px;
+    }
+    body .navbar .navbar-toggler .navbar-toggler-icon {
+        display: block;
+        width: 1.1rem;
+        height: 0.8rem;
+        background-image:
+            linear-gradient(currentColor, currentColor),
+            linear-gradient(currentColor, currentColor),
+            linear-gradient(currentColor, currentColor);
+        background-position: top, center, bottom;
+        background-size: 100% 2px;
+        background-repeat: no-repeat;
+    }
+}

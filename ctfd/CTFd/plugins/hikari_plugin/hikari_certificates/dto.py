@@ -1,0 +1,51 @@
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+import re
+from typing import List
+
+from pydantic import BaseModel, validator
+
+ESPACOS = re.compile(r"\s+")
+LETRAS_DE_NOME = re.compile(r"^[^\W\d_]+(?:[ '’.-][^\W\d_]+)*\.?$")
+
+
+class NomeCompleto(BaseModel):
+    """O nome como vai impresso: ao menos nome e sobrenome, só letras e separadores de nome."""
+
+    valor: str
+
+    @validator("valor")
+    def nome_de_pessoa(cls, bruto: str) -> str:
+        nome = ESPACOS.sub(" ", bruto).strip()
+        if not 5 <= len(nome) <= 120:
+            raise ValueError("Informe o nome completo, entre 5 e 120 caracteres.")
+        if len(nome.split(" ")) < 2:
+            raise ValueError("Informe nome e sobrenome.")
+        if not LETRAS_DE_NOME.match(nome):
+            raise ValueError("Use apenas letras, espaços, apóstrofo, ponto e hífen.")
+        return nome
+
+
+class SituacaoDoParticipante(BaseModel):
+    """O que a plataforma sabe da pessoa, lido do banco antes de decidir."""
+
+    competicao_encerrada: bool
+    tem_equipe: bool
+    atuou_na_prova: bool
+    respondeu_questionario: bool
+
+
+class Elegibilidade(BaseModel):
+    pode_emitir: bool
+    pendencias: List[str]
+
+
+class Certificado(BaseModel):
+    """O documento como a tela o desenha."""
+
+    codigo: str
+    nome_completo: str
+    equipe: str
+    evento: str
+    data: str
+    duracao: str
+    emitido_em: str

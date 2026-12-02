@@ -1,0 +1,86 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="jumbotron">
+	<div class="container">
+		<h1>Estatísticas</h1>
+	</div>
+</div>
+<div class="container">
+	<div class="hikari-stats-banner">
+		<div>
+			<strong>Para análise científica completa</strong>, use o painel
+			<a href="/admin/hikari/research">Análise científica</a> — KPIs,
+			padrões de submissão, postura por equipe, profundidade no Kibana
+			e métricas de feedback em uma interface unificada.
+		</div>
+		<a class="btn btn-primary btn-sm" href="/admin/hikari/research">
+			Abrir Análise científica
+		</a>
+	</div>
+
+	{# A snapshot of the headline numbers. The actual charts live in
+	   /admin/hikari/research, where they get the Hikari treatment
+	   (CSS bar lists, dark palette, KPI tiles). Showing the broken
+	   ECharts here would degrade the brand. #}
+	<div class="hikari-stats-summary">
+		<div class="hikari-stats-card">
+			<div class="hikari-stats-label">Competidores</div>
+			<div class="hikari-stats-value">{{ competitor_count | milhar }}</div>
+			<div class="hikari-stats-note">contas de competidor visíveis</div>
+		</div>
+		{% if get_config('user_mode') == 'teams' %}
+		<div class="hikari-stats-card">
+			<div class="hikari-stats-label">Equipes</div>
+			<div class="hikari-stats-value">{{ team_count | milhar }}</div>
+			<div class="hikari-stats-note">equipes visíveis</div>
+		</div>
+		{% endif %}
+		<div class="hikari-stats-card">
+			<div class="hikari-stats-label">Endereços IP únicos</div>
+			<div class="hikari-stats-value">{{ ip_count | milhar }}</div>
+			<div class="hikari-stats-note">de competidores</div>
+		</div>
+		<div class="hikari-stats-card">
+			<div class="hikari-stats-label">Administradores</div>
+			<div class="hikari-stats-value">{{ admin_count | milhar }}</div>
+			<div class="hikari-stats-note">não competem</div>
+		</div>
+		<div class="hikari-stats-card">
+			<div class="hikari-stats-label">Desafios cadastrados</div>
+			<div class="hikari-stats-value">{{ challenge_count | milhar }}</div>
+		</div>
+		<div class="hikari-stats-card">
+			<div class="hikari-stats-label">Pontos totais possíveis</div>
+			<div class="hikari-stats-value">{{ total_points | milhar }}</div>
+		</div>
+		<div class="hikari-stats-card">
+			<div class="hikari-stats-label">Respostas corretas</div>
+			<div class="hikari-stats-value">{{ solve_count | milhar }}</div>
+			<div class="hikari-stats-note">de competidores</div>
+		</div>
+		<div class="hikari-stats-card">
+			<div class="hikari-stats-label">Respostas incorretas</div>
+			<div class="hikari-stats-value">{{ wrong_count | milhar }}</div>
+			<div class="hikari-stats-note">de competidores</div>
+		</div>
+	</div>
+
+	{% if most_solved or least_solved %}
+	<div class="hikari-stats-extremes">
+		{% if most_solved %}
+		<p>
+			<strong>{{ most_solved }}</strong> tem o maior número de soluções:
+			<span class="hikari-stats-strong">{{ solve_data[most_solved] }}</span>
+		</p>
+		{% endif %}
+		{% if least_solved %}
+		<p>
+			<strong>{{ least_solved }}</strong> tem o menor número de soluções:
+			<span class="hikari-stats-strong">{{ solve_data[least_solved] }}</span>
+		</p>
+		{% endif %}
+	</div>
+	{% endif %}
+</div>
+{% endblock %}

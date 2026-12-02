@@ -1,0 +1,156 @@
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+"""Pydantic shapes returned by the research queries.
+
+These DTOs are what the view layer renders and what the JSONL exporter
+streams. They are intentionally distinct from the storage model so the
+shape of the analytics surface can change without touching the schema.
+"""
+
+from datetime import datetime
+from typing import Any, Dict, List, Optional
+
+from pydantic import BaseModel
+
+
+class EventCount(BaseModel):
+    label: str
+    count: int
+
+
+class TeamActivity(BaseModel):
+    team_id: Optional[int]
+    team_name: Optional[str]
+    event_count: int
+
+
+class FeedbackCount(BaseModel):
+    label: str
+    count: int
+
+
+class FeedbackMetric(BaseModel):
+    label: str
+    average: float
+    count: int
+
+
+class FeedbackCoverage(BaseModel):
+    competition_key: str
+    eligible_users: int
+    respondents: int
+    pending_users: int
+    response_rate: float
+    total_teams: int
+    teams_with_feedback: int
+    pending_teams: int
+    team_response_rate: float
+    latest_submitted_at: Optional[datetime]
+
+
+class FeedbackTeamCoverage(BaseModel):
+    team_id: Optional[int]
+    team_name: str
+    member_count: int
+    response_count: int
+    pending_count: int
+    response_rate: float
+
+
+class FeedbackOpenAnswer(BaseModel):
+    submitted_at: datetime
+    user_id: Optional[int]
+    team_name: Optional[str]
+    label: str
+    text: str
+
+
+class FeedbackSummary(BaseModel):
+    total_responses: int
+    competition_keys: List[str]
+    coverage: FeedbackCoverage
+    roles: List[FeedbackCount]
+    metrics: List[FeedbackMetric]
+    team_coverage: List[FeedbackTeamCoverage]
+    open_answers: List[FeedbackOpenAnswer]
+    nps_average: Optional[float] = None
+    sus_average: Optional[float] = None
+    tlx_average: Optional[float] = None
+
+
+class RecentEvent(BaseModel):
+    id: int
+    competition_key: str
+    event_type: str
+    actor_id: Optional[int]
+    actor_role: Optional[str]
+    team_id: Optional[int]
+    target_kind: Optional[str]
+    target_id: Optional[int]
+    occurred_at: datetime
+    request_ip: Optional[str]
+    payload: Optional[Dict[str, Any]] = None
+
+
+class ResearchFilters(BaseModel):
+    competition_key: Optional[str] = None
+    event_type: Optional[str] = None
+    actor_id: Optional[int] = None
+    team_id: Optional[int] = None
+
+
+class SubmissionPattern(BaseModel):
+    """Per-challenge distribution of attempts before a correct submission."""
+
+    challenge_id: int
+    challenge_name: str
+    category: Optional[str]
+    solvers: int
+    one_attempt: int
+    two_to_five_attempts: int
+    six_to_twenty_attempts: int
+    twenty_one_or_more_attempts: int
+    median_attempts: int
+    total_failures: int
+
+
+class TeamSubmissionPosture(BaseModel):
+    """Observed submission counts and timing for one team."""
+
+    team_id: Optional[int]
+    team_name: Optional[str]
+    solves: int
+    failures: int
+    failures_per_solve: float
+    median_seconds_between_attempts: Optional[int]
+
+
+class HuntingDepth(BaseModel):
+    """Per-actor depth-of-investigation signal from the Kibana gateway.
+
+    Aggregates the classification facts the gateway already records
+    (``hikari_activity.payload.kibana``) so the admin can see who is
+    exploring vs. who is just opening the dashboard.
+    """
+
+    actor_id: Optional[int]
+    actor_role: Optional[str]
+    team_id: Optional[int]
+    total_requests: int
+    distinct_indices: int
+    distinct_kql_queries: int
+    discover_queries: int
+    saved_object_views: int
+
+
+class ResearchSummary(BaseModel):
+    filters: ResearchFilters
+    total_events: int
+    events_by_type: List[EventCount]
+    teams_by_event_count: List[TeamActivity]
+    submission_patterns: List[SubmissionPattern]
+    team_postures: List[TeamSubmissionPosture]
+    hunting_depth: List[HuntingDepth]
+    feedback: FeedbackSummary
+    available_competition_keys: List[str]
+    available_event_types: List[str]
+    recent: List[RecentEvent]

@@ -1,0 +1,131 @@
+{
+  "mappings": {
+    "subobjects": false,
+    "dynamic_templates": [
+      {
+        "enderecos_de_rede": {
+          "match": "*.ip",
+          "match_mapping_type": "string",
+          "mapping": {
+            "type": "ip",
+            "ignore_malformed": true
+          }
+        }
+      },
+      {
+        "texto_agregavel_por_inteiro": {
+          "match_mapping_type": "string",
+          "mapping": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 8000
+              }
+            }
+          }
+        }
+      }
+    ],
+    "properties": {
+      "@timestamp": {
+        "type": "date"
+      },
+      "source.ip": {
+        "type": "ip",
+        "ignore_malformed": true
+      },
+      "destination.ip": {
+        "type": "ip",
+        "ignore_malformed": true
+      },
+      "destination.port": {
+        "type": "long"
+      },
+      "event.severity": {
+        "type": "long"
+      },
+      "event.severity_label": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 8000
+          }
+        }
+      },
+      "event.action": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 8000
+          }
+        }
+      },
+      "event.dataset": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 8000
+          }
+        }
+      },
+      "message": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 8000
+          }
+        }
+      },
+      "rule.name": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 8000
+          }
+        }
+      },
+      "url.full": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 8000
+          }
+        }
+      },
+      "process.name": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 8000
+          }
+        }
+      },
+      "source.geo.country_iso_code": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 8000
+          }
+        }
+      },
+      "network.transport": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 8000
+          }
+        }
+      }
+    }
+  }
+}

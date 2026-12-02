@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "components/pagina-de-aviso.html" import pagina_de_aviso %}
+
+{% block content %}
+{% call pagina_de_aviso("Aguarde um instante", "Muitas tentativas seguidas") %}
+  <p class="hikari-aviso-texto">
+    A plataforma recebeu pedidos demais deste mesmo endereço de rede em poucos segundos.
+    <strong>Aguarde alguns segundos e tente de novo.</strong> Nada foi perdido, e sua conta não foi bloqueada.
+  </p>
+  <p class="hikari-aviso-texto hikari-aviso-texto--secundario">
+    Se sua equipe está toda na mesma rede, é comum que isso aconteça quando várias pessoas entram ao mesmo tempo.
+  </p>
+{% endcall %}
+{% endblock %}

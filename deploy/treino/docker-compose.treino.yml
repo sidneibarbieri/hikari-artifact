@@ -1,0 +1,64 @@
+# Instância de treino do minicurso, ao lado da instância da competição.
+#
+# Sobrescreve o docker-compose.yml de desenvolvimento só no que a separa da
+# prova: porta própria escutando apenas em localhost, limites de memória e de
+# CPU que a impedem de disputar recursos com a competição. Como no arquivo de
+# base, não há política de reinício: um reboot do servidor não a traz de volta.
+# O projeto Compose (hikaritreino) dá volumes, rede e contêineres próprios.
+#
+# Use sempre pelo treino.sh, que fixa projeto, arquivos e endereço.
+
+services:
+  ctfd:
+    restart: unless-stopped
+    ports: !override
+      - "127.0.0.1:${CTFD_PORT:?CTFD_PORT is required}:8000"
+    environment:
+      # Com mais de um worker, todos precisam assinar a sessão com a mesma chave.
+      SECRET_KEY: "${SECRET_KEY:?SECRET_KEY is required}"
+      WORKERS: "4"
+      HIKARI_OAUTH_REDIRECT_BASE: "https://${HIKARI_DOMAIN:?HIKARI_DOMAIN is required}"
+      UPDATE_CHECK: "false"
+    mem_limit: 2g
+    cpus: 3.0
+
+  db:
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: 1.0
+
+  cache:
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.5
+
+  kafka:
+    restart: unless-stopped
+    mem_limit: 1g
+    cpus: 1.0
+
+  elasticsearch:
+    restart: unless-stopped
+    environment:
+      ES_JAVA_OPTS: "-Xms1g -Xmx1g"
+    mem_limit: 2g
+    cpus: 3.0
+
+  kibana:
+    restart: unless-stopped
+    environment:
+      NODE_OPTIONS: "--max-old-space-size=1536"
+      SERVER_PUBLICBASEURL: "https://${HIKARI_DOMAIN}/hikari/kibana"
+    mem_limit: 2g
+    cpus: 2.0
+
+  logstash:
+    restart: unless-stopped
+    environment:
+      LS_JAVA_OPTS: "-Xms256m -Xmx256m"
+    mem_limit: 768m
+    cpus: 1.0
+
+  mailcatcher:
+    profiles: [development]
+    ports: !override []

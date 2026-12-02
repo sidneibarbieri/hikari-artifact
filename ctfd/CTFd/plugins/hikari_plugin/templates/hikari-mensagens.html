@@ -1,0 +1,12 @@
+{# Mensagens de resultado das telas da plataforma: sucesso de uma ação ou o motivo
+   de uma recusa. Sem este trecho, uma recusa redirecionava em silêncio e quem
+   operava achava que tinha dado certo. As categorias com ponto são do CTFd, que
+   as mostra na própria tela. #}
+{% set mensagens = get_flashed_messages(with_categories=true, category_filter=["success", "danger", "warning", "info"]) %}
+{% if mensagens %}
+<div class="hikari-mensagens" role="status" aria-live="polite">
+  {% for categoria, mensagem in mensagens %}
+  <p class="alert alert-{{ categoria }}">{{ mensagem }}</p>
+  {% endfor %}
+</div>
+{% endif %}
