@@ -4,9 +4,21 @@ O Hikari é numerado por linhagem de execução, não por sprint. Uma versão no
 sai quando o portão de conferência passa inteiro e alguma coisa mudou para quem
 opera ou compete.
 
-## 1.3.0 — versão depositada no INPI
+## 1.3.1 — versão depositada no INPI
 
-Versão depositada para registro no INPI.
+Versão depositada para registro no INPI, depois de uma prova inteira jogada no
+navegador numa instalação nova — cenário Aurora, organizador e competidor, da
+largada ao certificado — e de carga: 300 navegações simultâneas, 100 investigações
+simultâneas no SIEM e 90 cadastros em rajada, sem nenhuma falha.
+
+- **Depois do fim, o SIEM segue aberto para estudo** quando a prova oferece
+  solução comentada. A solução manda refazer a busca no SIEM, que fechava no
+  encerramento. Antes do início ele continua fechado, e a exportação científica
+  segue recortada pela janela da prova.
+- **O acerto depois do fim diz que não pontua.** A tela mostrava só "Correto".
+- **Impressões dos pacotes do treino** atualizadas no roteiro.
+
+## 1.3.0 — instalação configurável e repositório só da ferramenta
 
 - **O que é da instalação sai do código.** Quem assina os certificados vem de
   `HIKARI_CERTIFICATE_ISSUER` e `HIKARI_CERTIFICATE_INSTITUTION`, e o endereço

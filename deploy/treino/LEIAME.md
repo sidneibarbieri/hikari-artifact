@@ -25,8 +25,8 @@ uma: na produção, rode-os com `COMPOSE_PROJECT_NAME=hikari`. `backup.sh` e
 ## Roteiro
 
 O cenário são dois pacotes de desafios: `minicurso-aurora.zip`, os três casos
-(impressão `e08347dafed5281f`), e `minicurso-ponte.zip`, a Ponte para a Arena no
-formato do QRadar (impressão `669fcfe0a4371246`). Vêm do minicurso, que tem
+(impressão `fe006a0161186e5f`), e `minicurso-ponte.zip`, a Ponte para a Arena no
+formato do QRadar (impressão `86b167a699831107`). Vêm do minicurso, que tem
 repositório próprio, e são os publicados em sidneibarbieri.github.io/hikari/minicurso.
 Copie os dois para `deploy/treino/cenarios/`, ou aponte `HIKARI_TREINO_CENARIOS`
 para a pasta em que estão, antes de subir.

@@ -25,7 +25,7 @@ SLOGAN = "siga a evidência"
 
 # Bumped by hand, deliberately: a release is a decision, not a side effect of a
 # commit. Keep it in step with the tag and with CHANGELOG.md.
-VERSAO = "1.3.0"
+VERSAO = "1.3.1"
 
 # A execução de referência desta linhagem. Serve de âncora para quem compara um
 # ambiente com o que rodou de verdade numa competição nacional.

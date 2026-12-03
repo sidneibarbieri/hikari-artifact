@@ -83,7 +83,13 @@ resposta=$(curl -sS -c "$competidor_jar" -b "$competidor_jar" -X POST "$CTFD_URL
   || { echo "FAIL: a resposta certa não foi reconhecida: $resposta"; exit 1; }
 [[ "$(consultar "SELECT COUNT(*) FROM solves WHERE user_id=$competidor;")" == "0" ]] \
   || { echo "FAIL: um acerto depois do fim entrou no placar"; exit 1; }
-echo "PASS: acerto reconhecido e fora do placar"
+[[ "$(campo "$resposta" "['data']['message']")" == *"não conta ponto"* ]] \
+  || { echo "FAIL: a mensagem não diz que o acerto depois do fim não pontua: $resposta"; exit 1; }
+echo "PASS: acerto reconhecido, fora do placar, e a tela diz que não conta ponto"
+
+siem=$(curl -sS -b "$competidor_jar" -o /dev/null -w '%{http_code}' "$CTFD_URL/hikari/kibana/app/discover")
+[[ "$siem" != "403" ]] || { echo "FAIL: depois do fim, o SIEM fechou e a solução comentada não pode ser refeita"; exit 1; }
+echo "PASS: depois do fim, o SIEM segue aberto para refazer a busca da solução"
 
 echo
 echo "Estudo depois do encerramento verificado."

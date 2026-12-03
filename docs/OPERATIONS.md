@@ -627,8 +627,11 @@ serve a nada além de poluir a lista.
 ### Onde o SIEM entra nisso
 
 O índice que os competidores investigam é o *palheiro*, e ele pertence ao
-acervo de desafios, não à edição. Fora de uma competição o acesso ao SIEM fica
-bloqueado, então ninguém vê nada. Durante uma competição as consultas são
+acervo de desafios, não à edição. Antes da competição o acesso ao SIEM fica
+bloqueado, então ninguém vê nada; depois do encerramento ele continua aberto
+para estudo quando a prova oferece solução comentada, e fecha quando ela não
+oferece. A exportação científica recorta pela janela da prova, então a consulta
+de estudo não entra nos dados. Durante uma competição as consultas são
 atribuídas àquela execução pelo `competition_key`. Por isso, **sempre que o
 conjunto de desafios ativos mudar**, o palheiro precisa ser refeito, para que
 ninguém veja telemetria de um desafio que não está em jogo:

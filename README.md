@@ -1,6 +1,6 @@
 # Hikari
 
-> **Retrato público da versão v1.3.0.** Contém o programa inteiro, executável
+> **Retrato público da versão v1.3.1.** Contém o programa inteiro, executável
 > e verificável com `make acceptance`. Ficam fora os dados das edições, o
 > conteúdo de desafios escrito por colaboradores e as ferramentas que só curam
 > essas edições. Todos os direitos reservados: é vedado o uso comercial sem

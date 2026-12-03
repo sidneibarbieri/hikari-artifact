@@ -627,6 +627,8 @@ class ChallengeAttempt(Resource):
                     )
                     clear_standings()
                     clear_challenges()
+                else:
+                    message = f"{message}. A prova terminou: o acerto é conferido, mas não conta ponto."
 
                 log(
                     "submissions",

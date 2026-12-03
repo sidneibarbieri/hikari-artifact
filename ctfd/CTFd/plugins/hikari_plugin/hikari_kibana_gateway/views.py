@@ -3,7 +3,8 @@ from flask import abort, render_template, request, url_for
 
 from CTFd.plugins import bypass_csrf_protection
 from CTFd.utils.decorators import authed_only
-from CTFd.utils.dates import ctftime
+from CTFd.utils import get_config
+from CTFd.utils.dates import ctf_ended, ctftime
 from CTFd.utils.user import is_admin
 
 from .activity import record_kibana_activity
@@ -85,6 +86,12 @@ def _bulk_export_denial(proxy_path: str):
 
 
 def _require_active_hunting_window() -> None:
-    """Keep competition telemetry unavailable until its configured time window."""
-    if not ctftime() and not is_admin():
-        abort(403, description="A investigação no SIEM estará disponível durante a competição.")
+    """O SIEM abre com a prova e, se ela oferece estudo depois do fim, continua aberto.
+
+    A solução comentada manda refazer a busca no SIEM; fechá-lo no encerramento
+    prometia uma lição que ninguém conseguia seguir. A exportação científica
+    recorta pela janela da prova, então a consulta de estudo não entra nos dados.
+    """
+    if is_admin() or ctftime() or (ctf_ended() and get_config("view_after_ctf")):
+        return
+    abort(403, description="A investigação no SIEM estará disponível durante a competição.")
