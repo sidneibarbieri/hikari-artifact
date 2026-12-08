@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
-# Sets the CTFd theme_header config to inject the Hikari design tokens into
-# every theme page. Idempotent: if the desired value is already set, the
-# script just confirms and exits 0.
+# Clears the CTFd theme_header config. The Hikari plugin already registers
+# theme.css with a version taken from the file, and an older copy injected here
+# would load after it and could bring back stale rules from the browser cache.
+# Idempotent: if the header is already empty, the script confirms and exits 0.
 
 set -euo pipefail
 
@@ -10,7 +11,7 @@ CTFD_URL=${CTFD_URL:-http://localhost:8000}
 ADMIN_EMAIL=${ADMIN_EMAIL:-admin@hikari.local}
 ADMIN_PASSWORD=${ADMIN_PASSWORD:-hikari_comp@2026}
 
-THEME_HEADER='<link rel="stylesheet" href="/plugins/hikari_plugin/assets/theme.css?cache=20260514c">'
+THEME_HEADER=''
 
 cookie_jar=$(mktemp)
 trap 'rm -f "$cookie_jar"' EXIT

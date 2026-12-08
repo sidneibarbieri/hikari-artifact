@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="hikari-landing hikari-landing-compact">
+  <section class="hikari-hero" aria-labelledby="hikari-feedback-title">
+    <p class="hikari-eyebrow">{% trans %}Research instrument{% endtrans %}</p>
+    <h1 id="hikari-feedback-title" class="hikari-wordmark">{% trans %}Feedback{% endtrans %}</h1>
+    <p class="hikari-strapline">{% trans %}Local record for analysing the competition.{% endtrans %}</p>
+    <p class="hikari-tagline">
+      {% trans trimmed %}
+      The questionnaire is hosted on the platform so that responses stay linked
+      to the participant, the team and the exercise. The items record workload,
+      usability, skills, investigated steps and qualitative observations.
+      {% endtrans %}
+    </p>
+    <nav class="hikari-actions" aria-label="{{ _('Open the questionnaire') }}">
+      <a class="hikari-action hikari-action-primary" href="/hikari/feedback">{% trans %}Open the questionnaire{% endtrans %}</a>
+    </nav>
+  </section>
+</main>
+{% endblock %}

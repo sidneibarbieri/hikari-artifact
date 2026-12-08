@@ -1,3 +1,4 @@
+from flask_babel import lazy_gettext as _l
 from wtforms import SelectField, StringField
 from wtforms.validators import InputRequired
 
@@ -9,11 +10,11 @@ class SubmissionSearchForm(BaseForm):
     field = SelectField(
         "Search Field",
         choices=[
-            ("provided", "Resposta enviada"),
+            ("provided", _l("Submitted answer")),
             ("id", "ID"),
             ("account_id", "Account ID"),
-            ("challenge_id", "ID do desafio"),
-            ("challenge_name", "Nome do desafio"),
+            ("challenge_id", _l("Challenge ID")),
+            ("challenge_name", _l("Challenge name")),
         ],
         default="provided",
         validators=[InputRequired()],

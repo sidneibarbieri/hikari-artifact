@@ -57,6 +57,7 @@ player="sep_${stamp}"
 curl -sS -c "$player_jar" -b "$player_jar" -o "$page" "$CTFD_URL/register"
 code=$(curl -sS -c "$player_jar" -b "$player_jar" -o /dev/null -w '%{http_code}' \
   -X POST "$CTFD_URL/register" \
+  --data-urlencode "hikari_termo_de_pesquisa=aceito" \
   --data-urlencode "name=$player" \
   --data-urlencode "email=${player}@teste.local" \
   --data-urlencode "password=SeparacaoTeste123" \

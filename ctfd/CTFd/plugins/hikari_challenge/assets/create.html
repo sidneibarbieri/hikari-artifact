@@ -8,24 +8,24 @@
 {% block name %}
 <div class="form-group">
     <label>
-        Nome<br>
+        {% trans %}Name{% endtrans %}<br>
         <small class="form-text text-muted">
-            O título que as equipes veem.
+            {% trans %}The title teams see.{% endtrans %}
         </small>
     </label>
-    <input type="text" class="form-control" name="name" placeholder="Título do desafio" required>
+    <input type="text" class="form-control" name="name" placeholder="{{ _('Challenge title') }}" required>
 </div>
 {% endblock %}
 
 {% block category %}
 	<div class="form-group">
 		<label>
-			Categoria<br>
+			{% trans %}Category{% endtrans %}<br>
 			<small class="form-text text-muted">
-				A tática em que o desafio aparece agrupado.
+				{% trans %}The tactic the challenge is grouped under.{% endtrans %}
 			</small>
 		</label>
-		<input type="text" class="form-control" name="category" placeholder="Categoria do desafio" required>
+		<input type="text" class="form-control" name="category" placeholder="{{ _('Challenge category') }}" required>
 	</div>
 {% endblock %}
 
@@ -33,9 +33,9 @@
 {% block message %}
 <div class="form-group">
     <label>
-        Enunciado<br>
+        {% trans %}Statement{% endtrans %}<br>
         <small class="form-text text-muted">
-            O texto que apresenta o desafio às equipes.
+            {% trans %}The text that presents the challenge to the teams.{% endtrans %}
         </small>
     </label>
     <textarea id="new-desc-editor" class="form-control markdown" name="description" rows="10" required></textarea>
@@ -45,12 +45,12 @@
 {% block value %}
 <div class="form-group">
     <label>
-        Pontos<br>
+        {% trans %}Points{% endtrans %}<br>
         <small class="form-text text-muted">
-            Quantos pontos a equipe recebe ao resolver o desafio.
+            {% trans %}How many points the team earns for solving the challenge.{% endtrans %}
         </small>
     </label>
-    <input type="number" class="form-control" name="value" placeholder="Pontos" required>
+    <input type="number" class="form-control" name="value" placeholder="{{ _('Points') }}" required>
 </div>
 
 {% endblock %}
@@ -76,7 +76,7 @@
 
 {% block submit %}
 <input type="hidden" name="nonce" id="nonce">
-<input id="createBtn" class="btn btn-primary float-right" type="submit" value="Criar desafio">
+<input id="createBtn" class="btn btn-primary float-right" type="submit" value="{{ _('Create challenge') }}">
 
 <script>
 // O nonce só existe depois que o CTFd carrega; entra no formulário no momento de enviar.

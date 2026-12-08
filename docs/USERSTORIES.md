@@ -50,7 +50,8 @@ uma checagem operacional ou credenciais externas.
   operador. Ele deve ser validado no provedor antes da abertura da competição.
 
 **Verificação automatizada:** `verify_oauth.sh` verifica a ausência do botão
-sem credenciais e a falha explícita de configuração. A autorização do Google
+sem credenciais, a falha explícita de configuração e a presença do botão no
+login e no cadastro quando há credenciais. A autorização do Google
 exige credenciais de um operador e não é simulada pela suíte local.
 
 ---
@@ -335,7 +336,7 @@ o capitão aprova.
 | História | Verificação Automatizada | Status |
 |---|---|---|
 | US-01 Cadastro e-mail | `verify_player_flow.sh` | ✅ |
-| US-02 Google OAuth | `verify_oauth.sh` (configuração ausente); validação no provedor | parcial |
+| US-02 Google OAuth | `verify_oauth.sh` (sem e com credenciais); validação no provedor | parcial |
 | US-03 Login | `verify_player_flow.sh` | ✅ |
 | US-04 Recuperação senha | checagem operacional com SMTP configurado | manual |
 | US-05 Criar equipe | `verify_team_flow.sh` | ✅ |

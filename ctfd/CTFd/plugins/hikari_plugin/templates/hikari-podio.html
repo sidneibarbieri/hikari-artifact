@@ -2,9 +2,8 @@
 
 {% block stylesheets %}
 {{ super() }}
-<link rel="stylesheet" href="/plugins/hikari_plugin/assets/theme.css">
-<link rel="stylesheet" href="/plugins/hikari_plugin/assets/podio.css?v=20260915c">
-<link rel="stylesheet" href="/plugins/hikari_plugin/assets/tela-cheia.css?v=20260916d">
+<link rel="stylesheet" href="{{ ativo('podio.css') }}">
+<link rel="stylesheet" href="{{ ativo('tela-cheia.css') }}">
 {% endblock %}
 
 {% macro insignia(nome, classe="") %}
@@ -17,56 +16,58 @@
     {# O troféu é só do campeão; o 2º e o 3º recebem medalha, cada uma no seu metal. #}
     {{ insignia("trofeu" if lugar == 1 else "medalha", "podio-insignia") }}
     <div class="podio-nome">{{ equipe.name }}</div>
-    <div class="podio-pontos">{{ equipe.score | milhar }}<span>pts</span></div>
-    <div class="podio-acertos">{{ equipe.solves }} de {{ board.published_challenges }} desafios</div>
+    <div class="podio-pontos">{{ equipe.score | milhar }}<span>{% trans %}pts{% endtrans %}</span></div>
+    <div class="podio-acertos">{% trans resolvidos=equipe.solves, total=board.published_challenges %}{{ resolvidos }} of {{ total }} challenges{% endtrans %}</div>
   </div>
   <div class="podio-bloco" style="height: {{ altura }}px">
-    <span>{{ lugar }}º</span>
+    <span>{% trans n=lugar %}#{{ n }}{% endtrans %}</span>
   </div>
 </div>
 {% endmacro %}
 
 {% block content %}
-{% set equipes = board.team_standings | selectattr("score", "gt", 0) | list %}
+{% set equipes = board.team_standings | selectattr("solves", "gt", 0) | list %}
 <main class="podio{% if not podio.anuncio.final %} podio--provisorio{% endif %}">
 {% include "hikari-insignias.html" %}
 
   <header class="podio-cabecalho">
     <div class="podio-acoes">
-      <a href="{{ url_for('hikariplugin.hikari_live') }}">Voltar ao placar ao vivo</a>
-      <button type="button" class="tela-cheia-botao" data-tela-cheia aria-pressed="false">Tela cheia</button>
+      <a href="{{ url_for('hikariplugin.hikari_live') }}">{% trans %}Back to the live scoreboard{% endtrans %}</a>
+      {% include "hikari-tela-cheia-botao.html" %}
     </div>
-    <p class="hikari-eyebrow">{{ podio.anuncio.rotulo if podio.anuncio.final else "Cerimônia do pódio" }}</p>
-    {% set nome = (hikari_window.name if hikari_window else "Competição").split(" — ", 1) %}
+    <p class="hikari-eyebrow">{{ podio.anuncio.rotulo if podio.anuncio.final else _("Podium ceremony") }}</p>
+    {% set nome = (hikari_window.name if hikari_window else _("Competition")).split(" — ", 1) %}
     <h1>{{ nome[0] }}</h1>
     {% if nome | length > 1 %}<p class="podio-subtitulo">{{ nome[1] }}</p>{% endif %}
     <p class="podio-resumo">
-      {{ board.active_teams }} equipes · {{ board.active_users }} competidores ·
-      {{ board.solved_challenges }} de {{ board.published_challenges }} desafios resolvidos
+      {% trans count=board.active_teams %}{{ count }} team{% pluralize %}{{ count }} teams{% endtrans %} ·
+      {% trans count=board.active_users %}{{ count }} competitor{% pluralize %}{{ count }} competitors{% endtrans %} ·
+      {% trans resolvidos=board.solved_challenges, total=board.published_challenges %}{{ resolvidos }} of {{ total }} challenges solved{% endtrans %}
     </p>
+    {% set creditos_classe = "podio-creditos" %}{% include "hikari-creditos.html" %}
   </header>
 
   {% if not podio.anuncio.final %}
   {# A cerimônia é o momento do anúncio. Antes do encerramento, a disputa se
      acompanha no placar ao vivo, onde o pódio aparece como provisório. #}
-  <section class="podio-espera" aria-label="Pódio ainda não revelado">
-    <p>O pódio é revelado no encerramento{% if hikari_window and hikari_window.ends_at_label %}, em {{ hikari_window.ends_at_label }}{% endif %}.</p>
-    <a class="hikari-action hikari-action-primary" href="{{ url_for('hikariplugin.hikari_live') }}">Acompanhar o pódio provisório no placar ao vivo</a>
+  <section class="podio-espera" aria-label="{{ _('Podium not revealed yet') }}">
+    <p>{% if hikari_window and hikari_window.ends_at_label %}{% trans quando=hikari_window.ends_at_label %}The podium is revealed at the close, on {{ quando }}.{% endtrans %}{% else %}{% trans %}The podium is revealed at the close.{% endtrans %}{% endif %}</p>
+    <a class="hikari-action hikari-action-primary" href="{{ url_for('hikariplugin.hikari_live') }}">{% trans %}Follow the provisional podium on the live scoreboard{% endtrans %}</a>
   </section>
   {% else %}
   {% set degraus = podio.degraus %}
   {% if degraus | length == 3 %}
-  <section class="podio-palco" aria-label="Pódio das equipes">
+  <section class="podio-palco" aria-label="{{ _('Team podium') }}">
     {{ degrau(degraus[1], 2, 132) }}
     {{ degrau(degraus[0], 1, 196) }}
     {{ degrau(degraus[2], 3, 96) }}
   </section>
   {% elif degraus %}
-  <section class="podio-palco podio-palco--curto" aria-label="Classificação">
+  <section class="podio-palco podio-palco--curto" aria-label="{{ _('Standings') }}">
     {% for equipe in degraus %}{{ degrau(equipe, loop.index, 196 - (loop.index0 * 50)) }}{% endfor %}
   </section>
   {% elif podio.anuncio.mostra_classificacao %}
-  <p class="podio-margem">Nenhuma equipe pontuou ainda.</p>
+  <p class="podio-margem">{% trans %}No team has scored yet.{% endtrans %}</p>
   {% endif %}
 
   {% if podio.desfecho %}
@@ -74,7 +75,7 @@
   {% endif %}
 
   {% if podio.destaques %}
-  <section class="podio-destaques" aria-label="Destaques da competição">
+  <section class="podio-destaques" aria-label="{{ _('Competition highlights') }}">
     {% for destaque in podio.destaques %}
     <article class="podio-destaque">
       {{ insignia(destaque.chave, "podio-destaque-insignia") }}
@@ -93,15 +94,15 @@
   <section class="podio-colunas">
     <article class="podio-painel">
       <header>
-        <h2>Classificação das equipes</h2>
-        <span>pontos, já descontadas as dicas</span>
+        <h2>{% trans %}Team standings{% endtrans %}</h2>
+        <span>{% trans %}points, after hint costs{% endtrans %}</span>
       </header>
       <ol class="podio-lista">
         {% for equipe in equipes %}
         <li{% if loop.index <= 3 %} class="podio-lista--destaque"{% endif %}>
           <span class="podio-lista-pos">{{ loop.index }}</span>
           <span class="podio-lista-nome">{{ equipe.name }}</span>
-          <span class="podio-lista-acertos">{{ equipe.solves }} desafios</span>
+          <span class="podio-lista-acertos">{% trans count=equipe.solves %}{{ count }} challenge{% pluralize %}{{ count }} challenges{% endtrans %}</span>
           <span class="podio-lista-pontos">{{ equipe.score | milhar }}</span>
         </li>
         {% endfor %}
@@ -110,15 +111,15 @@
 
     <article class="podio-painel">
       <header>
-        <h2>Maiores contribuições</h2>
-        <span>pontuação individual dentro da equipe</span>
+        <h2>{% trans %}Top contributions{% endtrans %}</h2>
+        <span>{% trans %}individual score within the team{% endtrans %}</span>
       </header>
       <ol class="podio-lista">
-        {% for pessoa in (board.individual_standings | selectattr("score", "gt", 0) | list)[:5] %}
+        {% for pessoa in (board.individual_standings | selectattr("solves", "gt", 0) | list)[:5] %}
         <li{% if loop.index <= 3 %} class="podio-lista--destaque"{% endif %}>
           <span class="podio-lista-pos">{{ loop.index }}</span>
           <span class="podio-lista-nome">{{ pessoa.name }}</span>
-          <span class="podio-lista-acertos">{{ pessoa.solves }} desafios</span>
+          <span class="podio-lista-acertos">{% trans count=pessoa.solves %}{{ count }} challenge{% pluralize %}{{ count }} challenges{% endtrans %}</span>
           <span class="podio-lista-pontos">{{ pessoa.score | milhar }}</span>
         </li>
         {% endfor %}
@@ -131,12 +132,12 @@
 
   <footer class="podio-rodape">
     <span>{{ marca }} &middot; {{ slogan }}</span>
-    <span>Horários no fuso de Brasília</span>
+    {% if hikari_window %}<span>{% trans fuso=hikari_window.time_zone_label %}Time zone: {{ fuso }}.{% endtrans %}</span>{% endif %}
   </footer>
 </main>
 {% endblock %}
 
 {% block scripts %}
 {{ super() }}
-<script src="/plugins/hikari_plugin/assets/tela-cheia.js?v=20260915c"></script>
+<script src="{{ ativo('tela-cheia.js') }}"></script>
 {% endblock %}

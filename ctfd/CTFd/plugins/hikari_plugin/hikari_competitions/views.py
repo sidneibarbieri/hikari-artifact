@@ -4,17 +4,19 @@
 from datetime import datetime
 
 from flask import flash, redirect, render_template, request, session, url_for
+from flask_babel import gettext
 from pydantic import ValidationError
 
 from CTFd.models import db
 from CTFd.utils.decorators import admins_only
 
-from .dto import CompetitionDraft, DurationInput, TeamSizeInput
+from ..hikari_auth.views import google_mal_configurado, retorno_do_google
+from .dto import CompetitionDraft, CreditsInput, DurationInput, TeamSizeInput
 from .formatting import describe_duration
 from .models import CompetitionRun
 from .sequence import build_sequence
 from . import service
-from .timezone import format_schedule_time, operator_time_zone, parse_local_schedule
+from .timezone import parse_local_schedule, time_zone_name
 
 
 def _now() -> datetime:
@@ -35,10 +37,11 @@ def dashboard():
         runs=runs,
         active_run=service.active_run(),
         csrf_nonce=session.get("nonce"),
-        format_schedule_time=format_schedule_time,
         describe_duration=describe_duration,
         sequence=build_sequence(),
-        operator_time_zone=operator_time_zone().key,
+        operator_time_zone=time_zone_name(),
+        google_invalido=google_mal_configurado(),
+        retorno_google=retorno_do_google(),
     )
 
 
@@ -57,7 +60,7 @@ def _create_run():
         return redirect(url_for("hikariplugin.hikari_competitions_dashboard"))
 
     if CompetitionRun.query.filter_by(key=draft.key).first() is not None:
-        flash("Já existe uma execução com essa chave.", "danger")
+        flash(gettext("A run with this key already exists."), "danger")
         return redirect(url_for("hikariplugin.hikari_competitions_dashboard"))
 
     run = CompetitionRun(
@@ -71,7 +74,7 @@ def _create_run():
     db.session.commit()
     # Close play until the operator schedules or starts this execution.
     service.close_for_draft(run, _now())
-    flash("Execução criada. Revise o modo de pontuação antes de iniciá-la.", "success")
+    flash(gettext("Run created. Review the scoring mode before starting it."), "success")
     return redirect(url_for("hikariplugin.hikari_competitions_dashboard"))
 
 
@@ -83,7 +86,7 @@ def start(run_id: int):
     except ValueError as error:
         flash(str(error), "danger")
     else:
-        flash("Execução iniciada e prazo aplicado ao CTFd.", "success")
+        flash(gettext("Run started and time limit applied to CTFd."), "success")
     return redirect(url_for("hikariplugin.hikari_competitions_dashboard"))
 
 
@@ -95,9 +98,9 @@ def schedule(run_id: int):
         starts_at = parse_local_schedule(raw_start)
         service.schedule_run(run, starts_at, _now())
     except ValueError as error:
-        flash(str(error) or "Horário de início inválido", "danger")
+        flash(str(error) or gettext("Invalid start time"), "danger")
     else:
-        flash("Execução agendada. Cadastros permanecem disponíveis até o início.", "success")
+        flash(gettext("Run scheduled. Registration stays open until the start."), "success")
     return redirect(url_for("hikariplugin.hikari_competitions_dashboard"))
 
 
@@ -107,9 +110,9 @@ def adjust(run_id: int):
     try:
         service.adjust_run(run, int(request.form.get("adjust_minutes", "0")), _now())
     except (TypeError, ValueError) as error:
-        flash(str(error) or "Ajuste de prazo inválido", "danger")
+        flash(str(error) or gettext("Invalid time limit adjustment"), "danger")
     else:
-        flash("Prazo ajustado.", "success")
+        flash(gettext("Time limit adjusted."), "success")
     return redirect(url_for("hikariplugin.hikari_competitions_dashboard"))
 
 
@@ -119,9 +122,9 @@ def reschedule(run_id: int):
     try:
         service.reschedule_start(run, int(request.form.get("reschedule_minutes", "0")), _now())
     except (TypeError, ValueError) as error:
-        flash(str(error) or "Novo horário de início inválido", "danger")
+        flash(str(error) or gettext("Invalid new start time"), "danger")
     else:
-        flash("Início movido. O término acompanhou, mantendo a duração.", "success")
+        flash(gettext("Start moved. The end moved with it, keeping the duration."), "success")
     return redirect(url_for("hikariplugin.hikari_competitions_dashboard"))
 
 
@@ -133,7 +136,7 @@ def pause(run_id: int):
     except ValueError as error:
         flash(str(error), "danger")
     else:
-        flash("Execução pausada. Submissões ficam bloqueadas até a retomada.", "success")
+        flash(gettext("Run paused. Submissions stay blocked until it resumes."), "success")
     return redirect(url_for("hikariplugin.hikari_competitions_dashboard"))
 
 
@@ -145,7 +148,7 @@ def resume(run_id: int):
     except ValueError as error:
         flash(str(error), "danger")
     else:
-        flash("Execução retomada com o tempo restante preservado.", "success")
+        flash(gettext("Run resumed with the remaining time preserved."), "success")
     return redirect(url_for("hikariplugin.hikari_competitions_dashboard"))
 
 
@@ -157,7 +160,7 @@ def finish(run_id: int):
     except ValueError as error:
         flash(str(error), "danger")
     else:
-        flash("Execução encerrada. Faça o checkpoint antes de reutilizar a instalação.", "success")
+        flash(gettext("Run finished. Take the checkpoint before reusing the installation."), "success")
     return redirect(url_for("hikariplugin.hikari_competitions_dashboard"))
 
 
@@ -172,7 +175,34 @@ def team_size(run_id: int):
     except ValueError as error:
         flash(str(error), "danger")
     else:
-        flash("Limite de integrantes atualizado.", "success")
+        flash(gettext("Member limit updated."), "success")
+    return redirect(url_for("hikariplugin.hikari_competitions_dashboard"))
+
+
+@admins_only
+def credits(run_id: int):
+    run = _run_or_404(run_id)
+    try:
+        pedido = CreditsInput(organizers=request.form.get("organizers", ""),
+                              supporters=request.form.get("supporters", ""))
+    except ValidationError as error:
+        flash(error.errors()[0]["msg"], "danger")
+    else:
+        service.change_credits(run, CreditsInput.stored(pedido.organizers),
+                               CreditsInput.stored(pedido.supporters))
+        flash(gettext("Organizers and supporters updated."), "success")
+    return redirect(url_for("hikariplugin.hikari_competitions_dashboard"))
+
+
+@admins_only
+def lesson_policy(run_id: int):
+    run = _run_or_404(run_id)
+    try:
+        service.change_lesson_policy(run, request.form.get("lesson_policy", ""))
+    except ValueError as error:
+        flash(str(error), "danger")
+    else:
+        flash(gettext("Solution policy updated."), "success")
     return redirect(url_for("hikariplugin.hikari_competitions_dashboard"))
 
 
@@ -190,7 +220,7 @@ def duration(run_id: int):
     except ValueError as error:
         flash(str(error), "danger")
     else:
-        flash("Duração atualizada.", "success")
+        flash(gettext("Duration updated."), "success")
     return redirect(url_for("hikariplugin.hikari_competitions_dashboard"))
 
 
@@ -202,7 +232,7 @@ def revert(run_id: int):
     except ValueError as error:
         flash(str(error), "danger")
     else:
-        flash("Execução devolvida a rascunho. O jogo voltou a ficar fechado.", "success")
+        flash(gettext("Run returned to draft. The game is closed again."), "success")
     return redirect(url_for("hikariplugin.hikari_competitions_dashboard"))
 
 
@@ -214,5 +244,5 @@ def cancel(run_id: int):
     except ValueError as error:
         flash(str(error), "danger")
     else:
-        flash("Agendamento cancelado.", "success")
+        flash(gettext("Schedule cancelled."), "success")
     return redirect(url_for("hikariplugin.hikari_competitions_dashboard"))

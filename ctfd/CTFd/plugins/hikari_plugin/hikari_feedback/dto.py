@@ -63,6 +63,8 @@ class FeedbackPayload(BaseModel):
 
     # Identification
     phase: str
+    # Language the questionnaire was shown in; absent in answers given before 1.4.0, which were Portuguese.
+    language: Optional[str] = None
 
     # Background and prior experience
     years_cyber_experience: Optional[str] = None

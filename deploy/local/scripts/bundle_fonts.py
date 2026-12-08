@@ -1,7 +1,7 @@
 # Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
 """Downloads the Hikari typefaces so the platform stops depending on the internet.
 
-The stylesheets used to import Inter and Space Grotesk straight from Google.
+The stylesheets used to import Inter straight from Google.
 A competition venue that blocks external domains would therefore serve every
 competitor a fallback system font, and each page load would reach a third party
 from the competitor's browser. This script fetches the files once and writes a
@@ -25,7 +25,6 @@ from pydantic import BaseModel
 GOOGLE_STYLESHEET = (
     "https://fonts.googleapis.com/css2"
     "?family=Inter:wght@400;500;600;700"
-    "&family=Space+Grotesk:wght@500;600;700"
     "&display=swap"
 )
 

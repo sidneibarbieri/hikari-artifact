@@ -1,5 +1,6 @@
 # Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
 from flask import abort, render_template, request, url_for
+from flask_babel import gettext
 
 from CTFd.plugins import bypass_csrf_protection
 from CTFd.utils.decorators import authed_only
@@ -10,7 +11,7 @@ from CTFd.utils.user import is_admin
 from .activity import record_kibana_activity
 from .export_guard import export_denial_reason
 from .proxy import proxy_to_kibana
-from .summary import ATALHOS_DE_CACA, construir_mapa_da_evidencia, estado_do_discover
+from .summary import atalhos_de_caca, construir_mapa_da_evidencia, estado_do_discover
 
 
 KIBANA_METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS")
@@ -44,7 +45,7 @@ def siem_entrypoint():
     return render_template(
         "hikari-siem.html",
         mapa=construir_mapa_da_evidencia(),
-        atalhos=ATALHOS_DE_CACA,
+        atalhos=atalhos_de_caca(),
         estado_do_discover=estado_do_discover,
         dashboard_url=(
             url_for("hikariplugin.kibana_gateway", proxy_path="app/dashboards")
@@ -94,4 +95,4 @@ def _require_active_hunting_window() -> None:
     """
     if is_admin() or ctftime() or (ctf_ended() and get_config("view_after_ctf")):
         return
-    abort(403, description="A investigação no SIEM estará disponível durante a competição.")
+    abort(403, description=gettext("The SIEM investigation will be available during the competition."))

@@ -34,6 +34,26 @@ canais de atendimento e as pessoas com acesso administrativo.
 | Feedback | respostas às escalas NASA-TLX, SUS, NICE, MITRE ATT&CK e campos qualitativos | tabela `hikari_feedback` |
 | Logs operacionais | eventos de rede sintetizados das competições, ingestados via Kafka | índice Elasticsearch `competition1` (sem dados pessoais reais) |
 
+## Termo de consentimento para pesquisa
+
+Com `HIKARI_RESEARCH_CONSENT=platform` (o padrão), competir exige aceitar o
+termo de `/hikari/termo`, numa caixa obrigatória do cadastro ou, para quem
+entra pelo Google ou tinha conta antes, na própria página do termo. A
+plataforma grava a conta, a versão do termo e o momento do aceite
+(`hikari_research_consents`), e o pacote científico só leva quem aceitou a
+versão em vigor. O termo distingue o uso na plataforma, com nome (placar e
+certificado), do uso em pesquisa, sem nome (pacote pseudonimizado,
+publicações agregadas ou por código).
+
+O termo registra o consentimento para o uso em pesquisa. Ele não transfere ao
+participante o risco de um incidente: pela LGPD (arts. 42 a 46), o controlador
+continua responsável pela segurança dos dados e por comunicar incidentes. Dado
+pseudonimizado continua sendo dado pessoal (art. 12); só o resultado agregado,
+sem como voltar à pessoa, deixa de ser. Para pesquisa com pessoas, o comitê de
+ética da instituição pode exigir texto e procedimento próprios; nesse caso,
+use `HIKARI_RESEARCH_CONSENT=external` e colha o termo aprovado fora da
+plataforma.
+
 ## Finalidade
 
 - Operar a competição (placar, atribuição de submissões, equipes).
@@ -97,6 +117,12 @@ anteriores (`data_backup.zip`) contêm dados **sintéticos** gerados
 para o exercício. Não há informação pessoal real de terceiros nesses
 artefatos. O conteúdo identificável restringe-se aos participantes
 inscritos na instância em uso.
+
+## Aviso aos participantes
+
+A plataforma publica em `/privacidade` um resumo deste documento, ligado no
+rodapé de todas as telas. Quando `HIKARI_CONTACT_EMAIL` está definido, o aviso
+e o rodapé indicam esse endereço como canal de atendimento ao titular.
 
 ## Contato
 

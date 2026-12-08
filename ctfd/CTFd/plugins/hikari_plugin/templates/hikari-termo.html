@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{# Página do termo: quem chega sem aceite (conta pelo Google, conta anterior ao
+   termo) passa por aqui antes de qualquer outra página. #}
+{% block content %}
+<main class="container hikari-guide hikari-privacidade hikari-termo">
+  <header class="hikari-section-heading">
+    <p class="hikari-eyebrow">{% trans %}Research consent{% endtrans %}</p>
+    <h1>{% trans %}How your participation feeds research{% endtrans %}</h1>
+    <p>{% trans %}Read before you compete. The <a href="/privacidade">privacy notice</a> lists everything the platform records.{% endtrans %}</p>
+  </header>
+
+  {% include "hikari-termo-texto.html" %}
+
+  {% if session.get("id") %}
+  <form method="post" class="hikari-termo-aceite" action="{{ url_for('hikariplugin.hikari_termo', next=destino) }}">
+    <input type="hidden" name="nonce" value="{{ Session.nonce }}">
+    {% include "hikari-termo-caixa.html" %}
+    {% if faltou_marcar %}
+    <p class="hikari-termo-erro" role="alert">{% trans %}Tick the box to accept the term.{% endtrans %}</p>
+    {% endif %}
+    <div class="hikari-termo-acoes">
+      <button type="submit" class="btn btn-primary">{% trans %}Accept and continue{% endtrans %}</button>
+      <a href="{{ url_for('auth.logout') }}">{% trans %}I do not accept: sign out{% endtrans %}</a>
+    </div>
+  </form>
+  {% endif %}
+</main>
+{% endblock %}

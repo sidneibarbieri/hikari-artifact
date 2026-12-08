@@ -9,6 +9,7 @@ tela o critério que o define, e empates sem desempate honesto dividem a marca.
 
 from typing import Callable, Dict, List, Optional, Sequence
 
+from flask_babel import gettext, ngettext
 from pydantic import BaseModel
 
 from .dto import CompetitorCount, LiveStanding, TeamPrecision
@@ -40,25 +41,29 @@ class EntradasDosDestaques(BaseModel):
 
 
 def _nomes(pessoas: Sequence[str]) -> str:
-    return " e ".join([", ".join(pessoas[:-1]), pessoas[-1]]) if len(pessoas) > 1 else pessoas[0]
+    if len(pessoas) == 1:
+        return pessoas[0]
+    return gettext("%(primeiros)s and %(ultimo)s", primeiros=", ".join(pessoas[:-1]), ultimo=pessoas[-1])
 
 
-def _plural(quantidade: int, singular: str, plural: str) -> str:
-    return f"{milhar(quantidade)} {singular if quantidade == 1 else plural}"
+def _marca_dividida() -> str:
+    return gettext("Shared mark: this criterion has no tiebreak.")
 
 
 def maior_pontuacao(entradas: EntradasDosDestaques) -> Optional[Destaque]:
     """Quem mais pontuou, pelo desempate do placar: chegou antes à pontuação."""
-    pontuaram = [pessoa for pessoa in entradas.competidores if pessoa.score > 0]
+    pontuaram = [pessoa for pessoa in entradas.competidores if pessoa.em_disputa]
     if not pontuaram:
         return None
     primeiro = pontuaram[0]
     empatados = [pessoa.name for pessoa in pontuaram[1:] if pessoa.score == primeiro.score]
-    nota = (f"Empate em pontos com {_nomes(empatados)}; à frente por ter chegado primeiro "
-            "a essa pontuação.") if empatados else None
-    return Destaque(chave="artilharia", titulo="Maior pontuação", criterio="maior pontuação individual",
+    nota = gettext("Tied on points with %(nomes)s; ahead for reaching that score first.",
+                   nomes=_nomes(empatados)) if empatados else None
+    return Destaque(chave="artilharia", titulo=gettext("Top score"), criterio=gettext("highest individual score"),
                     nome=primeiro.name, equipe=entradas.equipe_de.get(primeiro.account_id),
-                    valor=f"{milhar(primeiro.score)} pontos", nota=nota)
+                    valor=ngettext("%(pontos)s point", "%(pontos)s points", primeiro.score,
+                                   pontos=milhar(primeiro.score)),
+                    nota=nota)
 
 
 def _recorde_dividido(contagens: Sequence[CompetitorCount], chave: str, titulo: str, criterio: str,
@@ -72,22 +77,24 @@ def _recorde_dividido(contagens: Sequence[CompetitorCount], chave: str, titulo: 
                         equipe=lideres[0].team_name, valor=valor(recorde))
     return Destaque(chave=chave, titulo=titulo, criterio=criterio,
                     nome=_nomes([lider.name for lider in lideres]),
-                    valor=f"{valor(recorde)}, cada um",
-                    nota="Marca dividida: este critério não tem desempate.")
+                    valor=gettext("%(valor)s each", valor=valor(recorde)),
+                    nota=_marca_dividida())
 
 
 def pioneirismo(entradas: EntradasDosDestaques) -> Optional[Destaque]:
     return _recorde_dividido(
-        entradas.primeiros_acertos, "primeiro", "Pioneirismo",
-        "mais desafios resolvidos antes de qualquer outra equipe",
-        lambda recorde: _plural(recorde, "desafio resolvido primeiro", "desafios resolvidos primeiro"))
+        entradas.primeiros_acertos, "primeiro", gettext("Pioneering"),
+        gettext("most challenges solved before any other team"),
+        lambda recorde: ngettext("%(quantos)s challenge solved first", "%(quantos)s challenges solved first",
+                                 recorde, quantos=milhar(recorde)))
 
 
 def abertura_de_fases(entradas: EntradasDosDestaques) -> Optional[Destaque]:
     return _recorde_dividido(
-        entradas.fases_abertas, "fase", "Abertura de fases",
-        "mais fases da investigação liberadas para todas as equipes",
-        lambda recorde: _plural(recorde, "fase aberta para todos", "fases abertas para todos"))
+        entradas.fases_abertas, "fase", gettext("Phase opening"),
+        gettext("most investigation phases unlocked for every team"),
+        lambda recorde: ngettext("%(quantos)s phase opened for everyone", "%(quantos)s phases opened for everyone",
+                                 recorde, quantos=milhar(recorde)))
 
 
 def _proporcao(precisao: TeamPrecision) -> float:
@@ -101,14 +108,16 @@ def precisao(entradas: EntradasDosDestaques) -> Optional[Destaque]:
         return None
     melhor = max(_proporcao(p) for p in elegiveis)
     lideres = sorted((p for p in elegiveis if _proporcao(p) == melhor), key=lambda p: p.name.lower())
-    valor = f"{round(melhor * 100)}% na primeira resposta"
+    valor = gettext("%(taxa)s%% on the first answer", taxa=round(melhor * 100))
     if len(lideres) == 1:
-        valor += f" ({lideres[0].first_try} de {lideres[0].solved} desafios)"
-    return Destaque(chave="mira", titulo="Precisão",
-                    criterio=f"maior proporção de desafios resolvidos na primeira resposta, entre equipes com "
-                             f"{MINIMO_DE_DESAFIOS_PARA_A_PRECISAO} desafios ou mais",
+        valor = gettext("%(valor)s (%(acertos)s of %(total)s challenges)", valor=valor,
+                        acertos=lideres[0].first_try, total=lideres[0].solved)
+    return Destaque(chave="mira", titulo=gettext("Precision"),
+                    criterio=gettext("highest share of challenges solved on the first answer, among teams "
+                                     "with %(minimo)s or more challenges",
+                                     minimo=MINIMO_DE_DESAFIOS_PARA_A_PRECISAO),
                     nome=_nomes([p.name for p in lideres]), valor=valor,
-                    nota="Marca dividida: este critério não tem desempate." if len(lideres) > 1 else None)
+                    nota=_marca_dividida() if len(lideres) > 1 else None)
 
 
 DESTAQUES = (maior_pontuacao, pioneirismo, precisao, abertura_de_fases)

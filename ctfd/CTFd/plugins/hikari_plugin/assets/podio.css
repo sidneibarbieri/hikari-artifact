@@ -31,6 +31,9 @@
     color: var(--hikari-text-muted);
     font-size: clamp(1.1rem, 2vw, 1.6rem);
 }
+.podio-subtitulo::first-letter {
+    text-transform: uppercase;
+}
 .podio-resumo {
     margin: 0;
     color: var(--hikari-text-muted);
@@ -57,7 +60,7 @@
     width: 100%;
 }
 .podio-quem { text-align: center; }
-.podio-degrau { --podio-metal: #d4a35a; }
+.podio-degrau { --podio-metal: var(--hikari-accent); }
 .podio-degrau--2 { --podio-metal: #b9c2cc; }
 .podio-degrau--3 { --podio-metal: #c08457; }
 .insignias-definicoes { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -76,8 +79,8 @@
     animation: podio-brilho-do-trofeu 4.5s ease-in-out infinite;
 }
 @keyframes podio-brilho-do-trofeu {
-    0%, 100% { filter: drop-shadow(0 0 6px rgba(212, 163, 90, 0.3)); }
-    50% { filter: drop-shadow(0 0 18px rgba(212, 163, 90, 0.7)); }
+    0%, 100% { filter: drop-shadow(0 0 6px rgba(var(--hikari-accent-rgb), 0.3)); }
+    50% { filter: drop-shadow(0 0 18px rgba(var(--hikari-accent-rgb), 0.7)); }
 }
 @media (prefers-reduced-motion: reduce) {
     .podio-degrau--1 .podio-insignia { animation: none; }
@@ -136,7 +139,7 @@
     color: var(--podio-metal);
 }
 .podio-degrau--1 .podio-bloco {
-    border-color: rgba(212, 163, 90, 0.4);
+    border-color: rgba(var(--hikari-accent-rgb), 0.4);
     background: linear-gradient(180deg, var(--hikari-accent-soft), var(--hikari-surface));
     color: var(--hikari-accent);
 }
@@ -252,7 +255,7 @@
     background: var(--hikari-surface-2);
 }
 .podio-lista--destaque {
-    border-color: rgba(16, 185, 129, 0.3);
+    border-color: rgba(var(--hikari-primary-rgb), 0.3);
     background: var(--hikari-primary-soft);
 }
 .podio-lista-pos {

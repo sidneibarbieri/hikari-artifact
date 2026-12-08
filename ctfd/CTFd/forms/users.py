@@ -106,7 +106,7 @@ def attach_registration_code_field(form_cls):
             "registration_code",
             StringField(
                 "Registration Code",
-                description="Registration code required to create account",
+                description=_l("Registration code required to create account"),
                 validators=[InputRequired()],
             ),
         )
@@ -131,7 +131,7 @@ def attach_user_bracket_field(form_cls):
         ]
         select_field = SelectField(
             "Bracket",
-            description="Competition bracket for your user",
+            description=_l("Competition bracket for your user"),
             choices=choices,
             validators=[InputRequired()],
         )
@@ -142,12 +142,12 @@ class UserSearchForm(BaseForm):
     field = SelectField(
         "Search Field",
         choices=[
-            ("name", "Nome"),
+            ("name", _l("Name")),
             ("id", "ID"),
-            ("email", "E-mail"),
-            ("affiliation", "Afiliação"),
-            ("website", "Site"),
-            ("ip", "Endereço IP"),
+            ("email", _l("Email")),
+            ("affiliation", _l("Affiliation")),
+            ("website", _l("Website")),
+            ("ip", _l("IP address")),
         ],
         default="name",
         validators=[InputRequired()],
@@ -220,7 +220,7 @@ def UserEditForm(*args, **kwargs):
 
 def UserCreateForm(*args, **kwargs):
     class _UserCreateForm(UserBaseForm):
-        notify = BooleanField("Email account credentials to user", default=True)
+        notify = BooleanField(_l("Email account credentials to user"), default=True)
 
         @property
         def extra(self):

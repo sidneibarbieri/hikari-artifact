@@ -242,7 +242,7 @@
 
 .feedback-overview-card,
 .feedback-panel {
-    background-color: rgba(12, 18, 27, 0.78);
+    background-color: rgba(var(--hikari-surface-rgb), 0.78);
     border: 1px solid var(--hikari-border);
     border-radius: var(--hikari-radius);
     padding: 1rem;
@@ -291,7 +291,7 @@
     display: block;
     height: 100%;
     border-radius: var(--hikari-radius-pill);
-    background: linear-gradient(90deg, var(--hikari-primary), var(--hikari-accent, #d4a35a));
+    background: linear-gradient(90deg, var(--hikari-primary), var(--hikari-accent, var(--hikari-accent)));
 }
 
 .feedback-detail-grid {
@@ -423,7 +423,7 @@
 .bar-fill {
     display: block;
     height: 100%;
-    background: linear-gradient(90deg, var(--hikari-primary), rgba(16, 185, 129, 0.6));
+    background: linear-gradient(90deg, var(--hikari-primary), rgba(var(--hikari-primary-rgb), 0.6));
     border-radius: var(--hikari-radius-pill);
     transition: width 220ms ease;
 }

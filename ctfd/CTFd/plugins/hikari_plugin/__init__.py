@@ -1,5 +1,6 @@
 # Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
 from flask import Blueprint, current_app, redirect, url_for
+from flask_babel import lazy_gettext
 from sqlalchemy import event, inspect
 from CTFd.plugins import (
     register_admin_plugin_menu_bar,
@@ -9,13 +10,13 @@ from CTFd.plugins import (
     register_plugin_script,
     register_plugin_stylesheet,
 )
-import os
 
 from CTFd.models import Teams, Users, db
 from CTFd.utils.email import sendmail as enviar_email
 
+from .ativos import endereco_versionado
 from .hikari_kibana import KibanaHelper
-from . import hikari_desafios
+from . import hikari_desafios, hikari_idioma
 from CTFd.plugins.hikari_plugin import hikari_activity
 from CTFd.plugins.hikari_plugin import hikari_auth
 from CTFd.plugins.hikari_plugin import hikari_feedback
@@ -32,6 +33,7 @@ from CTFd.plugins.hikari_plugin import hikari_challenge_library
 
 
 def load(app):
+    hikari_idioma.register(app)
     # Import the model before create_all so a fresh installation includes it.
     from CTFd.plugins.hikari_plugin.hikari_challenge_library.models import (
         ChallengeLibraryImport,
@@ -48,6 +50,8 @@ def load(app):
     del CompetitionRun
     del TeamMembershipRequest
     from CTFd.plugins.hikari_plugin.hikari_certificates.models import ParticipationCertificate
+    from CTFd.plugins.hikari_plugin.hikari_consentimento.models import ConsentimentoDePesquisa
+    del ConsentimentoDePesquisa
     from CTFd.plugins.hikari_challenge.hikari_waves.models import WaveRelease
     del ChallengeLesson
     del LessonUnlock
@@ -72,33 +76,27 @@ def load(app):
 
     register_plugin_assets_directory(app, base_path="/plugins/hikari_plugin/assets/")
 
-    # Inject Hikari dark-mode CSS into every admin page. CTFd's admin/base.html
-    # iterates get_registered_admin_stylesheets() AFTER its own bundle, so this
-    # wins the cascade. The mtime query string busts stale browser caches
-    # whenever the file is edited (cheap: file is ~12 KB).
-    assets_dir = os.path.join(os.path.dirname(__file__), "assets")
-
-    def _versioned(filename: str) -> str:
-        path = os.path.join(assets_dir, filename)
-        mtime = int(os.path.getmtime(path)) if os.path.exists(path) else 0
-        return f"/plugins/hikari_plugin/assets/{filename}?v={mtime}"
-
-    register_plugin_stylesheet(url=_versioned("theme.css"))
-    register_plugin_script(url=_versioned("window.js"))
-    register_plugin_script(url=_versioned("menu.js"))
-    register_admin_plugin_stylesheet(url=_versioned("admin.css"))
+    # admin/base.html lists the registered admin stylesheets after its own
+    # bundle, so admin.css wins the cascade.
+    app.add_template_global(endereco_versionado, name="ativo")
+    register_plugin_stylesheet(url=endereco_versionado("theme.css"))
+    register_plugin_script(url=endereco_versionado("window.js"))
+    register_plugin_script(url=endereco_versionado("menu.js"))
+    register_admin_plugin_stylesheet(url=endereco_versionado("admin.css"))
     # Best-effort ECharts theming. If statistics.js bundled echarts as a
     # private ES module, window.echarts won't exist and the script no-ops.
-    register_admin_plugin_script(url=_versioned("admin-charts.js"))
+    register_admin_plugin_script(url=endereco_versionado("admin-charts.js"))
 
     # Na ordem em que a organização usa: conduzir, conferir, montar, avisar, analisar.
-    register_admin_plugin_menu_bar(title="Execuções", route="/admin/hikari/competitions")
-    register_admin_plugin_menu_bar(title="Soluções comentadas", route="/admin/hikari/solucoes")
-    register_admin_plugin_menu_bar(
-        title="Biblioteca de desafios", route="/admin/hikari/challenge-library"
+    menu = (
+        (lazy_gettext("Runs"), "/admin/hikari/competitions"),
+        (lazy_gettext("Commented solutions"), "/admin/hikari/solucoes"),
+        (lazy_gettext("Challenge library"), "/admin/hikari/challenge-library"),
+        (lazy_gettext("Email notices"), "/admin/hikari-notify"),
+        (lazy_gettext("Scientific analysis"), "/admin/hikari/research"),
     )
-    register_admin_plugin_menu_bar(title="Avisos por e-mail", route="/admin/hikari-notify")
-    register_admin_plugin_menu_bar(title="Análise científica", route="/admin/hikari/research")
+    for titulo, rota in menu:
+        register_admin_plugin_menu_bar(title=titulo, route=rota)
 
     # "hikariplugin" é o prefixo dos endpoints que os templates chamam por url_for.
     painel = Blueprint("hikariplugin", __name__, template_folder="templates")
@@ -130,6 +128,8 @@ def load(app):
     from CTFd.plugins.hikari_plugin import hikari_version
     hikari_version.register(painel)
     hikari_auth.register(painel)
+    from CTFd.plugins.hikari_plugin import hikari_consentimento
+    hikari_consentimento.register(app, painel)
     app.register_blueprint(painel)
 
     # Quem trocou os pontos do desafio pela resposta comentada não pontua mais
@@ -147,6 +147,9 @@ def load(app):
 
     app.view_functions["scoreboard.listing"] = scoreboard_redirect
 
+    from CTFd.plugins.hikari_plugin import hikari_paginas
+    hikari_paginas.register(app)
+
     # Expose Google OAuth availability to Jinja so the login and register
     # templates can render the button conditionally. is_google_enabled
     # only reads environment variables with safe defaults; it cannot
@@ -155,13 +158,21 @@ def load(app):
     # público lê é editar duas constantes, não caçar a palavra em templates.
     @app.context_processor
     def _inject_marca():
-        from CTFd.plugins.hikari_plugin.hikari_version import MARCA, SLOGAN
+        from CTFd.plugins.hikari_plugin.hikari_version import MARCA, SLOGAN, VERSAO
 
-        return {"marca": MARCA, "slogan": SLOGAN}
+        return {"marca": MARCA, "slogan": str(SLOGAN), "versao": VERSAO,
+                "contato": settings().contact_email}
 
     @app.context_processor
     def _inject_hikari_auth_flags():
         return {"hikari_google_enabled": hikari_auth.is_google_enabled()}
+
+    # O nível é gravado em português na etiqueta do desafio; a tela mostra o nome.
+    @app.context_processor
+    def _inject_niveis():
+        from CTFd.plugins.hikari_plugin.niveis import nomes_dos_niveis
+
+        return {"nomes_dos_niveis": nomes_dos_niveis}
 
     # A competitor should be able to read the schedule from any page that
     # matters, without asking the organiser.

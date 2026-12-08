@@ -1,10 +1,24 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="{{ idioma_atual.tag_html }}">
 <head>
   <title>{{ title or Configs.ctf_name }}</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="shortcut icon" href="/themes/hikari-theme/static/img/favicon.ico" type="image/x-icon">
+  {# Cartão de compartilhamento: o link colado num mensageiro ou rede social
+     mostra a marca e a promessa da capa. A imagem nasce de gerar_marca.py. #}
+  {% set descricao = _("Gamified threat hunting, individually or in teams.") %}
+  <meta name="description" content="{{ descricao }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ marca }}">
+  <meta property="og:title" content="{{ title or Configs.ctf_name }}">
+  <meta property="og:description" content="{{ descricao }}">
+  <meta property="og:url" content="{{ request.base_url }}">
+  <meta property="og:image" content="{{ request.url_root }}themes/hikari-theme/static/img/hikari-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ marca }} — {{ descricao }}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="{{ url_for('views.themes', path='css/jtheme.css') }}">
   <link rel="stylesheet" href="{{ url_for('views.themes', path='css/jtheme-mobile.css') }}">
 
@@ -38,6 +52,19 @@
       }
   </script>
 
+  {# Textos dos scripts comuns a toda tela; cada página acrescenta os seus. #}
+  <script src="{{ ativo('textos.js') }}"></script>
+  <script>Object.assign(window.HIKARI_TEXTOS, {{ {
+    "place": _("#{n}"),
+    "menu_open": _("Open the menu"),
+    "menu_close": _("Close the menu"),
+    "fullscreen": _("Full screen"),
+    "fullscreen_leave": _("Leave full screen"),
+    "fullscreen_leave_esc": _("Leave full screen (Esc)"),
+    "solves_percent": _("Solves ({percent})"),
+    "fails_percent": _("Fails ({percent})"),
+  }|tojson }});</script>
+
   {{ Configs.theme_header }}
 </head>
 <body>
@@ -49,12 +76,15 @@
   {% endblock %}
 </main>
 
-<footer class="footer">
-  <div class="container text-center">
-    <small class="text-muted">
-      {{ marca }} &middot; {{ slogan }} &middot; construído sobre <a href="https://ctfd.io" class="text-secondary">CTFd</a>
-    </small>
-  </div>
+<footer class="hikari-footer">
+  <p class="hikari-footer-marca"><strong>{{ marca }}</strong> <span>{{ slogan }}</span></p>
+  <nav class="hikari-footer-links" aria-label="{{ _('Footer') }}">
+    <a href="/privacidade">{% trans %}Privacy{% endtrans %}</a>
+    {% if contato %}<a href="mailto:{{ contato }}">{% trans %}Contact the organizers{% endtrans %}</a>{% endif %}
+    <span>{% trans versao=versao %}Version {{ versao }}{% endtrans %}</span>
+    <span>{% trans %}<a href="https://sidneibarbieri.github.io/hikari/">Hikari</a>, by Sidnei Barbieri{% endtrans %}</span>
+    <span>{% trans %}built on <a href="https://ctfd.io">CTFd</a>{% endtrans %}</span>
+  </nav>
 </footer>
 
 {% include "components/notifications.html" %}

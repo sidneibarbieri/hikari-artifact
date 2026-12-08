@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+{# Separador de milhar do idioma de quem lê, para os números da demonstração. #}
+{% set mil = "." if idioma_atual.tag_html.startswith("pt") else "," %}
+<main class="hikari-landing hikari-capa">
+  <div class="hikari-capa-grade">
+    <section class="hikari-hero" aria-labelledby="hikari-home-title">
+      <p class="hikari-capa-marca"><span class="hikari-wordmark">{{ marca }}</span><span class="hikari-capa-slogan">{{ slogan[:1]|upper }}{{ slogan[1:] }}</span></p>
+      <h1 id="hikari-home-title" class="hikari-capa-titulo">{% trans %}Gamified threat hunting, individually or in teams.{% endtrans %}</h1>
+      <p class="hikari-tagline">
+        {% trans trimmed %}
+        A defensive operations lab: you investigate an incident in live event
+        streams, in a real SIEM. Every solved challenge releases new evidence and
+        moves you, or your team, up the live scoreboard.
+        {% endtrans %}
+      </p>
+      <nav class="hikari-actions" aria-label="{{ _('Main actions') }}">
+        {% if authed() %}
+        <a class="hikari-action hikari-action-primary" href="/challenges">{% trans %}Enter the lab{% endtrans %}</a>
+        {% elif registration_visible() %}
+        <a class="hikari-action hikari-action-primary" href="{{ url_for('auth.register') }}">{% trans %}Create an account{% endtrans %}</a>
+        {% else %}
+        <a class="hikari-action hikari-action-primary" href="{{ url_for('auth.login') }}">{% trans %}Log in{% endtrans %}</a>
+        {% endif %}
+        <a class="hikari-action hikari-action-secondary" href="/hikari/guide">{% trans %}How to take part{% endtrans %}</a>
+        <a class="hikari-capa-link" href="/hikari/live">{% trans %}Live scoreboard{% endtrans %} <span aria-hidden="true">→</span></a>
+      </nav>
+      {% if not authed() and registration_visible() %}
+      <p class="hikari-capa-aviso">{% trans %}What you do during the competition is recorded and used in research without your name. Creating an account requires accepting the <a href="/hikari/termo">research consent term</a>.{% endtrans %}</p>
+      {% endif %}
+
+      {% if hikari_window %}
+      <aside class="hikari-capa-edicao hikari-capa-edicao--{{ hikari_window.status }}" aria-label="{{ _('Current competition') }}">
+        <span class="hikari-capa-estado">{{ hikari_window.status_label }} · {% if hikari_window.scoring_mode == "users" %}{% trans %}Individual competition{% endtrans %}{% else %}{% trans %}Team competition{% endtrans %}{% endif %}</span>
+        <strong>{{ hikari_window.name }}</strong>
+        {% if hikari_window.ends_at_label %}
+        <small>{% trans fim=hikari_window.ends_at_label, fuso=hikari_window.time_zone_label %}Ends {{ fim }} ({{ fuso }}){% endtrans %}</small>
+        {% endif %}
+        {% set creditos_classe = "hikari-capa-creditos" %}{% include "hikari-creditos.html" %}
+      </aside>
+      {% endif %}
+    </section>
+
+    {# Uma caçada do cenário de demonstração Aurora Telecom, com os números
+       do gabarito: o domínio mais consultado é a isca, e o canal aparece por
+       vir de uma única estação, com intervalo de relógio. #}
+    <figure class="hikari-demo" aria-labelledby="hikari-demo-legenda">
+      <figcaption id="hikari-demo-legenda" class="hikari-demo-cabecalho">
+        <span class="hikari-demo-titulo">{% trans %}Investigation{% endtrans %}</span>
+        <span>{% trans %}Demo scenario: Aurora Telecom, a fictitious operator{% endtrans %}</span>
+      </figcaption>
+      <div class="hikari-demo-corpo">
+        <p class="hikari-demo-consulta"><code>event.dataset:dns</code> <span>{% trans %}grouped by{% endtrans %}</span> <code>dns.question.name</code></p>
+        <table class="hikari-demo-tabela">
+          <thead>
+            <tr><th scope="col">{% trans %}Domain{% endtrans %}</th><th scope="col">{% trans %}Queries{% endtrans %}</th><th scope="col">{% trans %}Hosts{% endtrans %}</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>update.aurora.com.br</code><span class="hikari-demo-rotulo">{% trans %}routine{% endtrans %}</span></td><td>8{{ mil }}640</td><td>120</td></tr>
+            <tr class="hikari-demo-achado"><td><code>telemetria-aurora-cdn.net</code><span class="hikari-demo-rotulo">{% trans %}one host{% endtrans %}</span></td><td>719</td><td>1</td></tr>
+          </tbody>
+        </table>
+        <div class="hikari-demo-ritmo">
+          <p>{% trans estacao='<code class="hikari-demo-estacao">WKS-ENG-117</code>'|safe %}Seconds between queries from {{ estacao }}{% endtrans %}</p>
+          {# Os 24 primeiros intervalos do canal no gabarito; a linha marca 300 s. #}
+          <svg viewBox="0 0 240 40" preserveAspectRatio="none" role="img" aria-label="{{ _('Between 285 and 315 seconds, every time') }}">
+            <line x1="0" y1="20" x2="240" y2="20"/>
+            {% for intervalo in [287, 291, 300, 287, 296, 287, 304, 309, 308, 303, 298, 312, 292, 288, 306, 290, 296, 303, 286, 313, 305, 297, 290, 306] %}
+            <circle cx="{{ 5 + loop.index0 * 10 }}" cy="{{ 20 - (intervalo - 300) }}" r="2.4"/>
+            {% endfor %}
+          </svg>
+          <p class="hikari-demo-ritmo-escala">{% trans %}299 s on average, from 285 to 315 s: a clock, not a person.{% endtrans %}</p>
+        </div>
+        <p class="hikari-demo-resposta">{% trans %}Answer accepted. New evidence released.{% endtrans %}</p>
+      </div>
+    </figure>
+  </div>
+
+  <section class="hikari-support" aria-label="{{ _('Platform scope') }}">
+    <div class="hikari-support-inner">
+      <div class="hikari-support-item">
+        <span>{% trans %}Compete{% endtrans %}</span>
+        <p>{% trans %}Individually or in a team, you answer the challenges with indicators from the adversary's telemetry.{% endtrans %}</p>
+      </div>
+      <div class="hikari-support-item">
+        <span>{% trans %}Hunt{% endtrans %}</span>
+        <p>{% trans %}The investigation happens in Kibana, through a gateway that records who ran each query.{% endtrans %}</p>
+      </div>
+      <div class="hikari-support-item">
+        <span>{% trans %}Study{% endtrans %}</span>
+        <p>{% trans %}Every action becomes attributed research data, with questionnaires and exports.{% endtrans %}</p>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

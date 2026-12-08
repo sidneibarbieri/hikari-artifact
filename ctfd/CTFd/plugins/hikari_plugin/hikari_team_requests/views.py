@@ -4,6 +4,7 @@
 from datetime import datetime
 
 from flask import abort, flash, redirect, render_template, request, session, url_for
+from flask_babel import gettext
 from sqlalchemy.exc import IntegrityError
 
 from CTFd.cache import clear_team_session, clear_user_session
@@ -84,15 +85,15 @@ def create_request(team_id: int):
     """Create one pending request for the authenticated participant."""
     user = get_current_user()
     if user.team_id:
-        flash("Você já participa de uma equipe.", "danger")
+        flash(gettext("You are already on a team."), "danger")
         return redirect(url_for("teams.private"))
     if TeamMembershipRequest.query.filter_by(user_id=user.id, status="pending").first():
-        flash("Você já possui uma solicitação de entrada pendente.", "danger")
+        flash(gettext("You already have a pending join request."), "danger")
         return redirect(url_for("hikariplugin.hikari_team_directory"))
 
     team = Teams.query.filter_by(id=team_id, hidden=False, banned=False).first_or_404()
     if _team_is_full(team):
-        flash("A equipe já atingiu o limite de integrantes.", "danger")
+        flash(gettext("The team has already reached its member limit."), "danger")
         return redirect(url_for("hikariplugin.hikari_team_directory"))
 
     membership_request = TeamMembershipRequest.query.filter_by(
@@ -111,9 +112,9 @@ def create_request(team_id: int):
         db.session.commit()
     except IntegrityError:
         db.session.rollback()
-        flash("Esta solicitação já foi registrada.", "danger")
+        flash(gettext("This request was already recorded."), "danger")
     else:
-        flash(f"Solicitação enviada para a equipe {team.name}.", "success")
+        flash(gettext("Request sent to team %(equipe)s.", equipe=team.name), "success")
     return redirect(url_for("hikariplugin.hikari_team_directory"))
 
 
@@ -145,17 +146,18 @@ def approve_request(request_id: int):
     participant = Users.query.filter_by(id=membership_request.user_id).first_or_404()
     if participant.team_id:
         _resolve(membership_request, "rejected")
-        flash("A solicitação foi encerrada porque a pessoa já entrou em outra equipe.", "danger")
+        flash(gettext("The request was closed because the person already joined another team."),
+              "danger")
         return redirect(url_for("hikariplugin.hikari_team_requests"))
     if _team_is_full(team):
-        flash("A equipe já atingiu o limite de integrantes.", "danger")
+        flash(gettext("The team has already reached its member limit."), "danger")
         return redirect(url_for("hikariplugin.hikari_team_requests"))
 
     participant.team_id = team.id
     _resolve(membership_request, "approved")
     clear_user_session(user_id=participant.id)
     clear_team_session(team_id=team.id)
-    flash(f"{participant.name} entrou na equipe.", "success")
+    flash(gettext("%(pessoa)s joined the team.", pessoa=participant.name), "success")
     return redirect(url_for("hikariplugin.hikari_team_requests"))
 
 
@@ -167,7 +169,7 @@ def reject_request(request_id: int):
     team = _captained_team()
     membership_request = _pending_request_for_team(request_id, team.id)
     _resolve(membership_request, "rejected")
-    flash("Solicitação recusada.", "success")
+    flash(gettext("Request declined."), "success")
     return redirect(url_for("hikariplugin.hikari_team_requests"))
 
 
@@ -175,7 +177,7 @@ def _captained_team() -> Teams:
     user = get_current_user()
     team = Teams.query.filter_by(id=user.team_id, captain_id=user.id).first()
     if team is None:
-        abort(403, description="Apenas o capitão da equipe pode revisar solicitações.")
+        abort(403, description=gettext("Only the team captain can review requests."))
     return team
 
 

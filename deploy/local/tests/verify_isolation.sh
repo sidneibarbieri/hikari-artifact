@@ -84,6 +84,7 @@ nonce=$(extract_nonce /tmp/hkiso-reg.html)
 reg_code=$(curl -sS -c "$alice_cookies" -b "$alice_cookies" \
     -o /dev/null -w '%{http_code}' \
     -X POST "$CTFD_URL/register" \
+    --data-urlencode "hikari_termo_de_pesquisa=aceito" \
     --data-urlencode "name=$ALICE_NAME" \
     --data-urlencode "email=$ALICE_EMAIL" \
     --data-urlencode "password=$ALICE_PASSWORD" \

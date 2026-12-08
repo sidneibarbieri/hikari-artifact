@@ -14,11 +14,12 @@ from pydantic import BaseModel
 
 from CTFd.models import Challenges, Flags, Solves, Tags, Users, db
 
+from ..niveis import NIVEIS, nome_do_nivel
+
 from .dto import LessonContent
 from .models import ChallengeLesson
 from .service import content_of
 
-NIVEIS = ("Fácil", "Médio", "Difícil")
 
 
 class SolutionEntry(BaseModel):
@@ -82,7 +83,7 @@ def build_catalog() -> SolutionCatalog:
             challenge_id=desafio.id,
             name=desafio.name,
             category=desafio.category,
-            level=niveis.get(desafio.id),
+            level=nome_do_nivel(niveis[desafio.id]) if desafio.id in niveis else None,
             points=desafio.value,
             accepted_answers=respostas.get(desafio.id, []),
             lesson=content_of(licao) if licao else None,

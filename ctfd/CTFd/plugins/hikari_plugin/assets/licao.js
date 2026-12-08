@@ -15,9 +15,7 @@
   var RAIZ = "/hikari/challenges/";
 
   function confirmarTroca() {
-    return window.confirm(
-      "Ver a solução encerra este desafio para a sua equipe: ele deixa de " +
-      "pontuar, e não há como desfazer.\n\nAbrir mesmo assim?");
+    return window.confirm(window.HIKARI_TEXTOS.lesson_confirm);
   }
 
   function tokenDeSeguranca() {
@@ -31,7 +29,7 @@
       headers: { "Content-Type": "application/json", "CSRF-Token": tokenDeSeguranca() }
     });
     if (!resposta.ok) {
-      throw new Error("A plataforma recusou o pedido da solução comentada");
+      throw new Error(window.HIKARI_TEXTOS.lesson_refused);
     }
     return resposta.json();
   }

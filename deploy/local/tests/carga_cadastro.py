@@ -106,7 +106,8 @@ async def cadastrar(host: str, porta: int, nome: str, senha: str,
         return None
 
     dados = codificar({"name": nome, "email": f"{nome}@carga.local",
-                       "password": senha, "nonce": nonce})
+                       "password": senha, "nonce": nonce,
+                       "hikari_termo_de_pesquisa": "aceito"})
     codigo, resposta, _ = await requisitar(
         host, porta, "POST", "/register", {**cabecalhos, "Cookie": cookie}, dados)
     if codigo != 302:

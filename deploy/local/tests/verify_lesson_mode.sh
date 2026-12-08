@@ -68,6 +68,7 @@ echo
 echo "== 2. o competidor entra e a competição está aberta =="
 curl -sS -c "$jar" -b "$jar" -o "$page" "$CTFD_URL/register"
 curl -sS -c "$jar" -b "$jar" -o /dev/null -X POST "$CTFD_URL/register" \
+  --data-urlencode "hikari_termo_de_pesquisa=aceito" \
   --data-urlencode "name=licao_$stamp" --data-urlencode "email=licao_$stamp@teste.local" \
   --data-urlencode "password=LicaoTeste123" --data-urlencode "nonce=$(nonce_de "$page")"
 curl -sS -c "$jar" -b "$jar" -o "$page" "$CTFD_URL/teams/new"

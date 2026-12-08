@@ -1,4 +1,5 @@
 from flask import url_for
+from flask_babel import lazy_gettext as _l
 
 from CTFd.utils import get_config
 from CTFd.utils.config import get_mail_provider
@@ -27,18 +28,20 @@ DEFAULT_USER_CREATION_EMAIL_BODY = (
     "Username: {name}\n"
     "Password: {password}"
 )
-DEFAULT_PASSWORD_RESET_SUBJECT = "Redefinição de senha no {ctf_name}"
-DEFAULT_PASSWORD_RESET_BODY = (
-    "Você solicitou a redefinição de senha no {ctf_name}? "
-    "Se não foi você, ignore este e-mail.\n\n"
-    "Para redefinir sua senha, acesse:\n{url}\n\n"
-    "Se o link não abrir, copie e cole o endereço no navegador."
+# Traduzidos no uso: a redefinição no idioma de quem instala, gravada pelo
+# assistente; o aviso de senha alterada, no de quem trocou a senha.
+DEFAULT_PASSWORD_RESET_SUBJECT = _l("Password reset for {ctf_name}")
+DEFAULT_PASSWORD_RESET_BODY = _l(
+    "Did you request a password reset for {ctf_name}? "
+    "If it was not you, ignore this email.\n\n"
+    "To reset your password, open:\n{url}\n\n"
+    "If the link fails to open, copy and paste the address into your browser."
 )
-DEFAULT_PASSWORD_CHANGE_ALERT_SUBJECT = "Senha alterada no {ctf_name}"
-DEFAULT_PASSWORD_CHANGE_ALERT_BODY = (
-    "A senha da sua conta no {ctf_name} foi alterada.\n\n"
-    "Se não foi você, solicite outra redefinição em:\n{url}\n\n"
-    "Se o link não abrir, copie e cole o endereço no navegador."
+DEFAULT_PASSWORD_CHANGE_ALERT_SUBJECT = _l("Password changed for {ctf_name}")
+DEFAULT_PASSWORD_CHANGE_ALERT_BODY = _l(
+    "The password of your account on {ctf_name} was changed.\n\n"
+    "If it was not you, request another reset at:\n{url}\n\n"
+    "If the link fails to open, copy and paste the address into your browser."
 )
 
 
@@ -47,13 +50,14 @@ def sendmail(addr, text, subject="Message from {ctf_name}"):
     provider = get_mail_provider()
     EmailProvider = PROVIDERS.get(provider)
     if EmailProvider is None:
+        # i18n: fora da tela — motivo técnico para o log, como os erros do servidor de e-mail
         return False, "No mail settings configured"
     return EmailProvider.sendmail(addr, text, subject)
 
 
 def password_change_alert(email):
     text = safe_format(
-        get_config("password_change_alert_body") or DEFAULT_PASSWORD_CHANGE_ALERT_BODY,
+        get_config("password_change_alert_body") or str(DEFAULT_PASSWORD_CHANGE_ALERT_BODY),
         ctf_name=get_config("ctf_name"),
         ctf_description=get_config("ctf_description"),
         url=url_for("auth.reset_password", _external=True),
@@ -61,7 +65,7 @@ def password_change_alert(email):
 
     subject = safe_format(
         get_config("password_change_alert_subject")
-        or DEFAULT_PASSWORD_CHANGE_ALERT_SUBJECT,
+        or str(DEFAULT_PASSWORD_CHANGE_ALERT_SUBJECT),
         ctf_name=get_config("ctf_name"),
     )
     return sendmail(addr=email, text=text, subject=subject)
@@ -69,14 +73,14 @@ def password_change_alert(email):
 
 def forgot_password(email):
     text = safe_format(
-        get_config("password_reset_body") or DEFAULT_PASSWORD_RESET_BODY,
+        get_config("password_reset_body") or str(DEFAULT_PASSWORD_RESET_BODY),
         ctf_name=get_config("ctf_name"),
         ctf_description=get_config("ctf_description"),
         url=url_for("auth.reset_password", data=serialize(email), _external=True),
     )
 
     subject = safe_format(
-        get_config("password_reset_subject") or DEFAULT_PASSWORD_RESET_SUBJECT,
+        get_config("password_reset_subject") or str(DEFAULT_PASSWORD_RESET_SUBJECT),
         ctf_name=get_config("ctf_name"),
     )
     return sendmail(addr=email, text=text, subject=subject)

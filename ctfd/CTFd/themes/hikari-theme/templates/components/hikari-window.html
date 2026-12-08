@@ -2,7 +2,7 @@
    está, quando começa, quando termina e quanto falta. #}
 {% if hikari_window %}
 <section class="hikari-window hikari-window--{{ hikari_window.status }}"
-         aria-label="Horários da competição"
+         aria-label="{{ _('Competition schedule') }}"
          {% if hikari_window.seconds_remaining is not none %}data-hikari-window-remaining="{{ hikari_window.seconds_remaining }}"{% endif %}>
   <div class="hikari-window-state">
     <span class="hikari-window-dot" aria-hidden="true"></span>
@@ -13,24 +13,24 @@
   </div>
   <dl class="hikari-window-times">
     <div>
-      <dt>Início</dt>
-      <dd>{{ hikari_window.starts_at_label or "a definir" }}</dd>
+      <dt>{% trans %}Start{% endtrans %}</dt>
+      <dd>{{ hikari_window.starts_at_label or _('to be set') }}</dd>
     </div>
     <div>
-      <dt>Término</dt>
-      <dd>{{ hikari_window.ends_at_label or "a definir" }}</dd>
+      <dt>{% trans %}End{% endtrans %}</dt>
+      <dd>{{ hikari_window.ends_at_label or _('to be set') }}</dd>
     </div>
     <div>
-      <dt>Duração</dt>
+      <dt>{% trans %}Duration{% endtrans %}</dt>
       <dd>{{ hikari_window.duration_minutes // 60 }}h{% if hikari_window.duration_minutes % 60 %}{{ "%02d" | format(hikari_window.duration_minutes % 60) }}{% endif %}</dd>
     </div>
     {% if hikari_window.seconds_remaining is not none %}
     <div class="hikari-window-remaining">
-      <dt>{% if hikari_window.status == "paused" %}Restava{% else %}Falta{% endif %}</dt>
+      <dt>{% if hikari_window.status == "paused" %}{% trans %}Time left when paused{% endtrans %}{% else %}{% trans %}Time left{% endtrans %}{% endif %}</dt>
       <dd data-hikari-window-clock>--:--:--</dd>
     </div>
     {% endif %}
   </dl>
-  <p class="hikari-window-note">Horários no fuso de Brasília.</p>
+  <p class="hikari-window-note">{% trans fuso=hikari_window.time_zone_label %}Time zone: {{ fuso }}.{% endtrans %}</p>
 </section>
 {% endif %}

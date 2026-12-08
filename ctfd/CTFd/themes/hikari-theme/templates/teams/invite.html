@@ -3,7 +3,7 @@
 {% block content %}
   <div class="jumbotron hikari-page-hero">
     <div class="container">
-      <h1>Entrar em equipe</h1>
+      <h1>{% trans %}Join a team{% endtrans %}</h1>
     </div>
   </div>
   <div class="container">
@@ -12,14 +12,14 @@
         {% include "components/errors.html" %}
 
         <p class="h3 text-center mt-md-4">
-          Você foi convidado para <strong>{{ team.name }}</strong>.
+          {% trans equipe=team.name %}You have been invited to <strong>{{ equipe }}</strong>.{% endtrans %}
         </p>
 
         <p class="text-center">
-          Confirme a entrada para integrar a equipe.
+          {% trans %}Confirm to join the team.{% endtrans %}
           <br>
           <small class="text-muted">
-            Ou <a href="{{ url_for('teams.new') }}">crie uma equipe</a> para competir de forma independente.
+            {% trans nova=url_for('teams.new') %}Or <a href="{{ nova }}">create a team</a> to compete on your own.{% endtrans %}
           </small>
         </p>
 
@@ -27,7 +27,7 @@
           <form method="POST">
             <div class="row pt-3 text-center">
               <div class="col-md-12">
-                {{ form.submit(class="btn btn-success w-100", value="Confirmar entrada") }}
+                {{ form.submit(class="btn btn-success w-100", value=_('Confirm and join')) }}
               </div>
             </div>
             {{ form.nonce() }}

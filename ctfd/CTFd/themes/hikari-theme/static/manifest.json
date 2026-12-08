@@ -38,12 +38,12 @@
     ]
   },
   "assets/js/scoreboard.js": {
-    "file": "assets/scoreboard.899daf28.js",
+    "file": "assets/scoreboard.a7c561ce.js",
     "src": "assets/js/scoreboard.js",
     "isEntry": true,
     "imports": [
       "assets/js/index.js",
-      "_index.1cf73b05.js",
+      "_index.41e1d6e1.js",
       "_echarts.128204f2.js"
     ]
   },
@@ -56,25 +56,25 @@
     ]
   },
   "assets/js/teams/public.js": {
-    "file": "assets/teams_public.37e17f40.js",
+    "file": "assets/teams_public.27dab25e.js",
     "src": "assets/js/teams/public.js",
     "isEntry": true,
     "imports": [
       "assets/js/index.js",
-      "_userscore.dd9792d7.js",
-      "_index.1cf73b05.js",
+      "_index.41e1d6e1.js",
+      "_userscore.417422b5.js",
       "_echarts.128204f2.js"
     ]
   },
   "assets/js/teams/private.js": {
-    "file": "assets/teams_private.7a1782e7.js",
+    "file": "assets/teams_private.6d85dd0d.js",
     "src": "assets/js/teams/private.js",
     "isEntry": true,
     "imports": [
       "assets/js/index.js",
+      "_index.41e1d6e1.js",
       "_clipboard.3bb95f09.js",
-      "_userscore.dd9792d7.js",
-      "_index.1cf73b05.js",
+      "_userscore.417422b5.js",
       "_echarts.128204f2.js"
     ]
   },
@@ -87,24 +87,24 @@
     ]
   },
   "assets/js/users/public.js": {
-    "file": "assets/users_public.38cb6e17.js",
+    "file": "assets/users_public.ff00e9a0.js",
     "src": "assets/js/users/public.js",
     "isEntry": true,
     "imports": [
       "assets/js/index.js",
-      "_userscore.dd9792d7.js",
-      "_index.1cf73b05.js",
+      "_index.41e1d6e1.js",
+      "_userscore.417422b5.js",
       "_echarts.128204f2.js"
     ]
   },
   "assets/js/users/private.js": {
-    "file": "assets/users_private.4003060c.js",
+    "file": "assets/users_private.38b112d1.js",
     "src": "assets/js/users/private.js",
     "isEntry": true,
     "imports": [
       "assets/js/index.js",
-      "_userscore.dd9792d7.js",
-      "_index.1cf73b05.js",
+      "_index.41e1d6e1.js",
+      "_userscore.417422b5.js",
       "_echarts.128204f2.js"
     ]
   },
@@ -130,17 +130,17 @@
       "assets/js/index.js"
     ]
   },
-  "_index.1cf73b05.js": {
-    "file": "assets/index.1cf73b05.js",
+  "_index.41e1d6e1.js": {
+    "file": "assets/index.41e1d6e1.js",
     "imports": [
       "_echarts.128204f2.js"
     ]
   },
-  "_userscore.dd9792d7.js": {
-    "file": "assets/userscore.dd9792d7.js",
+  "_userscore.417422b5.js": {
+    "file": "assets/userscore.417422b5.js",
     "imports": [
       "assets/js/index.js",
-      "_index.1cf73b05.js"
+      "_index.41e1d6e1.js"
     ]
   },
   "assets/scss/main.scss": {

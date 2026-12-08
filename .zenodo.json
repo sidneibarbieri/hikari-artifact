@@ -1,0 +1,14 @@
+{
+  "title": "Hikari: plataforma gamificada de caça a ameaças cibernéticas",
+  "upload_type": "software",
+  "creators": [{"name": "Barbieri, Sidnei"}],
+  "description": "Plataforma gamificada de threat hunting: equipes investigam uma intrusão encenada num SIEM, e cada consulta vira dado de pesquisa. Código-fonte executável, verificável com make acceptance. Uso não comercial em ensino e pesquisa gratuito, mediante registro, citação e crédito visível; uso comercial exige licença paga (ver LICENSE). Registro de programa de computador no INPI: BR 51 2026 012310-0.",
+  "access_right": "open",
+  "license": "other-nc",
+  "keywords": ["threat hunting", "capture the flag", "cybersecurity education", "SIEM"],
+  "related_identifiers": [
+    {"identifier": "10.5753/sbseg.2025.11500", "relation": "isDocumentedBy", "scheme": "doi"},
+    {"identifier": "https://sidneibarbieri.github.io/hikari/", "relation": "isDocumentedBy", "scheme": "url"}
+  ],
+  "language": "por"
+}

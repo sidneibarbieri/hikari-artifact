@@ -2,8 +2,7 @@
 
 {% block stylesheets %}
 {{ super() }}
-<link rel="stylesheet" href="/plugins/hikari_plugin/assets/theme.css">
-<link rel="stylesheet" href="/plugins/hikari_plugin/assets/research.css">
+<link rel="stylesheet" href="{{ ativo('research.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -11,38 +10,37 @@
   <header class="siem-header">
     <div>
       <p class="hikari-eyebrow">{{ slogan[:1]|upper }}{{ slogan[1:] }}</p>
-      <h1>Operação SIEM</h1>
+      <h1>{% trans %}SIEM operation{% endtrans %}</h1>
       <p class="siem-subtitle">
-        Onde está cada tipo de registro e quais campos ele traz. As respostas estão nos eventos:
-        esta página mostra onde procurar, e o Discover é onde se procura.
+        {% trans trimmed %}Where each record type lives and which fields it carries. The answers are in the events: this page shows where to look, and Discover is where you look.{% endtrans %}
       </p>
     </div>
     <div class="siem-actions">
-      <a class="hikari-action hikari-action-primary" href="{{ discover_url }}{{ estado_do_discover('') }}">Abrir Discover</a>
-      <a class="hikari-action hikari-action-secondary" href="{{ dashboard_url }}">Painel no Kibana</a>
-      <a class="hikari-action hikari-action-secondary" href="/challenges">Ver desafios</a>
+      <a class="hikari-action hikari-action-primary" href="{{ discover_url }}{{ estado_do_discover('') }}">{% trans %}Open Discover{% endtrans %}</a>
+      <a class="hikari-action hikari-action-secondary" href="{{ dashboard_url }}">{% trans %}Kibana dashboard{% endtrans %}</a>
+      <a class="hikari-action hikari-action-secondary" href="/challenges">{% trans %}See challenges{% endtrans %}</a>
     </div>
   </header>
 
-  <section class="siem-cobertura" aria-label="Cobertura do índice">
+  <section class="siem-cobertura" aria-label="{{ _('Index coverage') }}">
     <div>
-      <span>Eventos no índice</span>
+      <span>{% trans %}Events in the index{% endtrans %}</span>
       <strong>{{ '{:,}'.format(mapa.eventos).replace(',', '.') }}</strong>
     </div>
     <div>
-      <span>Primeiro evento</span>
+      <span>{% trans %}First event{% endtrans %}</span>
       <strong class="siem-data">{{ mapa.primeiro_evento[:10] if mapa.primeiro_evento else '—' }}</strong>
     </div>
     <div>
-      <span>Último evento</span>
+      <span>{% trans %}Last event{% endtrans %}</span>
       <strong class="siem-data">{{ mapa.ultimo_evento[:10] if mapa.ultimo_evento else '—' }}</strong>
     </div>
   </section>
 
   <section class="siem-bloco" aria-labelledby="siem-atalhos">
     <header class="siem-bloco-cabecalho">
-      <h2 id="siem-atalhos">Atalhos de caça</h2>
-      <p>Buscas prontas, abertas no Discover com o período que cobre toda a evidência.</p>
+      <h2 id="siem-atalhos">{% trans %}Hunting shortcuts{% endtrans %}</h2>
+      <p>{% trans %}Ready-made searches, opened in Discover with the period that covers all the evidence.{% endtrans %}</p>
     </header>
     <ul class="siem-atalhos">
       {% for atalho in atalhos %}
@@ -59,33 +57,33 @@
 
   <section class="siem-bloco" aria-labelledby="siem-consulta">
     <header class="siem-bloco-cabecalho">
-      <h2 id="siem-consulta">Como escrever a busca</h2>
-      <p>O índice reúne dois formatos de registro. Os nomes de campo mudam de um para o outro.</p>
+      <h2 id="siem-consulta">{% trans %}How to write the search{% endtrans %}</h2>
+      <p>{% trans %}The index holds two record formats. Field names change from one to the other.{% endtrans %}</p>
     </header>
     <dl class="siem-sintaxe">
       <div>
         <dt><code>event.dataset:"vpn" AND event.outcome:"failure"</code></dt>
-        <dd>Campos no padrão ECS, com ponto no nome. Combine com <code>AND</code> e <code>OR</code>.</dd>
+        <dd>{% trans %}Fields in the ECS standard, with a dot in the name. Combine them with <code>AND</code> and <code>OR</code>.{% endtrans %}</dd>
       </div>
       <div>
         <dt><code>"Source IP":"192.0.2.10"</code></dt>
-        <dd>Campos exportados do QRadar têm espaço no nome. Ponha o nome do campo entre aspas.</dd>
+        <dd>{% trans %}Fields exported from QRadar have a space in the name. Put the field name in quotes.{% endtrans %}</dd>
       </div>
       <div>
         <dt><code>"Command (custom)":*</code></dt>
-        <dd>O asterisco no valor traz todo evento em que o campo existe.</dd>
+        <dd>{% trans %}An asterisk as the value returns every event where the field exists.{% endtrans %}</dd>
       </div>
       <div>
-        <dt>Valores mais frequentes</dt>
-        <dd>No Discover, clique no nome de um campo, na coluna da esquerda, para ver os valores que mais aparecem na busca atual.</dd>
+        <dt>{% trans %}Most frequent values{% endtrans %}</dt>
+        <dd>{% trans %}In Discover, click a field name in the left column to see the values that appear most in the current search.{% endtrans %}</dd>
       </div>
     </dl>
   </section>
 
   <section class="siem-bloco" aria-labelledby="siem-fontes">
     <header class="siem-bloco-cabecalho">
-      <h2 id="siem-fontes">Fontes de registro</h2>
-      <p>Cada fonte abre no Discover já filtrada. Os campos listados são os que aparecem em ao menos um evento dela.</p>
+      <h2 id="siem-fontes">{% trans %}Log sources{% endtrans %}</h2>
+      <p>{% trans %}Each source opens in Discover already filtered. The listed fields are the ones present in at least one of its events.{% endtrans %}</p>
     </header>
     {% if mapa.fontes %}
     <ol class="siem-fontes">
@@ -95,16 +93,16 @@
           <a href="{{ discover_url }}{{ estado_do_discover(fonte.kql) }}">{{ fonte.nome }}</a>
           <span class="siem-fonte-formato">{{ fonte.formato }}</span>
         </div>
-        <span class="siem-fonte-volume">{{ '{:,}'.format(fonte.eventos).replace(',', '.') }} eventos</span>
+        <span class="siem-fonte-volume">{% trans count=fonte.eventos, eventos=fonte.eventos|milhar %}{{ eventos }} event{% pluralize %}{{ eventos }} events{% endtrans %}</span>
         {% if fonte.agrupada %}
         <details class="siem-campos-agrupados">
-          <summary>Casos correlacionados pelo SIEM, com o nome da regra no lugar da fonte. Ver os {{ fonte.campos|length }} campos</summary>
-          <ul class="siem-campos" aria-label="Campos de {{ fonte.nome }}">
+          <summary>{% trans quantos=fonte.campos|length %}Cases correlated by the SIEM, with the rule name in place of the source. See the {{ quantos }} fields{% endtrans %}</summary>
+          <ul class="siem-campos" aria-label="{{ _('Fields of %(fonte)s', fonte=fonte.nome) }}">
             {% for campo in fonte.campos %}<li>{{ campo }}</li>{% endfor %}
           </ul>
         </details>
         {% else %}
-        <ul class="siem-campos" aria-label="Campos de {{ fonte.nome }}">
+        <ul class="siem-campos" aria-label="{{ _('Fields of %(fonte)s', fonte=fonte.nome) }}">
           {% for campo in fonte.campos %}<li>{{ campo }}</li>{% endfor %}
         </ul>
         {% endif %}
@@ -112,7 +110,7 @@
       {% endfor %}
     </ol>
     {% else %}
-    <p class="siem-vazio">Nenhum evento publicado ainda. A evidência chega quando a competição começa.</p>
+    <p class="siem-vazio">{% trans %}No events published yet. The evidence arrives when the competition starts.{% endtrans %}</p>
     {% endif %}
   </section>
 </main>

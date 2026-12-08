@@ -1,0 +1,56 @@
+name: Registro de uso não comercial
+description: Registre o uso do Hikari em ensino, pesquisa ou avaliação técnica sem fins lucrativos (LICENSE, item 4.1).
+title: "Registro de uso: <instituição>"
+labels: ["registro-de-uso"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O registro concede a licença não comercial gratuita do Hikari. Este formulário é público: se preferir registrar em particular, escreva ao endereço de licenciamento indicado em `LICENSE`.
+        Uso com cobrança de inscrição, patrocínio ou prestação de serviço é comercial e exige contrato pago.
+  - type: input
+    id: quem
+    attributes:
+      label: Quem usa
+      description: Pessoa responsável e instituição.
+    validations:
+      required: true
+  - type: textarea
+    id: finalidade
+    attributes:
+      label: Para quê
+      description: Disciplina, pesquisa, oficina ou avaliação técnica. Descreva em uma ou duas frases.
+    validations:
+      required: true
+  - type: input
+    id: onde
+    attributes:
+      label: Onde
+      description: Cidade, instituição ou endereço da instalação, se houver um público.
+    validations:
+      required: true
+  - type: input
+    id: periodo
+    attributes:
+      label: Período
+      description: De quando a quando.
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do Hikari
+      placeholder: "1.6.0"
+    validations:
+      required: true
+  - type: checkboxes
+    id: condicoes
+    attributes:
+      label: Condições da licença
+      options:
+        - label: O uso não tem cobrança de inscrição, patrocínio nem prestação de serviço a terceiros.
+          required: true
+        - label: Vou citar o software e o artigo indicados em CITATION.cff em toda publicação, aula ou divulgação.
+          required: true
+        - label: Vou manter visíveis os avisos de autoria, o crédito no rodapé e nos certificados.
+          required: true

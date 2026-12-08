@@ -2,7 +2,7 @@
 
 {% block stylesheets %}
 {{ super() }}
-<link rel="stylesheet" href="/plugins/hikari_plugin/assets/theme.css">
+<link rel="stylesheet" href="{{ ativo('theme.css') }}">
 {% endblock %}
 
 {# Crases marcam campo, valor ou busca a digitar. O texto é escapado como sempre;
@@ -17,38 +17,34 @@
 <main class="hikari-competition-admin hikari-solucoes">
   <header class="hikari-admin-header">
     <div>
-      <h1>Soluções comentadas</h1>
-      <p>A resposta, o caminho até ela e o que o caso ensina, para cada desafio desta instalação.
-        Esta página é só de quem administra.</p>
+      <h1>{% trans %}Commented solutions{% endtrans %}</h1>
+      <p>{% trans trimmed %}The answer, the path to it and what the case teaches, for every challenge on this installation. This page is for administrators only.{% endtrans %}</p>
     </div>
-    <button type="button" class="btn btn-outline-secondary" data-alternar-todas>Abrir todas</button>
+    <button type="button" class="btn btn-outline-secondary" data-alternar-todas aria-expanded="false">{% trans %}Open all{% endtrans %}</button>
   </header>
 
   <section class="hikari-admin-note">
-    <h2>Quem vê o quê</h2>
-    <p>Administradores veem tudo aqui, a qualquer momento. O competidor só vê a solução de um desafio
-      dentro do próprio desafio, e só depois do encerramento da execução; abrir antes de resolver
-      faz o desafio deixar de pontuar para a equipe. As contagens de acerto consideram apenas contas
-      de competidor visíveis.</p>
+    <h2>{% trans %}Who sees what{% endtrans %}</h2>
+    <p>{% trans trimmed %}Administrators see everything here, at any time. A competitor sees a challenge's solution only inside that challenge, and only after the run closes; opening it before solving makes the challenge stop scoring for the team. Solve counts consider only visible competitor accounts.{% endtrans %}</p>
   </section>
 
-  <section class="hikari-solucoes-resumo" aria-label="Resumo">
-    <div><strong>{{ catalogo.total }}</strong><span>desafios visíveis</span></div>
-    <div><strong>{{ catalogo.total - catalogo.without_lesson | length }}</strong><span>com solução comentada</span></div>
-    <div><strong>{{ catalogo.never_solved }}</strong><span>ainda sem acerto</span></div>
+  <section class="hikari-solucoes-resumo" aria-label="{{ _('Summary') }}">
+    <div><strong>{{ catalogo.total }}</strong><span>{% trans %}visible challenges{% endtrans %}</span></div>
+    <div><strong>{{ catalogo.total - catalogo.without_lesson | length }}</strong><span>{% trans %}with a commented solution{% endtrans %}</span></div>
+    <div><strong>{{ catalogo.never_solved }}</strong><span>{% trans %}not solved yet{% endtrans %}</span></div>
   </section>
 
   {% if catalogo.without_lesson %}
-  <p class="alert alert-warning">Sem solução comentada: {{ catalogo.without_lesson | join(", ") }}.</p>
+  <p class="alert alert-warning">{% trans desafios=catalogo.without_lesson | join(", ") %}No commented solution: {{ desafios }}.{% endtrans %}</p>
   {% endif %}
 
   <form class="hikari-solucoes-filtro" role="search" onsubmit="return false">
-    <label>Buscar
-      <input class="form-control" type="search" data-busca placeholder="Nome, resposta ou campo">
+    <label>{% trans %}Search{% endtrans %}
+      <input class="form-control" type="search" data-busca placeholder="{{ _('Name, answer or field') }}">
     </label>
-    <label>Categoria
+    <label>{% trans %}Category{% endtrans %}
       <select class="form-control" data-categoria>
-        <option value="">Todas</option>
+        <option value="">{% trans %}All categories{% endtrans %}</option>
         {% for categoria in catalogo.categories %}
         <option>{{ categoria.name }}</option>
         {% endfor %}
@@ -65,7 +61,7 @@
         <span class="hikari-solucao-nome">{{ entrada.name }}</span>
         <span class="hikari-solucao-fatos">
           {% if entrada.level %}<span>{{ entrada.level }}</span>{% endif %}
-          <span>{{ entrada.points }} pontos</span>
+          <span>{% trans count=entrada.points %}{{ count }} point{% pluralize %}{{ count }} points{% endtrans %}</span>
           <span>{{ entrada.solved_by }} {{ "acerto" if entrada.solved_by == 1 else "acertos" }}</span>
         </span>
       </summary>
@@ -73,10 +69,10 @@
         <dt>{{ "Resposta aceita" if entrada.accepted_answers | length == 1 else "Respostas aceitas" }}</dt>
         <dd>{% for resposta in entrada.accepted_answers %}<code>{{ resposta }}</code> {% endfor %}</dd>
         {% if entrada.lesson %}
-        <dt>O raciocínio</dt>
+        <dt>{% trans %}The reasoning{% endtrans %}</dt>
         <dd class="hikari-solucao-texto">{{ com_trechos(entrada.lesson.how_to_solve) }}</dd>
         {% if entrada.lesson.worth_knowing %}
-        <dt>O que o caso ensina</dt>
+        <dt>{% trans %}What the case teaches{% endtrans %}</dt>
         <dd class="hikari-solucao-texto">{{ com_trechos(entrada.lesson.worth_knowing) }}</dd>
         {% endif %}
         {% endif %}
@@ -90,5 +86,9 @@
 
 {% block scripts %}
 {{ super() }}
-<script src="/plugins/hikari_plugin/assets/solucoes.js?v=20260914a"></script>
+<script>Object.assign(window.HIKARI_TEXTOS, {{ {
+  "solutions_open_all": _("Open all"),
+  "solutions_close_all": _("Close all"),
+}|tojson }});</script>
+<script src="{{ ativo('solucoes.js') }}"></script>
 {% endblock %}

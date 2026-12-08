@@ -3,15 +3,13 @@
 {% block content %}
 	<div class="jumbotron hikari-page-hero">
 		<div class="container">
-			<h1>Notificações</h1>
-			<p class="hikari-page-hero-copy">Avisos e atualizações da competição em tempo real.</p>
+			<h1>{% trans %}Notifications{% endtrans %}</h1>
+			<p class="hikari-page-hero-copy">{% trans %}Competition notices and updates in real time.{% endtrans %}</p>
 		</div>
 	</div>
 	<div class="container">
 		{% if not notifications %}
-		<h2 class="text-center">
-			Nenhuma notificação ainda
-		</h2>
+		<p class="hikari-vazio">{% trans %}No notifications yet{% endtrans %}</p>
 		{% endif %}
 		{% for notification in notifications %}
 		<div class="card mb-4">

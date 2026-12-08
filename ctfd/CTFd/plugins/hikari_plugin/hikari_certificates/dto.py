@@ -2,6 +2,7 @@
 import re
 from typing import List
 
+from flask_babel import gettext
 from pydantic import BaseModel, validator
 
 ESPACOS = re.compile(r"\s+")
@@ -17,11 +18,11 @@ class NomeCompleto(BaseModel):
     def nome_de_pessoa(cls, bruto: str) -> str:
         nome = ESPACOS.sub(" ", bruto).strip()
         if not 5 <= len(nome) <= 120:
-            raise ValueError("Informe o nome completo, entre 5 e 120 caracteres.")
+            raise ValueError(gettext("Enter the full name, between 5 and 120 characters."))
         if len(nome.split(" ")) < 2:
-            raise ValueError("Informe nome e sobrenome.")
+            raise ValueError(gettext("Enter first and last name."))
         if not LETRAS_DE_NOME.match(nome):
-            raise ValueError("Use apenas letras, espaços, apóstrofo, ponto e hífen.")
+            raise ValueError(gettext("Use only letters, spaces, apostrophe, period and hyphen."))
         return nome
 
 
@@ -49,6 +50,8 @@ class Certificado(BaseModel):
     data: str
     duracao: str
     emitido_em: str
+    realizacao: List[str] = []
+    apoio: List[str] = []
 
 
 class Emissor(BaseModel):

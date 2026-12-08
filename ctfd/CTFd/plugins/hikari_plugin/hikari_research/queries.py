@@ -11,6 +11,7 @@ from collections import defaultdict
 from datetime import datetime
 from typing import List, Optional
 
+from flask_babel import gettext, lazy_gettext
 from sqlalchemy import case, func, or_
 
 from CTFd.models import Challenges, Submissions, Teams, Users, db
@@ -36,13 +37,13 @@ from .dto import (
 
 
 FEEDBACK_METRICS = (
-    ("Carga mental", "tlx_mental_demand"),
-    ("Pressão de tempo", "tlx_temporal_demand"),
-    ("Facilidade de uso", "sus_easy_to_use"),
-    ("Integração percebida", "sus_functions_well_integrated"),
-    ("Aprendizado em logs", "learning_log_analysis"),
-    ("Realismo dos logs", "realism_telemetry"),
-    ("Recomendação", "nps_recommend"),
+    (lazy_gettext("Mental demand"), "tlx_mental_demand"),
+    (lazy_gettext("Time pressure"), "tlx_temporal_demand"),
+    (lazy_gettext("Ease of use"), "sus_easy_to_use"),
+    (lazy_gettext("Perceived integration"), "sus_functions_well_integrated"),
+    (lazy_gettext("Learning about logs"), "learning_log_analysis"),
+    (lazy_gettext("Log realism"), "realism_telemetry"),
+    (lazy_gettext("Recommendation"), "nps_recommend"),
 )
 
 SUS_FIELDS = (
@@ -67,21 +68,24 @@ TLX_FIELDS = (
 )
 
 OPEN_ANSWER_FIELDS = (
-    ("most_valuable_technique", "Técnica ou metodologia útil"),
-    ("biggest_learning_blocker", "Obstáculo de aprendizagem"),
-    ("other_comments", "Comentário adicional"),
+    ("most_valuable_technique", lazy_gettext("Useful technique or method")),
+    ("biggest_learning_blocker", lazy_gettext("Learning obstacle")),
+    ("other_comments", lazy_gettext("Additional comment")),
 )
 
+SEM_FUNCAO = "unstated"
+
 ROLE_LABELS = {
-    "student": "Estudante",
-    "soc_analyst_t1": "Analista SOC, nível 1",
-    "soc_analyst_t2": "Analista SOC, nível 2 ou superior",
-    "incident_responder": "Respondedor de incidentes",
-    "threat_hunter": "Threat hunter",
-    "forensics_analyst": "Analista forense",
-    "educator": "Educador ou instrutor",
-    "researcher": "Pesquisador",
-    "other": "Outro",
+    "student": lazy_gettext("Student"),
+    "soc_analyst_t1": lazy_gettext("SOC analyst, tier 1"),
+    "soc_analyst_t2": lazy_gettext("SOC analyst, tier 2 or above"),
+    "incident_responder": lazy_gettext("Incident responder"),
+    "threat_hunter": lazy_gettext("Threat hunter"),
+    "forensics_analyst": lazy_gettext("Forensics analyst"),
+    "educator": lazy_gettext("Educator or instructor"),
+    "researcher": lazy_gettext("Researcher"),
+    "other": lazy_gettext("Other"),
+    SEM_FUNCAO: lazy_gettext("no role given"),
 }
 
 
@@ -227,7 +231,7 @@ def feedback_summary(competition_key: Optional[str] = None) -> FeedbackSummary:
     for record in query.order_by(FeedbackResponse.id.asc()).yield_per(500):
         total_responses += 1
         payload = json.loads(record.payload)
-        role = payload.get("primary_role") or "sem função informada"
+        role = payload.get("primary_role") or SEM_FUNCAO
         role_counts[role] = role_counts.get(role, 0) + 1
         for _, field_name in FEEDBACK_METRICS:
             value = payload.get(field_name)
@@ -244,11 +248,11 @@ def feedback_summary(competition_key: Optional[str] = None) -> FeedbackSummary:
             tlx_values.append(tlx_score)
 
     roles = [
-        FeedbackCount(label=ROLE_LABELS.get(role, role), count=count)
+        FeedbackCount(label=str(ROLE_LABELS.get(role, role)), count=count)
         for role, count in sorted(role_counts.items(), key=lambda item: (-item[1], item[0]))
     ]
     metrics = [
-        FeedbackMetric(label=label, average=_average(metric_values[field_name]), count=len(metric_values[field_name]))
+        FeedbackMetric(label=str(label), average=_average(metric_values[field_name]), count=len(metric_values[field_name]))
         for label, field_name in FEEDBACK_METRICS
         if metric_values[field_name]
     ]
@@ -331,7 +335,7 @@ def _feedback_team_coverage(competition_key: str, limit: int = 20) -> List[Feedb
         rows.append(
             FeedbackTeamCoverage(
                 team_id=team_id,
-                team_name=team_names.get(team_id) or f"equipe #{team_id}",
+                team_name=team_names.get(team_id) or gettext("team #%(numero)s", numero=team_id),
                 member_count=members,
                 response_count=responses,
                 pending_count=max(members - responses, 0),
@@ -345,7 +349,7 @@ def _feedback_team_coverage(competition_key: str, limit: int = 20) -> List[Feedb
         rows.append(
             FeedbackTeamCoverage(
                 team_id=None,
-                team_name="sem equipe",
+                team_name=gettext("no team"),
                 member_count=no_team_members,
                 response_count=no_team_responses,
                 pending_count=max(no_team_members - no_team_responses, 0),
@@ -470,7 +474,7 @@ def _feedback_open_answers(competition_key: str, limit: int = 8) -> List[Feedbac
                     submitted_at=submitted_at,
                     user_id=user_id,
                     team_name=team_name,
-                    label=label,
+                    label=str(label),
                     text=_clip_text(text),
                 )
             )
@@ -746,7 +750,7 @@ def _activity_team_submission_posture(
         posture.append(
             TeamSubmissionPosture(
                 team_id=team_id,
-                team_name=team_names.get(team_id) if team_id is not None else "sem equipe",
+                team_name=team_names.get(team_id) if team_id is not None else gettext("no team"),
                 solves=solves,
                 failures=failures,
                 failures_per_solve=round(failures / solves, 2) if solves else float(failures),

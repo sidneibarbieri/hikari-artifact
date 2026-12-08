@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{# Aviso de privacidade da plataforma. Resume docs/PRIVACY.md para quem
+   participa; base legal e prazo de retenção são decisões de cada organização
+   e ficam com ela, pelo canal de contato do rodapé. #}
+{% block content %}
+<main class="container hikari-guide hikari-privacidade">
+  <header class="hikari-section-heading">
+    <p class="hikari-eyebrow">{% trans %}Privacy notice{% endtrans %}</p>
+    <h1>{% trans %}How this platform handles your data{% endtrans %}</h1>
+    <p>{% trans %}What is recorded while you compete, why, and how to exercise your rights under Brazil's data protection law (LGPD).{% endtrans %}</p>
+  </header>
+
+  <section class="hikari-guide-rules" aria-labelledby="privacidade-quem">
+    <h2 id="privacidade-quem">{% trans %}Who is responsible{% endtrans %}</h2>
+    <p>
+      {% if hikari_window and hikari_window.organizers %}
+      {% trans organizacao=hikari_window.organizers|join(", ") %}The organization running this competition, {{ organizacao }}, is the controller of the data collected here.{% endtrans %}
+      {% else %}
+      {% trans %}The organization running this competition is the controller of the data collected here.{% endtrans %}
+      {% endif %}
+      {% trans %}The Hikari software sends no data to its authors or to third parties.{% endtrans %}
+    </p>
+  </section>
+
+  <section class="hikari-guide-rules" aria-labelledby="privacidade-o-que">
+    <h2 id="privacidade-o-que">{% trans %}What is recorded{% endtrans %}</h2>
+    <ul>
+      <li>{% trans %}<strong>Account:</strong> username, email address and, if you fill them in, institution and country. With Google sign-in, the account identifier Google provides.{% endtrans %}</li>
+      <li>{% trans %}<strong>Team:</strong> the team you belong to, who is captain, and requests to join.{% endtrans %}</li>
+      <li>{% trans %}<strong>Submissions:</strong> each answer you send, when, and whether it was correct.{% endtrans %}</li>
+      <li>{% trans %}<strong>Activity:</strong> sign-ins, challenges opened and SIEM searches, including the query text and time range.{% endtrans %}</li>
+      <li>{% trans %}<strong>Questionnaire:</strong> your answers, only if you choose to answer.{% endtrans %}</li>
+    </ul>
+    <p>{% trans %}The SIEM events you investigate are synthetic and contain no real personal data.{% endtrans %}</p>
+  </section>
+
+  <section class="hikari-guide-rules" aria-labelledby="privacidade-para-que">
+    <h2 id="privacidade-para-que">{% trans %}What it is used for{% endtrans %}</h2>
+    <ul>
+      <li>{% trans %}Running the competition: scoreboard, teams and the attribution of each solve.{% endtrans %}</li>
+      <li>{% trans %}Teaching and research analysis of the exercise.{% endtrans %}</li>
+      <li>{% trans %}Studies of workload, usability and perceived learning, from the questionnaire.{% endtrans %}</li>
+    </ul>
+    <p>{% trans %}The platform has no advertising trackers and no external analytics services.{% endtrans %}</p>
+  </section>
+
+  <section class="hikari-guide-rules" aria-labelledby="privacidade-pesquisa">
+    <h2 id="privacidade-pesquisa">{% trans %}Research data{% endtrans %}</h2>
+    <p>{% trans %}What reaches researchers leaves the platform pseudonymized: teams and people become codes, and name, email, organization and network address are removed. Free-text answers are reviewed before any excerpt is published.{% endtrans %}</p>
+  </section>
+
+  {% if termo_de_pesquisa_exigido() %}
+  <section class="hikari-guide-rules" aria-labelledby="privacidade-termo">
+    <h2 id="privacidade-termo">{% trans %}Research consent term{% endtrans %}</h2>
+    <p>{% trans %}Competing requires accepting the <a href="/hikari/termo">research consent term</a>, which says how your data is used in research without your name. The platform records the version you accepted and when.{% endtrans %}</p>
+  </section>
+  {% endif %}
+
+  <section class="hikari-guide-rules" aria-labelledby="privacidade-seguranca">
+    <h2 id="privacidade-seguranca">{% trans %}Security{% endtrans %}</h2>
+    <p>{% trans %}Passwords are stored as bcrypt hashes. The session uses an HTTP-only cookie and a token against forged requests. The database and the SIEM are not exposed directly: access goes through the authenticated platform.{% endtrans %}</p>
+  </section>
+
+  <section class="hikari-guide-rules" aria-labelledby="privacidade-direitos">
+    <h2 id="privacidade-direitos">{% trans %}Your rights{% endtrans %}</h2>
+    <p>{% trans %}You may ask for confirmation and access to your data, correction, anonymization or deletion of what is unnecessary, portability of your records, and withdrawal of consent (LGPD, art. 18).{% endtrans %}</p>
+    <p>
+      {% if contato %}
+      {% trans contato=contato %}To exercise them, write to <a href="mailto:{{ contato }}">{{ contato }}</a>.{% endtrans %}
+      {% else %}
+      {% trans %}To exercise them, contact the organizers of the event.{% endtrans %}
+      {% endif %}
+      {% trans %}The legal basis and the retention period are set by the organizers for each edition.{% endtrans %}
+    </p>
+  </section>
+</main>
+{% endblock %}

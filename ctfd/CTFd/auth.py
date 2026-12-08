@@ -4,6 +4,7 @@ import requests
 from flask import Blueprint, abort
 from flask import current_app as app
 from flask import redirect, render_template, request, session, url_for
+from flask_babel import gettext
 from itsdangerous.exc import BadSignature, BadTimeSignature, SignatureExpired
 
 from CTFd.cache import clear_team_session, clear_user_session
@@ -155,7 +156,7 @@ def reset_password(data=None):
             return render_template(
                 "reset_password.html",
                 infos=[
-                    "Se a conta existir, confira sua caixa de entrada para receber o link."
+                    gettext("If the account exists, check your inbox for the link.")
                 ],
             )
 
@@ -163,7 +164,7 @@ def reset_password(data=None):
             return render_template(
                 "reset_password.html",
                 infos=[
-                    "Esta conta usa um provedor de autenticação e não possui senha local. Entre pelo mesmo provedor."
+                    gettext("This account signs in through an authentication provider and has no local password. Sign in through that provider.")
                 ],
             )
 
@@ -173,14 +174,14 @@ def reset_password(data=None):
             return render_template(
                 "reset_password.html",
                 errors=[
-                    "Não foi possível enviar o link agora. Tente novamente ou procure a organização."
+                    gettext("The link could not be sent right now. Try again or contact the organizers.")
                 ],
             )
 
         return render_template(
             "reset_password.html",
             infos=[
-                "Se a conta existir, confira sua caixa de entrada para receber o link."
+                gettext("If the account exists, check your inbox for the link.")
             ],
         )
     return render_template("reset_password.html")
@@ -236,7 +237,7 @@ def register():
                 registration_code.lower()
                 != str(get_config("registration_code", default="")).lower()
             ):
-                errors.append("O código de inscrição informado está incorreto.")
+                errors.append(gettext("The registration code is incorrect."))
 
         # Process additional user fields
         fields = {}
@@ -247,7 +248,7 @@ def register():
         for field_id, field in fields.items():
             value = request.form.get(f"fields[{field_id}]", "").strip()
             if field.required is True and (value is None or value == ""):
-                errors.append("Preencha todos os campos obrigatórios.")
+                errors.append(gettext("Fill in all required fields."))
                 break
 
             if field.field_type == "boolean":
@@ -285,29 +286,29 @@ def register():
                 valid_bracket = True
 
         if not valid_email:
-            errors.append("Informe um e-mail válido.")
+            errors.append(gettext("Enter a valid email address."))
         if email.check_email_is_whitelisted(email_address) is False:
-            errors.append("Este e-mail não pertence a um domínio autorizado.")
+            errors.append(gettext("This email address is outside the allowed domains."))
         if names:
-            errors.append("Este nome de usuário já está em uso.")
+            errors.append(gettext("This username is already taken."))
         if team_name_email_check is True:
-            errors.append("O nome de usuário não pode ser um e-mail.")
+            errors.append(gettext("The username cannot be an email address."))
         if emails:
-            errors.append("Este e-mail já foi cadastrado.")
+            errors.append(gettext("This email address is already registered."))
         if pass_short:
-            errors.append("Escolha uma senha mais longa.")
+            errors.append(gettext("Choose a longer password."))
         if pass_long:
-            errors.append("Escolha uma senha mais curta.")
+            errors.append(gettext("Choose a shorter password."))
         if name_len:
-            errors.append("Escolha um nome de usuário mais longo.")
+            errors.append(gettext("Choose a longer username."))
         if valid_website is False:
-            errors.append("O site precisa ser um endereço começando com http ou https.")
+            errors.append(gettext("The website must be an address starting with http or https."))
         if valid_country is False:
-            errors.append("País inválido.")
+            errors.append(gettext("Invalid country."))
         if valid_affiliation is False:
-            errors.append("Informe uma afiliação mais curta.")
+            errors.append(gettext("Enter a shorter affiliation."))
         if valid_bracket is False:
-            errors.append("Escolha uma chave válida.")
+            errors.append(gettext("Choose a valid bracket."))
 
         if len(errors) > 0:
             return render_template(
@@ -393,7 +394,7 @@ def login():
         try:
             name = normalize_identifier(request.form["name"])
         except ValueError:
-            errors.append("Seu nome de usuário ou senha está incorreto")
+            errors.append(gettext("Your username or password is incorrect"))
             return render_template("login.html", errors=errors)
 
         # Check if the user submitted an email address or a team name
@@ -430,13 +431,13 @@ def login():
                     "[{date}] {ip} - submitted invalid password for {name}",
                     name=user.name,
                 )
-                errors.append("Usuário ou senha incorretos.")
+                errors.append(gettext("Incorrect username or password."))
                 db.session.close()
                 return render_template("login.html", errors=errors)
         else:
             # This user just doesn't exist
             log("logins", "[{date}] {ip} - submitted invalid account information")
-            errors.append("Usuário ou senha incorretos.")
+            errors.append(gettext("Incorrect username or password."))
             db.session.close()
             return render_template("login.html", errors=errors)
     else:

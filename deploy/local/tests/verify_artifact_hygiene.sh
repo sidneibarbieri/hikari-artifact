@@ -82,7 +82,7 @@ restricted_terms=(
 forbidden_terms=$(IFS='|'; echo "${restricted_terms[*]}")
 # Terminology is a property of text. Screenshots, fontes embutidas e outros
 # binários casariam com sequências de bytes arbitrárias.
-scannable_files=$(printf '%s\n' "$hikari_files" | grep -vE '\.(png|jpg|jpeg|gif|webp|ico|pdf|zip|mp4|woff2?|ttf|otf|gz|tgz|tar|bz2|xz)$')
+scannable_files=$(printf '%s\n' "$hikari_files" | grep -vE '\.(png|jpg|jpeg|gif|webp|ico|pdf|zip|mp4|woff2?|ttf|otf|gz|tgz|tar|bz2|xz|mo)$')
 
 run_scan() {
   local paths=$1

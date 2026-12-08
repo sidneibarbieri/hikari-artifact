@@ -2,8 +2,8 @@
 
 {% block stylesheets %}
 {{ super() }}
-<link rel="stylesheet" href="/plugins/hikari_plugin/assets/theme.css">
-<link rel="stylesheet" href="/plugins/hikari_plugin/assets/research.css">
+<link rel="stylesheet" href="{{ ativo('theme.css') }}">
+<link rel="stylesheet" href="{{ ativo('research.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -11,21 +11,21 @@
   {% set feedback_key = summary.feedback.coverage.competition_key %}
 
   <header class="research-header">
-    <h1>Análise científica</h1>
-    <p class="research-subtitle">Agregações sobre o registro de atividade dos competidores. Somente leitura.</p>
+    <h1>{% trans %}Scientific analysis{% endtrans %}</h1>
+    <p class="research-subtitle">{% trans %}Aggregations over the competitors' activity log. Read-only.{% endtrans %}</p>
     <div class="research-actions">
       <a class="btn btn-outline-primary" href="/admin/hikari/research/export.jsonl{% if request.query_string %}?{{ request.query_string.decode() }}{% endif %}">
-        Exportar atividades (JSONL)
+        {% trans %}Export activities (JSONL){% endtrans %}
       </a>
       <a class="btn btn-outline-primary" href="/admin/hikari/research/feedback.jsonl?competition_key={{ feedback_key|urlencode }}">
-        Exportar feedback (JSONL)
+        {% trans %}Export feedback (JSONL){% endtrans %}
       </a>
     </div>
   </header>
 
   <form class="research-filter-bar" method="get" action="/admin/hikari/research">
     <label>
-      <span>Execução</span>
+      <span>{% trans %}Run{% endtrans %}</span>
       <select name="competition_key">
         {% for key in summary.available_competition_keys %}
         <option value="{{ key }}" {% if summary.filters.competition_key == key %}selected{% endif %}>{{ key }}</option>
@@ -33,9 +33,9 @@
       </select>
     </label>
     <label>
-      <span>Evento</span>
+      <span>{% trans %}Event{% endtrans %}</span>
       <select name="event_type">
-        <option value="">Todos</option>
+        <option value="">{% trans %}All{% endtrans %}</option>
         {% for event_type in summary.available_event_types %}
         <option value="{{ event_type }}" {% if summary.filters.event_type == event_type %}selected{% endif %}>
           {{ event_type }}
@@ -44,17 +44,17 @@
       </select>
     </label>
     <label>
-      <span>Ator</span>
-      <input name="actor_id" type="number" min="1" inputmode="numeric" value="{{ summary.filters.actor_id or '' }}" placeholder="ID do usuário">
+      <span>{% trans %}Actor{% endtrans %}</span>
+      <input name="actor_id" type="number" min="1" inputmode="numeric" value="{{ summary.filters.actor_id or '' }}" placeholder="{{ _('User ID') }}">
     </label>
     <label>
-      <span>Equipe</span>
-      <input name="team_id" type="number" min="1" inputmode="numeric" value="{{ summary.filters.team_id or '' }}" placeholder="ID da equipe">
+      <span>{% trans %}Team{% endtrans %}</span>
+      <input name="team_id" type="number" min="1" inputmode="numeric" value="{{ summary.filters.team_id or '' }}" placeholder="{{ _('Team ID') }}">
     </label>
     <div class="research-filter-actions">
-      <button class="btn btn-primary" type="submit">Aplicar filtros</button>
-      <a class="btn btn-outline-primary" href="/admin/hikari/research">Limpar</a>
-      <a class="btn btn-outline-primary" href="/admin/hikari/research/export.jsonl{% if request.query_string %}?{{ request.query_string.decode() }}{% endif %}">Exportar filtro</a>
+      <button class="btn btn-primary" type="submit">{% trans %}Apply filters{% endtrans %}</button>
+      <a class="btn btn-outline-primary" href="/admin/hikari/research">{% trans %}Clear{% endtrans %}</a>
+      <a class="btn btn-outline-primary" href="/admin/hikari/research/export.jsonl{% if request.query_string %}?{{ request.query_string.decode() }}{% endif %}">{% trans %}Export filter{% endtrans %}</a>
     </div>
   </form>
 
@@ -68,33 +68,33 @@
 
   <section class="research-kpis">
     <article class="research-kpi">
-      <div class="kpi-label">Total de eventos</div>
+      <div class="kpi-label">{% trans %}Total events{% endtrans %}</div>
       <div class="kpi-value">{{ "{:,}".format(summary.total_events).replace(",", ".") }}</div>
-      <div class="kpi-hint">no registro de atividade</div>
+      <div class="kpi-hint">{% trans %}in the activity log{% endtrans %}</div>
     </article>
     <article class="research-kpi">
-      <div class="kpi-label">Equipes ativas</div>
+      <div class="kpi-label">{% trans %}Active teams{% endtrans %}</div>
       <div class="kpi-value">{{ _active_teams }}</div>
-      <div class="kpi-hint">com pelo menos 1 evento</div>
+      <div class="kpi-hint">{% trans %}with at least 1 event{% endtrans %}</div>
     </article>
     <article class="research-kpi">
-      <div class="kpi-label">Acertos totais</div>
+      <div class="kpi-label">{% trans %}Total solves{% endtrans %}</div>
       <div class="kpi-value">{{ _solves_total }}</div>
-      <div class="kpi-hint">{{ _failures_total }} falhas acumuladas</div>
+      <div class="kpi-hint">{% trans falhas=_failures_total %}{{ falhas }} accumulated failures{% endtrans %}</div>
     </article>
     <article class="research-kpi">
-      <div class="kpi-label">Respostas de feedback</div>
+      <div class="kpi-label">{% trans %}Feedback answers{% endtrans %}</div>
       <div class="kpi-value">{{ summary.feedback.total_responses }}</div>
-      <div class="kpi-hint">questionário pós-competição</div>
+      <div class="kpi-hint">{% trans %}post-competition questionnaire{% endtrans %}</div>
     </article>
   </section>
 
   <section id="feedback-report" class="research-card research-card--wide feedback-report">
     <header class="feedback-report-header">
       <div>
-        <h2>Panorama do feedback</h2>
+        <h2>{% trans %}Feedback overview{% endtrans %}</h2>
         <p class="research-card-help">
-          Status da coleta pós-competição, cobertura por equipe e síntese para relatório interno ou patrocinadores.
+          {% trans %}Status of the post-competition collection, coverage by team and a summary for internal reports or sponsors.{% endtrans %}
         </p>
       </div>
       <form class="feedback-key-form" method="get" action="/admin/hikari/research#feedback-report">
@@ -102,84 +102,84 @@
         {% if summary.filters.event_type %}<input type="hidden" name="event_type" value="{{ summary.filters.event_type }}">{% endif %}
         {% if summary.filters.actor_id %}<input type="hidden" name="actor_id" value="{{ summary.filters.actor_id }}">{% endif %}
         {% if summary.filters.team_id %}<input type="hidden" name="team_id" value="{{ summary.filters.team_id }}">{% endif %}
-        <button class="btn btn-primary" type="submit">Atualizar</button>
+        <button class="btn btn-primary" type="submit">{% trans %}Update{% endtrans %}</button>
         <a class="btn btn-outline-primary" href="/admin/hikari/research/feedback.jsonl?competition_key={{ feedback_key|urlencode }}">
-          Exportar feedback desta competição
+          {% trans %}Export this competition's feedback{% endtrans %}
         </a>
       </form>
     </header>
 
     <div class="feedback-overview-grid">
       <article class="feedback-overview-card">
-        <span>Participantes com resposta</span>
+        <span>{% trans %}Participants who answered{% endtrans %}</span>
         <strong>{{ summary.feedback.coverage.respondents }}/{{ summary.feedback.coverage.eligible_users }}</strong>
         <div class="feedback-progress"><span style="width: {{ summary.feedback.coverage.response_rate }}%"></span></div>
-        <small>Participantes com atividade ou feedback nesta execução: {{ "%.1f"|format(summary.feedback.coverage.response_rate) }}% responderam; {{ summary.feedback.coverage.pending_users }} pendentes.</small>
+        <small>{% trans taxa="%.1f%%"|format(summary.feedback.coverage.response_rate), pendentes=summary.feedback.coverage.pending_users %}Participants with activity or feedback in this run: {{ taxa }} answered; {{ pendentes }} pending.{% endtrans %}</small>
       </article>
       <article class="feedback-overview-card">
-        <span>Equipes com resposta</span>
+        <span>{% trans %}Teams with answers{% endtrans %}</span>
         <strong>{{ summary.feedback.coverage.teams_with_feedback }}/{{ summary.feedback.coverage.total_teams }}</strong>
         <div class="feedback-progress"><span style="width: {{ summary.feedback.coverage.team_response_rate }}%"></span></div>
-        <small>{{ "%.1f"|format(summary.feedback.coverage.team_response_rate) }}% das equipes observadas têm pelo menos uma resposta.</small>
+        <small>{% trans taxa="%.1f%%"|format(summary.feedback.coverage.team_response_rate) %}{{ taxa }} of the observed teams have at least one answer.{% endtrans %}</small>
       </article>
       <article class="feedback-overview-card">
-        <span>Usabilidade SUS</span>
+        <span>{% trans %}SUS usability{% endtrans %}</span>
         <strong>{% if summary.feedback.sus_average is not none %}{{ "%.1f"|format(summary.feedback.sus_average) }}{% else %}—{% endif %}</strong>
-        <small>Escala 0-100 calculada quando os 10 itens SUS foram respondidos.</small>
+        <small>{% trans %}0-100 scale computed when all 10 SUS items were answered.{% endtrans %}</small>
       </article>
       <article class="feedback-overview-card">
-        <span>Última resposta</span>
+        <span>{% trans %}Latest answer{% endtrans %}</span>
         <strong>
           {% if summary.feedback.coverage.latest_submitted_at %}
-          {{ summary.feedback.coverage.latest_submitted_at.strftime("%d/%m/%Y %H:%M") }}
+          {{ summary.feedback.coverage.latest_submitted_at | hora_local }}
           {% else %}—{% endif %}
         </strong>
-        <small>Confirma que o feedback está sendo recebido no banco local.</small>
+        <small>{% trans %}Confirms that feedback is reaching the local database.{% endtrans %}</small>
       </article>
     </div>
 
     <div class="feedback-detail-grid">
       <article class="feedback-panel">
-        <h3>Status por equipe</h3>
+        <h3>{% trans %}Status by team{% endtrans %}</h3>
         {% if summary.feedback.team_coverage %}
         <ul class="feedback-team-list">
           {% for row in summary.feedback.team_coverage[:10] %}
           <li>
             <div>
               <strong>{{ row.team_name }}</strong>
-              <span>{{ row.response_count }}/{{ row.member_count }} respostas · {{ row.pending_count }} pendentes</span>
+              <span>{% trans respostas=row.response_count, membros=row.member_count, pendentes=row.pending_count %}{{ respostas }}/{{ membros }} answers · {{ pendentes }} pending{% endtrans %}</span>
             </div>
             <div class="feedback-progress"><span style="width: {{ row.response_rate }}%"></span></div>
           </li>
           {% endfor %}
         </ul>
         {% else %}
-        <p class="research-empty">Ainda não há equipes elegíveis para acompanhamento.</p>
+        <p class="research-empty">{% trans %}No teams are eligible for follow-up yet.{% endtrans %}</p>
         {% endif %}
       </article>
 
       <article class="feedback-panel">
-        <h3>Resumo numérico</h3>
+        <h3>{% trans %}Numeric summary{% endtrans %}</h3>
         <dl class="feedback-stat-list">
-          <div><dt>Respostas recebidas</dt><dd>{{ summary.feedback.total_responses }}</dd></div>
-          <div><dt>NPS médio</dt><dd>{% if summary.feedback.nps_average is not none %}{{ "%.1f"|format(summary.feedback.nps_average) }}{% else %}—{% endif %}</dd></div>
-          <div><dt>Carga média</dt><dd>{% if summary.feedback.tlx_average is not none %}{{ "%.1f"|format(summary.feedback.tlx_average) }} / 7{% else %}—{% endif %}</dd></div>
-          <div><dt>Competição</dt><dd><code>{{ feedback_key }}</code></dd></div>
+          <div><dt>{% trans %}Answers received{% endtrans %}</dt><dd>{{ summary.feedback.total_responses }}</dd></div>
+          <div><dt>{% trans %}Average NPS{% endtrans %}</dt><dd>{% if summary.feedback.nps_average is not none %}{{ "%.1f"|format(summary.feedback.nps_average) }}{% else %}—{% endif %}</dd></div>
+          <div><dt>{% trans %}Average workload{% endtrans %}</dt><dd>{% if summary.feedback.tlx_average is not none %}{{ "%.1f"|format(summary.feedback.tlx_average) }} / 7{% else %}—{% endif %}</dd></div>
+          <div><dt>{% trans %}Competition{% endtrans %}</dt><dd><code>{{ feedback_key }}</code></dd></div>
         </dl>
       </article>
     </div>
 
     {% if summary.feedback.open_answers %}
     <article class="feedback-panel feedback-panel--open">
-      <h3>Observações qualitativas recentes</h3>
+      <h3>{% trans %}Recent qualitative remarks{% endtrans %}</h3>
       <ul class="feedback-open-list">
         {% for answer in summary.feedback.open_answers %}
         <li>
           <span>{{ answer.label }}</span>
           <p>{{ answer.text }}</p>
           <small>
-            {% if answer.team_name %}{{ answer.team_name }}{% elif answer.user_id %}usuário #{{ answer.user_id }}{% else %}respondente{% endif %}
-            · {{ answer.submitted_at.strftime("%d/%m/%Y %H:%M") }}
+            {% if answer.team_name %}{{ answer.team_name }}{% elif answer.user_id %}{% trans id=answer.user_id %}user #{{ id }}{% endtrans %}{% else %}{% trans %}respondent{% endtrans %}{% endif %}
+            · {{ answer.submitted_at | hora_local }}
           </small>
         </li>
         {% endfor %}
@@ -191,8 +191,8 @@
   <section class="research-grid research-grid--two">
 
     <article class="research-card">
-      <h2>Eventos por tipo</h2>
-      <p class="research-card-help">Frequência de cada evento no log de atividade.</p>
+      <h2>{% trans %}Events by type{% endtrans %}</h2>
+      <p class="research-card-help">{% trans %}Frequency of each event in the activity log.{% endtrans %}</p>
       {% if summary.events_by_type %}
         <ul class="bar-list">
         {% for row in summary.events_by_type %}
@@ -205,13 +205,13 @@
         {% endfor %}
         </ul>
       {% else %}
-        <p class="research-empty">Ainda não há eventos.</p>
+        <p class="research-empty">{% trans %}No events yet.{% endtrans %}</p>
       {% endif %}
     </article>
 
     <article class="research-card">
-      <h2>Atividade por equipe</h2>
-      <p class="research-card-help">Top {{ [10, _active_teams] | min }} equipes por volume de eventos.</p>
+      <h2>{% trans %}Activity by team{% endtrans %}</h2>
+      <p class="research-card-help">{% trans quantas=[10, _active_teams] | min %}Top {{ quantas }} teams by event volume.{% endtrans %}</p>
       {% if summary.teams_by_event_count %}
         {% set _top = summary.teams_by_event_count[:10] %}
         {% set _rest = summary.teams_by_event_count[10:] %}
@@ -221,8 +221,8 @@
           <li class="bar-row">
             <span class="bar-label">
               {% if row.team_name %}{{ row.team_name }}
-              {% elif row.team_id %}equipe #{{ row.team_id }}
-              {% else %}<span class="text-muted">sem equipe</span>{% endif %}
+              {% elif row.team_id %}{% trans id=row.team_id %}team #{{ id }}{% endtrans %}
+              {% else %}<span class="text-muted">{% trans %}no team{% endtrans %}</span>{% endif %}
             </span>
             <span class="bar-track"><span class="bar-fill" style="width: {{ _pct }}%"></span></span>
             <span class="bar-value">{{ row.event_count }}</span>
@@ -231,15 +231,15 @@
         </ul>
         {% if _rest %}
           <details class="bar-overflow">
-            <summary>Ver mais {{ _rest | length }} equipe{{ "s" if _rest | length != 1 else "" }}</summary>
+            <summary>{% trans count=_rest | length %}See {{ count }} more team{% pluralize %}See {{ count }} more teams{% endtrans %}</summary>
             <ul class="bar-list">
             {% for row in _rest %}
               {% set _pct = (row.event_count * 100 / _max_team_events) if _max_team_events else 0 %}
               <li class="bar-row">
                 <span class="bar-label">
                   {% if row.team_name %}{{ row.team_name }}
-                  {% elif row.team_id %}equipe #{{ row.team_id }}
-                  {% else %}<span class="text-muted">sem equipe</span>{% endif %}
+                  {% elif row.team_id %}{% trans id=row.team_id %}team #{{ id }}{% endtrans %}
+                  {% else %}<span class="text-muted">{% trans %}no team{% endtrans %}</span>{% endif %}
                 </span>
                 <span class="bar-track"><span class="bar-fill" style="width: {{ _pct }}%"></span></span>
                 <span class="bar-value">{{ row.event_count }}</span>
@@ -249,32 +249,32 @@
           </details>
         {% endif %}
       {% else %}
-        <p class="research-empty">Ainda não há atividade por equipe.</p>
+        <p class="research-empty">{% trans %}No team activity yet.{% endtrans %}</p>
       {% endif %}
     </article>
 
   </section>
 
   <section class="research-card research-card--wide">
-    <h2>Padrão de submissões por desafio</h2>
+    <h2>{% trans %}Submission pattern by challenge{% endtrans %}</h2>
     <p class="research-card-help">
-      Classifica cada solução pela quantidade de tentativas antes do acerto.
-      As faixas descrevem contagens registradas; não identificam a intenção do participante.
-      <strong>1</strong>, <strong>2–5</strong>, <strong>6–20</strong> e <strong>21+</strong> tentativas.
+      {% trans trimmed %}Groups each solve by the number of attempts before it.
+      The ranges describe recorded counts and say nothing about the participant's intent.
+      <strong>1</strong>, <strong>2–5</strong>, <strong>6–20</strong> and <strong>21+</strong> attempts.{% endtrans %}
     </p>
     {% if summary.submission_patterns %}
     <table class="table table-sm">
       <thead>
         <tr>
-          <th>Desafio</th>
-          <th>Categoria</th>
-          <th class="text-right" title="Equipes que resolveram o desafio">Resolveram</th>
-          <th class="text-right" title="Resolveram na primeira tentativa">1</th>
-          <th class="text-right" title="2 a 5 tentativas">2–5</th>
-          <th class="text-right" title="6 a 20 tentativas">6–20</th>
-          <th class="text-right" title="21 ou mais tentativas">21+</th>
-          <th class="text-right" title="Mediana de tentativas até o acerto">Mediana</th>
-          <th class="text-right" title="Total de submissões incorretas no desafio">Falhas</th>
+          <th>{% trans %}Challenge{% endtrans %}</th>
+          <th>{% trans %}Category{% endtrans %}</th>
+          <th class="text-right" title="{{ _('Teams that solved the challenge') }}">{% trans %}Solved{% endtrans %}</th>
+          <th class="text-right" title="{{ _('Solved on the first attempt') }}">1</th>
+          <th class="text-right" title="{{ _('2 to 5 attempts') }}">2–5</th>
+          <th class="text-right" title="{{ _('6 to 20 attempts') }}">6–20</th>
+          <th class="text-right" title="{{ _('21 or more attempts') }}">21+</th>
+          <th class="text-right" title="{{ _('Median attempts until the solve') }}">{% trans %}Median{% endtrans %}</th>
+          <th class="text-right" title="{{ _('Total wrong submissions on the challenge') }}">{% trans %}Failures{% endtrans %}</th>
         </tr>
       </thead>
       <tbody>
@@ -294,26 +294,25 @@
       </tbody>
     </table>
     {% else %}
-    <p class="text-muted">Ainda não há acertos registrados.</p>
+    <p class="text-muted">{% trans %}No solves recorded yet.{% endtrans %}</p>
     {% endif %}
   </section>
 
   <section class="research-grid">
     <article class="research-card">
-      <h2>Postura de submissão por equipe</h2>
+      <h2>{% trans %}Submission posture by team{% endtrans %}</h2>
       <p class="research-card-help">
-        Razão de falhas por solução. A métrica descreve submissões registradas;
-        ela não determina a estratégia empregada pela equipe.
+        {% trans trimmed %}Failures per solve. The metric describes recorded submissions and says nothing about the strategy the team used.{% endtrans %}
       </p>
       {% if summary.team_postures %}
       <table class="table table-sm">
         <thead>
           <tr>
-            <th>Equipe</th>
-            <th class="text-right">Acertos</th>
-            <th class="text-right">Falhas</th>
-            <th class="text-right" title="Falhas por acerto">Razão</th>
-            <th class="text-right" title="Mediana de segundos entre submissões">Mediana (s)</th>
+            <th>{% trans %}Team{% endtrans %}</th>
+            <th class="text-right">{% trans %}Correct submissions{% endtrans %}</th>
+            <th class="text-right">{% trans %}Failures{% endtrans %}</th>
+            <th class="text-right" title="{{ _('Failures per solve') }}">{% trans %}Ratio{% endtrans %}</th>
+            <th class="text-right" title="{{ _('Median seconds between submissions') }}">{% trans %}Median (s){% endtrans %}</th>
           </tr>
         </thead>
         <tbody>
@@ -329,27 +328,26 @@
         </tbody>
       </table>
       {% else %}
-      <p class="text-muted">Ainda não há submissões registradas.</p>
+      <p class="text-muted">{% trans %}No submissions recorded yet.{% endtrans %}</p>
       {% endif %}
     </article>
 
     <article class="research-card">
-      <h2>Profundidade de hunting no Kibana</h2>
+      <h2>{% trans %}Hunting depth in Kibana{% endtrans %}</h2>
       <p class="research-card-help">
-        Agrega o que o gateway autenticado classificou em cada requisição:
-        índices tocados, consultas KQL distintas, e tipo da chamada.
+        {% trans trimmed %}Aggregates what the authenticated gateway classified in each request: indices touched, distinct KQL queries, and call type.{% endtrans %}
       </p>
       {% if summary.hunting_depth %}
       <table class="table table-sm">
         <thead>
           <tr>
-            <th>Ator</th>
-            <th>Função</th>
-            <th class="text-right">Requisições</th>
-            <th class="text-right" title="Índices distintos consultados">Índices</th>
-            <th class="text-right" title="Consultas KQL distintas">KQL únicos</th>
-            <th class="text-right" title="Buscas no Discover">Discover</th>
-            <th class="text-right" title="Carregamentos de saved-object (dashboards, viz)">Saved-obj</th>
+            <th>{% trans %}Actor{% endtrans %}</th>
+            <th>{% trans %}Role{% endtrans %}</th>
+            <th class="text-right">{% trans %}Requests{% endtrans %}</th>
+            <th class="text-right" title="{{ _('Distinct indices queried') }}">{% trans %}Indices{% endtrans %}</th>
+            <th class="text-right" title="{{ _('Distinct KQL queries') }}">{% trans %}Unique KQL{% endtrans %}</th>
+            <th class="text-right" title="{{ _('Discover searches') }}">Discover</th>
+            <th class="text-right" title="{{ _('Saved-object loads (dashboards, visualizations)') }}">{% trans %}Saved-obj{% endtrans %}</th>
           </tr>
         </thead>
         <tbody>
@@ -367,7 +365,7 @@
         </tbody>
       </table>
       {% else %}
-      <p class="text-muted">Ainda não há atividade no Kibana.</p>
+      <p class="text-muted">{% trans %}No Kibana activity yet.{% endtrans %}</p>
       {% endif %}
     </article>
   </section>
@@ -375,15 +373,15 @@
   <section class="research-grid research-grid--feedback">
 
     <article class="research-card research-card--metric">
-      <div class="metric-label">Respostas do questionário</div>
+      <div class="metric-label">{% trans %}Questionnaire answers{% endtrans %}</div>
       <div class="metric-value">{{ summary.feedback.total_responses }}</div>
     </article>
 
     <article class="research-card">
-      <h2>Perfil dos respondentes</h2>
+      <h2>{% trans %}Respondent profile{% endtrans %}</h2>
       {% if summary.feedback.roles %}
       <table class="table table-sm">
-        <thead><tr><th>Função declarada</th><th class="text-right">Respostas</th></tr></thead>
+        <thead><tr><th>{% trans %}Stated role{% endtrans %}</th><th class="text-right">{% trans %}Answers{% endtrans %}</th></tr></thead>
         <tbody>
         {% for row in summary.feedback.roles %}
           <tr><td>{{ row.label }}</td><td class="text-right">{{ row.count }}</td></tr>
@@ -391,15 +389,15 @@
         </tbody>
       </table>
       {% else %}
-      <p class="text-muted">Ainda não há respostas do questionário.</p>
+      <p class="text-muted">{% trans %}No questionnaire answers yet.{% endtrans %}</p>
       {% endif %}
     </article>
 
     <article class="research-card">
-      <h2>Médias do questionário</h2>
+      <h2>{% trans %}Questionnaire averages{% endtrans %}</h2>
       {% if summary.feedback.metrics %}
       <table class="table table-sm">
-        <thead><tr><th>Indicador</th><th class="text-right">Média</th><th class="text-right">N</th></tr></thead>
+        <thead><tr><th>{% trans %}Indicator{% endtrans %}</th><th class="text-right">{% trans %}Average{% endtrans %}</th><th class="text-right">N</th></tr></thead>
         <tbody>
         {% for row in summary.feedback.metrics %}
           <tr>
@@ -411,23 +409,23 @@
         </tbody>
       </table>
       {% else %}
-      <p class="text-muted">Ainda não há indicadores consolidados.</p>
+      <p class="text-muted">{% trans %}No consolidated indicators yet.{% endtrans %}</p>
       {% endif %}
     </article>
 
   </section>
 
   <section class="research-card research-card--wide">
-    <h2>Eventos recentes</h2>
+    <h2>{% trans %}Recent events{% endtrans %}</h2>
     {% if summary.recent %}
     <table class="table table-sm">
       <thead>
         <tr>
-          <th>Quando</th>
-          <th>Evento</th>
-          <th>Ator</th>
-          <th>Equipe</th>
-          <th>Alvo</th>
+          <th>{% trans %}When{% endtrans %}</th>
+          <th>{% trans %}Event{% endtrans %}</th>
+          <th>{% trans %}Actor{% endtrans %}</th>
+          <th>{% trans %}Team{% endtrans %}</th>
+          <th>{% trans %}Target{% endtrans %}</th>
           <th>IP</th>
         </tr>
       </thead>
@@ -445,7 +443,7 @@
       </tbody>
     </table>
     {% else %}
-    <p class="text-muted">Nenhuma atividade registrada.</p>
+    <p class="text-muted">{% trans %}No activity recorded.{% endtrans %}</p>
     {% endif %}
   </section>
 

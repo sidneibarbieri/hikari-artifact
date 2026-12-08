@@ -11,29 +11,69 @@ body.tela-cheia-ativa .hikari-window {
 body.tela-cheia-ativa > main[role="main"] { padding-top: 0; }
 .tela-cheia-saida {
     position: fixed;
-    right: 1rem;
-    bottom: 1rem;
+    right: 1.25rem;
+    bottom: 1.25rem;
     z-index: var(--hikari-camada-tela-cheia);
-    padding: 0.5rem 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0.7rem 0.45rem 0.55rem;
     color: var(--hikari-text);
-    border: 1px solid var(--hikari-border);
-    border-radius: var(--hikari-radius-pill, 999px);
-    background: var(--hikari-surface-2);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
-    font-size: var(--hikari-size-sm);
-    opacity: 0.8;
+    border: 1px solid rgba(var(--hikari-muted-rgb), 0.18);
+    border-radius: 999px;
+    background: rgba(var(--hikari-bg-rgb), 0.72);
+    backdrop-filter: blur(8px);
+    font-size: var(--hikari-size-xs);
+    opacity: 0.85;
+    transition: opacity 160ms ease;
 }
+.tela-cheia-saida[hidden] { display: none; }
 .tela-cheia-saida:hover,
 .tela-cheia-saida:focus-visible { opacity: 1; }
+.tela-cheia-saida kbd {
+    padding: 0.05rem 0.4rem;
+    color: var(--hikari-text-muted);
+    border: 1px solid var(--hikari-border);
+    border-radius: var(--hikari-radius-sm);
+    background: transparent;
+    font: inherit;
+    font-size: 0.78em;
+    letter-spacing: 0.04em;
+}
 
 .tela-cheia-botao {
-    align-self: stretch;
-    padding: 0 1rem;
-    color: var(--hikari-text);
-    border: 1px solid var(--hikari-border);
+    display: inline-grid;
+    place-items: center;
+    align-self: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    color: var(--hikari-text-muted);
+    border: 1px solid transparent;
     border-radius: var(--hikari-radius);
-    background: var(--hikari-surface-2);
-    font-weight: 700;
+    background: transparent;
+    transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
 }
 .tela-cheia-botao:hover,
-.tela-cheia-botao:focus-visible { border-color: var(--hikari-primary); }
+.tela-cheia-botao:focus-visible {
+    color: var(--hikari-text);
+    border-color: var(--hikari-border);
+    background: rgba(var(--hikari-surface-rgb), 0.6);
+}
+.tela-cheia-icone {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.tela-cheia-saida .tela-cheia-icone { width: 1rem; height: 1rem; }
+.tela-cheia-botao[aria-pressed="false"] .tela-cheia-icone--sair,
+.tela-cheia-botao[aria-pressed="true"] .tela-cheia-icone--entrar { display: none; }
+
+/* No celular a página já ocupa a tela, e o iOS não oferece tela cheia para ela. */
+@media (max-width: 760px) {
+    .tela-cheia-botao { display: none; }
+}

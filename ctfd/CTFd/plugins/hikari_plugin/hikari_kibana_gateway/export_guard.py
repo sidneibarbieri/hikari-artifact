@@ -12,6 +12,8 @@ retype what they see. It removes the cheap path, not every path.
 
 from typing import Optional
 
+from flask_babel import gettext
+
 from CTFd.plugins.hikari_plugin.settings import settings
 
 
@@ -43,17 +45,11 @@ def export_denial_reason(proxy_path: str) -> Optional[str]:
     caminho = proxy_path.lstrip("/")
 
     if caminho.startswith(PREFIXOS_DE_RELATORIO):
-        return (
-            "A geração de relatórios está desativada nesta competição. "
-            "A investigação acontece dentro do Discover e dos painéis."
-        )
+        return gettext("Report generation is disabled in this competition. "
+                       "The investigation happens inside Discover and the dashboards.")
     if caminho.startswith(CAMINHOS_DE_EXPORTACAO):
-        return (
-            "A exportação de objetos salvos está desativada nesta competição."
-        )
+        return gettext("Saved object export is disabled in this competition.")
     if caminho.startswith(PREFIXOS_DE_CONSOLE):
-        return (
-            "O console de desenvolvedor está desativado nesta competição. "
-            "Use o Discover para consultar os eventos."
-        )
+        return gettext("The developer console is disabled in this competition. "
+                       "Use Discover to query the events.")
     return None

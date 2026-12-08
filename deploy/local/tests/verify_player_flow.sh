@@ -76,11 +76,12 @@ nonce=$(extract_nonce "$page")
 code=$(curl -sS -c "$cookie_jar" -b "$cookie_jar" \
   -o /dev/null -w '%{http_code}' \
   -X POST "$CTFD_URL/register" \
+  --data-urlencode "hikari_termo_de_pesquisa=aceito" \
   --data-urlencode "name=$PLAYER_NAME" \
   --data-urlencode "email=$PLAYER_EMAIL" \
   --data-urlencode "password=$PLAYER_PASSWORD" \
   --data-urlencode "nonce=$nonce")
-assert_status 302 "$code" "POST /register"
+assert_status 302 "$code" "POST /register" --data-urlencode "hikari_termo_de_pesquisa=aceito"
 
 player_id=$(db_count "SELECT id FROM users WHERE email='$PLAYER_EMAIL';")
 [[ -n "$player_id" ]] || { echo "user not present in DB after register"; exit 1; }

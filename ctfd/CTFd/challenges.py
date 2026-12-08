@@ -1,4 +1,5 @@
 from flask import Blueprint, redirect, render_template, request, url_for
+from flask_babel import gettext
 
 from CTFd.constants.config import ChallengeVisibilityTypes, Configs
 from CTFd.utils.config import is_teams_mode
@@ -34,15 +35,15 @@ def listing():
     errors = get_errors()
 
     if Configs.challenge_visibility == ChallengeVisibilityTypes.ADMINS:
-        infos.append("A visibilidade dos desafios está restrita a administradores.")
+        infos.append(gettext("Challenge visibility is restricted to administrators."))
 
     if ctf_started() is False:
-        errors.append(f"{Configs.ctf_name} ainda não começou")
+        errors.append(gettext("%(nome)s has not started yet", nome=Configs.ctf_name))
 
     if ctf_paused() is True:
-        infos.append(f"{Configs.ctf_name} está pausada")
+        infos.append(gettext("%(nome)s is paused", nome=Configs.ctf_name))
 
     if ctf_ended() is True:
-        infos.append(f"{Configs.ctf_name} foi encerrada")
+        infos.append(gettext("%(nome)s has ended", nome=Configs.ctf_name))
 
     return render_template("challenges.html", infos=infos, errors=errors)

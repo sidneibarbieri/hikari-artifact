@@ -11,6 +11,7 @@ This reads the answer from the challenges themselves.
 import json
 from typing import Dict, List, Optional
 
+from flask_babel import gettext
 from pydantic import BaseModel
 
 from CTFd.models import Challenges
@@ -57,7 +58,8 @@ def _unreachable_reason(prerequisites: List[int], known: Dict[int, Challenges]) 
     """Explain why a challenge can never open, or return nothing when it can."""
     missing = [str(identifier) for identifier in prerequisites if identifier not in known]
     if missing:
-        return f"depende do desafio {', '.join(missing)}, que não existe"
+        return gettext("depends on challenge %(desafios)s, which is missing",
+                       desafios=", ".join(missing))
 
     hidden = [
         known[identifier].name
@@ -65,7 +67,7 @@ def _unreachable_reason(prerequisites: List[int], known: Dict[int, Challenges]) 
         if known[identifier].state != "visible"
     ]
     if hidden:
-        return f"depende de {hidden[0]}, que está oculto"
+        return gettext("depends on %(desafio)s, which is hidden", desafio=hidden[0])
     return None
 
 
@@ -79,7 +81,7 @@ def build_sequence() -> ChallengeSequence:
     unreachable: List[UnreachableChallenge] = []
 
     for challenge in challenges:
-        category = challenge.category or "Sem categoria"
+        category = challenge.category or gettext("No category")
         stage = per_category.setdefault(
             category, CategoryStage(name=category, total=0, open_at_start=0, locked=0)
         )

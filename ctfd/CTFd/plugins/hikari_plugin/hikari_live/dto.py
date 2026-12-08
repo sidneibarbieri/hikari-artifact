@@ -14,6 +14,12 @@ class LiveStanding(BaseModel):
     # última dica aberta. É o desempate do placar oficial.
     score_reached_at: Optional[str]
 
+    @property
+    def em_disputa(self) -> bool:
+        """Entra no placar quem acertou: saldo de pontos iniciais é verba para
+        dicas, não mérito, e no treino toda equipe nasce com ele."""
+        return self.solves > 0
+
 
 class RecentSolve(BaseModel):
     occurred_at: str
@@ -51,6 +57,7 @@ class LevelCount(BaseModel):
     """Desafios de um nível de dificuldade: quantos foram resolvidos, de quantos existem."""
 
     level: str
+    name: str
     solved: int
     total: int
 

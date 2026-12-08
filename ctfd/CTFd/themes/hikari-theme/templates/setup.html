@@ -5,8 +5,8 @@
 <style>
 .card-radio:checked + .card {
 	background-color: transparent !important;
-	border-color: #a3d39c;
-	box-shadow: 0 0 0 0.1rem #a3d39c;
+	border-color: var(--hikari-primary);
+	box-shadow: 0 0 0 0.1rem rgba(var(--hikari-primary-rgb), 0.45);
 	transition: background-color 0.3s, border-color 0.3s;
 }
 .card-radio:checked + .card .card-radio-clone{
@@ -283,7 +283,7 @@
 										<input type="color" id="config-color-picker" class="pr-1" style="width: 100px; height: 30px;" value="" @input="setThemeColor">
 									</div>
 									<div class="btn-group">
-										<button type="button" id="config-color-reset" @click="resetThemeColor">Reset</button>
+										<button type="button" id="config-color-reset" @click="resetThemeColor">{% trans %}Reset{% endtrans %}</button>
 									</div>
 								</div>
 								<small class="form-text text-muted">
@@ -303,14 +303,14 @@
 							<div class="row">
 								<div class="col-md-4">
 									<label>{% trans %}Date{% endtrans %}</label>
-									<input class="form-control" id="start-date" type="date" placeholder="yyyy-mm-dd" data-preview="#start" @click="processDateTime('start')"/>
+									<input class="form-control" id="start-date" type="date" placeholder="{{ _('yyyy-mm-dd') }}" data-preview="#start" @click="processDateTime('start')"/>
 								</div>
 								<div class="col-md-4">
 									<label>{% trans %}Time{% endtrans %}</label>
-									<input class="form-control" id="start-time" type="time" placeholder="hh:mm" data-preview="#start" @click="processDateTime('start')"/>
+									<input class="form-control" id="start-time" type="time" placeholder="{{ _('hh:mm') }}" data-preview="#start" @click="processDateTime('start')"/>
 								</div>
 								<div class="col-md-4">
-									<label>UTC Preview</label>
+									<label>{% trans %}UTC Preview{% endtrans %}</label>
 									{{ form.start(class="form-control", id="start-preview", readonly=True) }}
 								</div>
 							</div>
@@ -324,11 +324,11 @@
 							<div class="row">
 								<div class="col-md-4">
 									<label>{% trans %}Date{% endtrans %}</label>
-									<input class="form-control" id="end-date" type="date" placeholder="yyyy-mm-dd" data-preview="#end" @click="processDateTime('end')"/>
+									<input class="form-control" id="end-date" type="date" placeholder="{{ _('yyyy-mm-dd') }}" data-preview="#end" @click="processDateTime('end')"/>
 								</div>
 								<div class="col-md-4">
 									<label>{% trans %}Time{% endtrans %}</label>
-									<input class="form-control" id="end-time" type="time" placeholder="hh:mm" data-preview="#end" @click="processDateTime('end')"/>
+									<input class="form-control" id="end-time" type="time" placeholder="{{ _('hh:mm') }}" data-preview="#end" @click="processDateTime('end')"/>
 								</div>
 								<div class="col-md-4">
 									<label>{% trans %}UTC Preview{% endtrans %}</label>
@@ -348,19 +348,19 @@
 					</div>
 					<div class="tab-pane fade" id="integrations" role="tabpanel">
 						<div class="mb-3">
-							<h4>MajorLeagueCyber Integration</h4>
+							<h4>{% trans %}MajorLeagueCyber integration{% endtrans %}</h4>
 							<p>
-							MajorLeagueCyber (MLC) is a cyber security event tracker written and maintained by the developers of CTFd.
-							Set up MLC integration to:
+							{% trans trimmed %}MajorLeagueCyber (MLC) is a cybersecurity event tracker written and maintained by the developers of CTFd.
+							Set up the MLC integration to:{% endtrans %}
 							<ul>
-								<li>display your event on the MLC website and mailing list</li>
-								<li>share and track participant statistics</li>
-								<li>provide live updates in team Slack or Discord groups</li>
-								<li>archive challenges, team participation &amp; more</li>
+								<li>{% trans %}display your event on the MLC website and mailing list{% endtrans %}</li>
+								<li>{% trans %}share and track participant statistics{% endtrans %}</li>
+								<li>{% trans %}provide live updates in team Slack or Discord groups{% endtrans %}</li>
+								<li>{% trans %}archive challenges, team participation and more{% endtrans %}</li>
 							</ul>
 							</p>
 							<button type="button" id="integration-mlc" class="btn btn-primary btn-block" @click="mlcSetup()">
-								Setup
+								{% trans %}Set up{% endtrans %}
 							</button>
 						</div>
 

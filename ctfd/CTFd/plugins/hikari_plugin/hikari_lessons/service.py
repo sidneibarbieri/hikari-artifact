@@ -12,6 +12,8 @@ Whether the trade is offered at all belongs to the execution, not here: see
 from datetime import datetime
 from typing import Optional
 
+from flask_babel import gettext
+
 from CTFd.models import Solves, db
 from CTFd.plugins.hikari_plugin.hikari_competitions import lessons_are_open
 
@@ -69,12 +71,12 @@ def open_lesson(challenge_id: int, account_id: int, user_id: int) -> LessonState
     """
     lesson = lesson_of(challenge_id)
     if lesson is None:
-        raise ValueError("Este desafio não tem solução comentada")
+        raise ValueError(gettext("This challenge has no commented solution"))
 
     unlock = unlock_of(challenge_id, account_id)
     if unlock is None and not lessons_are_open():
         raise PermissionError(
-            "A solução comentada desta prova ainda não está liberada")
+            gettext("The commented solution of this competition is not released yet"))
     if unlock is None:
         unlock = LessonUnlock(
             challenge_id=challenge_id,

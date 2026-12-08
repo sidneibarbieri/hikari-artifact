@@ -19,6 +19,9 @@ COLUNAS_ESPERADAS = {
     "lesson_policy": "VARCHAR(16) NOT NULL DEFAULT 'after_end'",
     # Integrantes por equipe; nulo é sem limite.
     "team_size_limit": "INTEGER NULL",
+    # Realização e apoio da edição, exibidos na capa, no placar e no pódio.
+    "organizers": "VARCHAR(512) NULL",
+    "supporters": "VARCHAR(512) NULL",
 }
 
 

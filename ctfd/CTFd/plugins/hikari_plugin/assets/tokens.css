@@ -14,35 +14,52 @@
     --hikari-camada-modal: 1055;
     --hikari-camada-tela-cheia: 4000;
 
-    --hikari-bg: #05080d;
-    --hikari-surface: #0c121b;
-    --hikari-surface-2: #121b27;
-    --hikari-surface-3: #18202e;
-    --hikari-border: #253244;
-    --hikari-border-soft: #1b2534;
-    --hikari-text: #edf3f8;
-    --hikari-text-muted: #9aa7b7;
-    --hikari-text-dim: #6b7990;
+    /* Paleta "noite e luz": Hikari é luz, e caçar ameaças é achar o sinal no
+       escuro. Base azul-noite; o ciano é a operação (ação, ao vivo, dados) e
+       o ouro é a luz, rara: lâmina da marca, líder e primeiro lugar. Ciano e
+       ouro se distinguem também para quem não separa vermelho de verde.
+       Os canais *-rgb servem às transparências. */
+    --hikari-bg-rgb: 11, 16, 32;
+    --hikari-surface-rgb: 17, 26, 46;
+    --hikari-muted-rgb: 154, 166, 189;
+    --hikari-primary-rgb: 92, 200, 232;
+    --hikari-accent-rgb: 240, 178, 62;
 
-    --hikari-primary: #10b981;
-    --hikari-primary-strong: #34d399;
-    --hikari-primary-soft: rgba(16, 185, 129, 0.13);
+    --hikari-bg: #0b1020;
+    --hikari-surface: #111a2e;
+    --hikari-surface-2: #16213a;
+    --hikari-surface-3: #1c2946;
+    --hikari-border: #2a3754;
+    --hikari-border-soft: #1d2840;
+    --hikari-text: #eef1f6;
+    --hikari-text-soft: #cdd4df;
+    --hikari-text-muted: #9aa6bd;
+    --hikari-text-dim: #8590a8;
+
+    --hikari-primary: #5cc8e8;
+    --hikari-primary-strong: #8fdcf2;
+    --hikari-primary-soft: rgba(var(--hikari-primary-rgb), 0.12);
     /* Text placed on a primary-filled surface. */
-    --hikari-on-primary: #06101f;
+    --hikari-on-primary: #04131b;
 
-    --hikari-accent: #d4a35a;
-    --hikari-accent-soft: rgba(212, 163, 90, 0.12);
-    --hikari-blue-soft: rgba(93, 222, 255, 0.11);
+    --hikari-accent: #f0b23e;
+    --hikari-accent-soft: rgba(var(--hikari-accent-rgb), 0.12);
+    --hikari-info-rgb: 92, 200, 232;
+    --hikari-info: #5cc8e8;
+    --hikari-info-soft: rgba(var(--hikari-info-rgb), 0.11);
 
-    --hikari-success: #22c55e;
-    --hikari-success-text: #bbf7d0;
-    --hikari-warning: #f59e0b;
-    --hikari-warning-text: #fde68a;
-    --hikari-danger: #ef4444;
+    --hikari-success-rgb: 61, 214, 165;
+    --hikari-success: #3dd6a5;
+    --hikari-success-text: #c4f0df;
+    --hikari-warning-rgb: 226, 140, 64;
+    --hikari-warning: #e28c40;
+    --hikari-warning-text: #f6d8b8;
+    --hikari-danger-rgb: 242, 109, 109;
+    --hikari-danger: #f26d6d;
     --hikari-danger-text: #fecaca;
 
-    --hikari-radius: 6px;
-    --hikari-radius-sm: 4px;
+    --hikari-radius: 4px;
+    --hikari-radius-sm: 3px;
 
     /* Shared type scale. */
     --hikari-size-2xs: 0.72rem;
@@ -57,5 +74,5 @@
     --hikari-radius-pill: 999px;
 
     --hikari-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --hikari-font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --hikari-font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }

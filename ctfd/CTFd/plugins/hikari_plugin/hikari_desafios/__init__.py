@@ -9,6 +9,7 @@ aqui; os endereços e os nomes de rota são os que essas telas e os testes usam.
 from typing import Optional
 
 from flask import current_app, flash, redirect, url_for
+from flask_babel import gettext, lazy_gettext
 from flask_wtf import FlaskForm
 from sqlalchemy.exc import IntegrityError
 from werkzeug.utils import secure_filename
@@ -23,7 +24,8 @@ from CTFd.utils.uploads import get_uploader
 
 from ..hikari_models import DesafioHikariModelo, HikariFiles
 
-ARQUIVO_REPETIDO = "Já existe um arquivo de registros com esse nome. Renomeie o arquivo e envie de novo."
+ARQUIVO_REPETIDO = lazy_gettext(
+    "A log file with this name already exists. Rename the file and upload it again.")
 SEM_ARQUIVO = "None"
 
 
@@ -35,18 +37,18 @@ class FormularioDeDesafio(FlaskForm):
         csrf_class = CTFdCSRF
         csrf_field_name = "nonce"
 
-    challenge_id = IntegerField("Identificador")
-    name = StringField("Nome", validators=[DataRequired()])
-    category = StringField("Categoria", validators=[DataRequired()])
-    description = StringField("Enunciado", validators=[DataRequired()])
-    value = IntegerField("Pontos", validators=[DataRequired()])
-    max_attempts = IntegerField("Tentativas")
-    state = StringField("Estado")
-    connection_info = StringField("Conexão")
-    type = StringField("Tipo")
-    log_filename = StringField("Arquivo de registros atual")
-    file_log = FileField("Arquivo de registros (JSON)")
-    submit = SubmitField("Salvar")
+    challenge_id = IntegerField(lazy_gettext("Identifier"))
+    name = StringField(lazy_gettext("Name"), validators=[DataRequired()])
+    category = StringField(lazy_gettext("Category"), validators=[DataRequired()])
+    description = StringField(lazy_gettext("Statement"), validators=[DataRequired()])
+    value = IntegerField(lazy_gettext("Points"), validators=[DataRequired()])
+    max_attempts = IntegerField(lazy_gettext("Attempts"))
+    state = StringField(lazy_gettext("State"))
+    connection_info = StringField(lazy_gettext("Connection"))
+    type = StringField(lazy_gettext("Type"))
+    log_filename = StringField(lazy_gettext("Current log file"))
+    file_log = FileField(lazy_gettext("Log file (JSON)"))
+    submit = SubmitField(lazy_gettext("Save"))
 
 
 def guardar_arquivo(enviado) -> Optional[str]:
@@ -70,7 +72,7 @@ def trocar_arquivo(nome_atual: Optional[str], enviado) -> Optional[str]:
 
 def recusar(motivo: str, formulario: FormularioDeDesafio):
     current_app.logger.warning("hikari.desafio: %s %s", motivo, formulario.errors)
-    flash(motivo, "danger")
+    flash(str(motivo), "danger")
     return redirect(url_for("admin.challenges_new"))
 
 
@@ -78,7 +80,7 @@ def recusar(motivo: str, formulario: FormularioDeDesafio):
 def criar():
     formulario = FormularioDeDesafio()
     if not formulario.validate_on_submit():
-        return recusar("O desafio não foi criado: confira os campos.", formulario)
+        return recusar(gettext("The challenge was not created: check the fields."), formulario)
     desafio = DesafioHikariModelo(
         name=formulario.name.data, category=formulario.category.data,
         description=formulario.description.data, value=formulario.value.data,
@@ -97,7 +99,7 @@ def criar():
 def editar():
     formulario = FormularioDeDesafio()
     if not formulario.validate_on_submit():
-        return recusar("O desafio não foi alterado: confira os campos.", formulario)
+        return recusar(gettext("The challenge was not changed: check the fields."), formulario)
     desafio = DesafioHikariModelo.query.filter_by(id=formulario.challenge_id.data).first_or_404()
     nome_do_arquivo = None if formulario.log_filename.data == SEM_ARQUIVO else formulario.log_filename.data
     if formulario.file_log.data:
@@ -111,7 +113,7 @@ def editar():
     except IntegrityError:
         db.session.rollback()
         return recusar(ARQUIVO_REPETIDO, formulario)
-    flash("Desafio atualizado.", "success")
+    flash(gettext("Challenge updated."), "success")
     return redirect(url_for("admin.challenges_detail", challenge_id=desafio.id))
 
 

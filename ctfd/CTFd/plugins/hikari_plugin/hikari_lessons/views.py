@@ -9,6 +9,7 @@ whose solution the account already read.
 from typing import Optional
 
 from flask import Flask, abort, jsonify, render_template, request
+from flask_babel import gettext
 
 from CTFd.utils.decorators import admins_only, authed_only
 from CTFd.utils.user import get_current_user
@@ -19,10 +20,6 @@ from .catalog import build_catalog
 # CTFd routes every flag submission through this endpoint. Refusing here keeps
 # the study mode independent of the challenge type.
 ENDPOINT_DA_SUBMISSAO = "api.challenges_challenge_attempt"
-
-RECUSA = ("Este desafio virou material de estudo para a sua equipe: a solução "
-          "comentada foi aberta, e por isso ele não pontua mais.")
-
 
 def register(blueprint: object) -> None:
     """Attach the study-mode routes to the Hikari blueprint."""
@@ -91,8 +88,11 @@ def enforce_forfeit(app: Flask) -> None:
         challenge_id = _challenge_id_submitted()
         # Uma tentativa sem desafio válido derrubava a rota com 500 antes de chegar ao CTFd.
         if challenge_id is None:
-            return jsonify({"success": False, "errors": {"challenge_id": "Desafio inválido."}}), 400
+            erros = {"challenge_id": gettext("Invalid challenge.")}
+            return jsonify({"success": False, "errors": erros}), 400
         if not service.score_is_forfeited(challenge_id, user.account_id):
             return None
         return jsonify({"success": True,
-                        "data": {"status": "incorrect", "message": RECUSA}}), 403
+                        "data": {"status": "incorrect", "message": gettext(
+            "This challenge became study material for your team: the commented solution was "
+            "opened, so it no longer scores.")}}), 403

@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
+from flask_babel import ngettext
 from sqlalchemy import func
 
 from CTFd.models import Awards, Challenges, Solves, Submissions, Tags, Teams, Users, db
@@ -11,6 +12,7 @@ from CTFd.utils.scores import get_team_standings, get_user_standings
 from CTFd.plugins.hikari_challenge.hikari_waves.models import WaveRelease
 from CTFd.plugins.hikari_plugin.hikari_activity.models import HikariActivity
 from CTFd.plugins.hikari_plugin.hikari_models import DesafioHikariModelo
+from CTFd.plugins.hikari_plugin.niveis import NIVEIS, nome_do_nivel
 
 from .dto import (CompetitorCount, FullRanking, LeaderSummary, LearningPulse, LevelCount, LiveBoard,
                   LiveStanding, Neighbor, RecentSolve, TeamPosition, TeamPrecision, TimelinePoint,
@@ -282,7 +284,7 @@ def recent_solves(limit: int) -> List[RecentSolve]:
 
 
 def team_timeline(standings: Sequence[LiveStanding]) -> List[TimelinePoint]:
-    team_ids = [standing.account_id for standing in standings if standing.score > 0]
+    team_ids = [standing.account_id for standing in standings if standing.em_disputa]
     if not team_ids:
         return []
 
@@ -330,14 +332,11 @@ def published_challenges() -> int:
     return int(Challenges.query.filter_by(state="visible").count())
 
 
-NIVEIS = ("Fácil", "Médio", "Difícil")
-
-
 def level_by_challenge() -> Dict[int, str]:
     """O nível de cada desafio visível, pela etiqueta; sem etiqueta, a faixa de pontos."""
     visiveis = Challenges.query.filter_by(state="visible").with_entities(Challenges.id, Challenges.value).all()
     etiquetas = {tag.challenge_id: tag.value for tag in Tags.query.filter(Tags.value.in_(NIVEIS)).all()}
-    return {int(identificador): etiquetas.get(identificador, f"{valor} pontos")
+    return {int(identificador): etiquetas.get(identificador, ngettext("%(num)s point", "%(num)s points", valor))
             for identificador, valor in visiveis}
 
 
@@ -348,7 +347,7 @@ def _ordem_dos_niveis(nivel: str) -> tuple:
 def count_by_level(resolvidos: Set[int], niveis: Dict[int, str]) -> List[LevelCount]:
     totais = Counter(niveis.values())
     feitos = Counter(niveis[desafio] for desafio in resolvidos if desafio in niveis)
-    return [LevelCount(level=nivel, solved=feitos.get(nivel, 0), total=total)
+    return [LevelCount(level=nivel, name=nome_do_nivel(nivel), solved=feitos.get(nivel, 0), total=total)
             for nivel, total in sorted(totais.items(), key=lambda item: _ordem_dos_niveis(item[0]))]
 
 
@@ -373,7 +372,7 @@ def last_solve_of(account_id: int) -> Optional[Tuple[str, datetime]]:
 
 def leader_summary(standings: Sequence[LiveStanding], niveis: Dict[int, str]) -> Optional[LeaderSummary]:
     """O primeiro da classificação — o mesmo do pódio —, e não quem resolveu mais desafios."""
-    pontuaram = [equipe for equipe in standings if equipe.score > 0]
+    pontuaram = [equipe for equipe in standings if equipe.em_disputa]
     if not pontuaram:
         return None
     lider = pontuaram[0]

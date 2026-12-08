@@ -4,6 +4,7 @@
 from datetime import datetime, timezone
 
 from flask import Response, flash, redirect, render_template, request, session, url_for
+from flask_babel import gettext
 
 from CTFd.utils.decorators import admins_only
 from CTFd.utils.user import get_current_user
@@ -76,5 +77,5 @@ def _import_request():
     except ChallengeLibraryError as error:
         flash(str(error), "danger")
     else:
-        flash(f"Biblioteca {library.display_name} importada.", "success")
+        flash(gettext("Library %(nome)s imported.", nome=library.display_name), "success")
     return redirect(url_for("hikariplugin.hikari_challenge_library"))

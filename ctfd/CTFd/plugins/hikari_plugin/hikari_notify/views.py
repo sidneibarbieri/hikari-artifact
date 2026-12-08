@@ -10,6 +10,7 @@ counted and shown, and the page says up front when e-mail is not configured.
 from typing import List, Sequence, Tuple
 
 from flask import flash, redirect, render_template, request, url_for
+from flask_babel import ngettext
 
 from CTFd.models import Users
 from CTFd.utils.config import get_mail_provider
@@ -53,9 +54,12 @@ def notify():
         destinatarios = competitors_of(form.team_selection.data)
         enviados, recusas = send_to(destinatarios, form.message.data)
         if recusas:
-            flash(f"Enviado para {enviados} de {len(destinatarios)} competidor(es). "
-                  f"Recusa do servidor de e-mail: {recusas[0]}", "danger")
+            flash(ngettext(
+                "Sent to %(enviados)s of %(num)s competitor. Mail server refusal: %(recusa)s",
+                "Sent to %(enviados)s of %(num)s competitors. Mail server refusal: %(recusa)s",
+                len(destinatarios), enviados=enviados, recusa=recusas[0]), "danger")
         else:
-            flash(f"Enviado para {enviados} competidor(es).", "success")
+            flash(ngettext("Sent to %(num)s competitor.", "Sent to %(num)s competitors.", enviados),
+                  "success")
         return redirect(url_for("hikariplugin.hikari_notify"))
     return render_template("hikari-notify.html", form=form, email_configurado=email_configurado)

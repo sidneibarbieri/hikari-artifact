@@ -15,7 +15,8 @@
   const DURACAO_MS = 9000;
   const VISIVEIS = 3;
   const SVG_NS = "http://www.w3.org/2000/svg";
-  const milhar = new Intl.NumberFormat("pt-BR");
+  const milhar = new Intl.NumberFormat(document.documentElement.lang);
+  const traduzir = window.hikariTexto;
   let anterior = null;
   const fila = [];
   // Quanto menor, antes entra: a fase nova e a troca de líder mudam a prova para
@@ -74,9 +75,9 @@
     return agora.waves.released.slice(antes.waves.released.length).map((onda) => ({
       tipo: "fase",
       insignia: "fase",
-      rotulo: `Fase ${onda.phase} de ${agora.waves.total} liberada`,
-      titulo: onda.team_name ? `${onda.team_name} abriu uma nova fase da investigação` : "Nova fase da investigação",
-      detalhe: `${milhar.format(onda.event_count)} eventos acabaram de entrar no SIEM para todas as equipes`,
+      rotulo: traduzir("moment_phase_label", { fase: onda.phase, total: agora.waves.total }),
+      titulo: onda.team_name ? traduzir("moment_phase_opened_by", { equipe: onda.team_name }) : traduzir("moment_phase_new"),
+      detalhe: traduzir("moment_phase_events", { eventos: milhar.format(onda.event_count) }),
     }));
   }
 
@@ -87,26 +88,27 @@
       .map((acerto) => ({
         tipo: "primeiro",
         insignia: "primeiro",
-        rotulo: "Primeiro a resolver",
+        rotulo: traduzir("first_blood"),
         titulo: acerto.challenge_name,
         detalhe: acerto.team_name ? `${acerto.user_name} · ${acerto.team_name}` : acerto.user_name,
       }));
   }
 
   function trocaDeLider(antes, agora) {
-    const lider = agora.team_standings[0];
-    const antigo = antes.team_standings[0];
-    if (!lider || lider.score <= 0 || (antigo && antigo.account_id === lider.account_id && antigo.score > 0)) {
+    // Lidera quem acertou: o saldo de pontos iniciais do treino não conta.
+    const lider = agora.team_standings.find((equipe) => equipe.solves > 0);
+    const antigo = antes.team_standings.find((equipe) => equipe.solves > 0);
+    if (!lider || (antigo && antigo.account_id === lider.account_id)) {
       return [];
     }
     return [{
       tipo: "lider",
       insignia: "trofeu",
-      rotulo: antigo && antigo.score > 0 ? "Nova liderança" : "Primeiro ponto da competição",
+      rotulo: traduzir(antigo ? "moment_new_leader" : "moment_first_point"),
       titulo: lider.name,
-      detalhe: antigo && antigo.score > 0
-        ? `passa ${antigo.name} e assume a ponta com ${milhar.format(lider.score)} pts`
-        : `abre o placar com ${milhar.format(lider.score)} pts`,
+      detalhe: antigo
+        ? traduzir("moment_overtakes", { equipe: antigo.name, pontos: milhar.format(lider.score) })
+        : traduzir("moment_opens_score", { pontos: milhar.format(lider.score) }),
     }];
   }
 
@@ -118,9 +120,9 @@
       .map((linha) => ({
         tipo: "concluiu",
         insignia: "medalha",
-        rotulo: "Investigação concluída",
+        rotulo: traduzir("moment_completed"),
         titulo: linha.name,
-        detalhe: `resolveu todos os ${total} desafios, em ${linha.position}º lugar`,
+        detalhe: traduzir("moment_completed_detail", { total, lugar: linha.position }),
       }));
   }
 

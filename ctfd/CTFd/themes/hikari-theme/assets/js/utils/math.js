@@ -7,3 +7,10 @@ export function cumulativeSum(arr) {
   }
   return result;
 }
+
+export function percentual(parte, total) {
+  if (total === 0) {
+    return "0.00";
+  }
+  return ((parte / total) * 100).toFixed(2);
+}

@@ -1,12 +1,13 @@
 {% extends "base.html" %}
+{% from "components/icone.html" import icone with context %}
 
 {% block content %}
   <div id="team-edit-modal" class="modal fade">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-action text-center w-100">Editar equipe</h2>
-          <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="modal" aria-label="Fechar">
+          <h2 class="modal-action text-center w-100">{% trans %}Edit team{% endtrans %}</h2>
+          <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="modal" aria-label="{{ _('Close') }}">
           </button>
         </div>
 
@@ -24,7 +25,7 @@
               </div>
 
               <p class="hikari-muted mb-3">
-                Novos integrantes entram por solicitação aprovada pelo capitão.
+                {% trans %}New members join through a request the captain approves.{% endtrans %}
               </p>
 
               <div class="mb-2">
@@ -60,18 +61,18 @@
                     class="alert alert-success alert-dismissible submit-row"
                     role="alert" x-cloak="success" x-show="success"
                 >
-                  <strong>Sucesso!</strong>
-                  O perfil da equipe foi atualizado.
-                  <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="alert" aria-label="Fechar">
+                  <strong>{% trans %}Success!{% endtrans %}</strong>
+                  {% trans %}The team profile was updated.{% endtrans %}
+                  <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="alert" aria-label="{{ _('Close') }}">
                   </button>
                 </div>
 
                 <template x-for="(msg, idx) in errors" :key="idx">
                   <div class="alert alert-danger alert-dismissible" role="alert">
-                    <span class="sr-only">Erro:</span>
+                    <span class="sr-only">{% trans %}Error:{% endtrans %}</span>
                     <span x-text="msg"></span>
 
-                    <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="alert" aria-label="Fechar">
+                    <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="alert" aria-label="{{ _('Close') }}">
                     </button>
                   </div>
                 </template>
@@ -89,8 +90,8 @@
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-action text-center w-100">Escolher capitão</h2>
-          <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="modal" aria-label="Fechar">
+          <h2 class="modal-action text-center w-100">{% trans %}Choose captain{% endtrans %}</h2>
+          <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="modal" aria-label="{{ _('Close') }}">
           </button>
         </div>
         <div class="modal-body clearfix">
@@ -111,16 +112,16 @@
                     x-cloak="success"
                     x-show="success"
                 >
-                  <strong>Sucesso!</strong>
-                  Os direitos de capitão foram transferidos.
-                  <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="alert" aria-label="Fechar">
+                  <strong>{% trans %}Success!{% endtrans %}</strong>
+                  {% trans %}Captain rights were transferred.{% endtrans %}
+                  <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="alert" aria-label="{{ _('Close') }}">
                   </button>
                 </div>
                 <template x-for="(msg, idx) in errors" :key="idx">
                   <div class="alert alert-danger alert-dismissible" role="alert">
-                    <span class="sr-only">Erro:</span>
+                    <span class="sr-only">{% trans %}Error:{% endtrans %}</span>
                     <span x-text="msg"></span>
-                    <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="alert" aria-label="Fechar">
+                    <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="alert" aria-label="{{ _('Close') }}">
                     </button>
                   </div>
                 </template>
@@ -137,8 +138,8 @@
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-action text-center w-100">Convidar usuários</h2>
-          <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="modal" aria-label="Fechar">
+          <h2 class="modal-action text-center w-100">{% trans %}Invite users{% endtrans %}</h2>
+          <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="modal" aria-label="{{ _('Close') }}">
           </button>
         </div>
         <div class="modal-body clearfix">
@@ -150,16 +151,14 @@
                 <div class="input-group mb-3">
                   {{ form.link(id="team-invite-link", class="form-control", **{"x-ref": "link", "x-bind:value": "$store.inviteToken"}) }}
 
-                  <button class="btn btn-outline-secondary px-3" type="button" @click="copy()">
-                    <i class="fas fa-clipboard"></i>
-                  </button>
+                  <button class="hikari-action hikari-action-secondary" type="button" @click="copy()">{% trans %}Copy{% endtrans %}</button>
                 </div>
 
                 <small class="form-text text-muted">
-                  Compartilhe este link com os membros da sua equipe para que eles possam entrar.
+                  {% trans %}Share this link with your team members so they can join.{% endtrans %}
                 </small>
                 <small class="form-text text-muted">
-                  Os links de convite são reutilizáveis e expiram após 1 dia.
+                  {% trans %}Invite links can be reused and expire after 1 day.{% endtrans %}
                 </small>
               </div>
             </form>
@@ -173,17 +172,17 @@
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-action text-center w-100">Dissolver equipe</h2>
-          <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="modal" aria-label="Fechar">
+          <h2 class="modal-action text-center w-100">{% trans %}Disband team{% endtrans %}</h2>
+          <button type="button" class="cursor-pointer btn-close" data-bs-dismiss="modal" aria-label="{{ _('Close') }}">
           </button>
         </div>
         <div class="modal-body">
-          <p class="mb-0">Tem certeza de que deseja dissolver sua equipe?</p>
+          <p class="mb-0">{% trans %}Are you sure you want to disband your team?{% endtrans %}</p>
 
           <div class="mt-3">
             <template x-for="(msg, idx) in errors" :key="idx">
               <div class="alert alert-danger" role="alert">
-                <span class="sr-only">Erro:</span>
+                <span class="sr-only">{% trans %}Error:{% endtrans %}</span>
                 <span x-text="msg"></span>
               </div>
             </template>
@@ -191,8 +190,8 @@
 
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Não</button>
-          <button type="button" class="btn btn-primary" @click="disbandTeam()" :disabled="errors.length > 0">Sim</button>
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal">{% trans %}No{% endtrans %}</button>
+          <button type="button" class="btn btn-primary" @click="disbandTeam()" :disabled="errors.length > 0">{% trans %}Yes{% endtrans %}</button>
         </div>
       </div>
     </div>
@@ -203,7 +202,7 @@
       <h1 id="team-id" team-id="{{ team.id }}">{{ team.name }}</h1>
       {% if team.oauth_id %}
         <a href="https://majorleaguecyber.org/t/{{ team.name }}">
-          <h3><span class="badge bg-primary">Oficial</span></h3>
+          <h3><span class="badge bg-primary">{% trans %}Official{% endtrans %}</span></h3>
         </a>
       {% endif %}
 
@@ -242,8 +241,8 @@
         {# Oculta a posição da equipe quando os scores estão escondidos. #}
         {% if scores_visible() %}
           {% if place %}
-            {{ place }}
-            <small>º lugar</small>
+            {{ place | colocacao }}
+            <small>{% trans %}place{% endtrans %}</small>
           {% endif %}
         {% endif %}
       </h2>
@@ -251,55 +250,23 @@
       <h2 id="team-score" class="text-center">
         {% if score %}
           {{ score }}
-          <small>pontos</small>
+          <small>{% trans %}points{% endtrans %}</small>
         {% endif %}
       </h2>
 
-      <div x-data="CaptainMenu">
-        <a class="edit-team text-white" @click="editTeam()">
-          <i
-              class="cursor-pointer fas fa-cogs fa-2x px-2 pt-3"
-              data-bs-toggle="tooltip" data-bs-placement="top"
-              title="Editar equipe"
-          ></i>
-        </a>
-        <a class="edit-captain text-white" @click="chooseCaptain()">
-          <i
-              class="cursor-pointer fas fa-user-tag fa-2x px-2 pt-3"
-              data-bs-toggle="tooltip" data-bs-placement="top"
-              title="Escolher capitão"
-          ></i>
-        </a>
-
-        <a class="invite-members text-white" @click="inviteMembers()">
-          <i
-              class="cursor-pointer fas fa-ticket-alt fa-2x px-2 pt-3"
-              data-bs-toggle="tooltip" data-bs-placement="top"
-              title="Convidar usuários"
-          ></i>
-        </a>
-        <a class="disband-team text-white" @click="disbandTeam()">
-          <i
-              class="cursor-pointer fas fa-trash-alt fa-2x px-2 pt-3"
-              data-bs-toggle="tooltip" data-bs-placement="top"
-              title="Dissolver equipe"
-          ></i>
-        </a>
-      </div>
-
       {% if user.id == team.captain_id %}
-      <div class="hikari-team-captain-actions">
-        <a class="hikari-action hikari-action-secondary" href="{{ url_for('hikariplugin.hikari_team_requests') }}">Solicitações de entrada</a>
+      <div class="hikari-team-captain-actions" x-data="CaptainMenu">
+        <a class="hikari-action hikari-action-secondary" href="{{ url_for('hikariplugin.hikari_team_requests') }}">{% trans %}Join requests{% endtrans %}</a>
+        <button type="button" class="hikari-action hikari-action-secondary" @click="inviteMembers()">{% trans %}Invite users{% endtrans %}</button>
+        <button type="button" class="hikari-action hikari-action-secondary" @click="editTeam()">{% trans %}Edit team{% endtrans %}</button>
+        <button type="button" class="hikari-action hikari-action-secondary" @click="chooseCaptain()">{% trans %}Choose captain{% endtrans %}</button>
+        <button type="button" class="hikari-action hikari-action-perigo" @click="disbandTeam()">{% trans %}Disband team{% endtrans %}</button>
       </div>
       {% endif %}
 
       <div class="pt-3">{% if team.website and (team.website.startswith('http://') or team.website.startswith('https://')) %}
           <a href="{{ team.website }}" target="_blank" style="color: inherit;" rel="noopener">
-            <i
-                class="fas fa-external-link-alt fa-2x px-2 pt-2"
-                data-toggle="tooltip" data-placement="top"
-                title="{{ team.website }}"
-            ></i>
+            <span class="hikari-site" role="img" aria-label="{{ _('Website') }}" title="{{ team.website }}">{{ icone('externo') }}</span>
           </a>
         {% endif %}
         </div>
@@ -314,12 +281,12 @@
 
     <div class="row min-vh-25">
       <div class="col-md-12">
-        <h3>Membros</h3>
+        <h3>{% trans %}Members{% endtrans %}</h3>
         <table class="table table-striped align-middle">
           <thead>
           <tr>
-            <th>Usuário</th>
-            <th>Pontuação</th>
+            <th>{% trans %}User{% endtrans %}</th>
+            <th>{% trans %}Score{% endtrans %}</th>
           </tr>
           </thead>
           <tbody>
@@ -334,7 +301,7 @@
                   <span class="badge bg-secondary ms-2">{{ member.bracket.name }}</span>
                 {% endif %}
                 {% if team.captain_id == member.id %}
-                  <span class="badge bg-primary ms-2">Capitão</span>
+                  <span class="badge bg-primary ms-2">{% trans %}Captain{% endtrans %}</span>
                 {% endif %}
               </td>
               <td>{{ member.score }}</td>
@@ -347,40 +314,19 @@
     </div>
 
     {% if solves or awards %}
-      {% if awards %}
-        <div class="row">
-          <div class="col-md-12">
-            <h3>Prêmios</h3>
-          </div>
-
-          {% for award in awards %}
-            <div class="col-md-3 col-sm-6">
-              <p class="text-center">
-                <i class="award-icon award-{{ award.icon }} fa-2x"></i>
-                <br>
-                <strong>{{ award.name }}</strong>
-              </p>
-              {% if award.category %}<p class="text-center">{{ award.category }}</p>{% endif %}
-              {% if award.description %}<p class="text-center">{{ award.description }}</p>{% endif %}
-              <p class="text-center">{{ award.value }}</p>
-            </div>
-          {% endfor %}
-
-        </div>
-
-        <br>
-      {% endif %}
+      {% include "components/premios.html" %}
 
       <div class="row">
         <div class="col-md-12">
-          <h3>Soluções</h3>
+          <h3>{% trans %}Solves{% endtrans %}</h3>
+          {% if solves %}
           <table class="table table-striped align-middle">
             <thead>
             <tr>
-              <th>Desafio</th>
-              <th class="d-none d-md-block d-lg-block">Categoria</th>
-              <th>Pontuação</th>
-              <th>Hora</th>
+              <th>{% trans %}Challenge{% endtrans %}</th>
+              <th class="d-none d-md-block d-lg-block">{% trans %}Category{% endtrans %}</th>
+              <th>{% trans %}Score{% endtrans %}</th>
+              <th>{% trans %}Time{% endtrans %}</th>
             </tr>
             </thead>
             <tbody>
@@ -402,38 +348,43 @@
 
             </tbody>
           </table>
+          {% else %}
+          <p class="hikari-vazio">{% trans %}No challenges solved yet.{% endtrans %}</p>
+          {% endif %}
         </div>
       </div>
 
       <div class="clearfix"></div>
 
+      {# Sem acertos, os gráficos só mostrariam barras vazias e 0%. #}
+      {% if solves %}
       <div class="row" x-data="TeamGraphs">
         <div class="col-md-6 d-none d-md-block d-lg-block py-4">
           <div class="progress">
             <div
               class="progress-bar"
               role="progressbar"
-              :style="{ width: `${getSolvePercentage()}%`, 'background-color': 'rgb(0, 209, 64)' }"
+              :style="{ width: `${getSolvePercentage()}%`, 'background-color': 'var(--hikari-primary)' }"
             >
             </div>
             <div
               class="progress-bar"
               role="progressbar"
-              :style="{ width: `${getFailPercentage()}%`, 'background-color': 'rgb(207, 38, 0)' }"
+              :style="{ width: `${getFailPercentage()}%`, 'background-color': 'var(--hikari-danger)' }"
             >
             </div>
           </div>
           <div class="ps-2 float-start">
             <svg height="16" width="16">
-              <circle cx="8" cy="8" r="5" fill="rgb(0, 209, 64)" />
+              <circle cx="8" cy="8" r="5" style="fill: var(--hikari-primary)" />
             </svg>
-            <small x-text="`Acertos (${getSolvePercentage()}%)`"></small>
+            <small x-text="hikariTexto('solves_percent', {percent: `${getSolvePercentage()}%`})"></small>
           </div>
           <div class="ps-2 float-start">
             <svg height="16" width="16">
-              <circle cx="8" cy="8" r="5" fill="rgb(207, 38, 0)" />
+              <circle cx="8" cy="8" r="5" style="fill: var(--hikari-danger)" />
             </svg>
-            <small x-text="`Erros (${getFailPercentage()}%)`"></small>
+            <small x-text="hikariTexto('fails_percent', {percent: `${getFailPercentage()}%`})"></small>
           </div>
         </div>
         <div class="col-md-6 d-none d-md-block d-lg-block py-4">
@@ -462,13 +413,14 @@
         <div class="col-md-12 d-none d-md-block d-lg-block">
           <div id="score-graph" x-ref="scoregraph" class="w-100 d-flex align-items-center">
             <div class="text-center w-100">
-              <i class="fas fa-circle-notch fa-spin fa-3x fa-fw spinner"></i>
+              <span class="hikari-carregando" role="status" aria-label="{{ _('Loading') }}"></span>
             </div>
           </div>
         </div>
       </div>
+      {% endif %}
     {% else %}
-      <p class="hikari-vazio">Nenhuma solução ainda. Os acertos aparecem aqui, com a pontuação ao longo da prova.</p>
+      <p class="hikari-vazio">{% trans %}No solves yet. Correct answers appear here, with the score over the course of the competition.{% endtrans %}</p>
     {% endif %}
   </div>
 {% endblock %}

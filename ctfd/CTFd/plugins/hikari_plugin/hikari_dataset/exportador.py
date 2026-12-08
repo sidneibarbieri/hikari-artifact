@@ -15,6 +15,7 @@ from typing import Dict, Iterable, List
 from CTFd.models import Teams, Users
 
 from ..hikari_challenge_library.exporter import export_library
+from ..hikari_consentimento import servico as termo
 from ..hikari_challenge_library.impressao import impressao
 from ..hikari_version import PRODUTO, VERSAO
 from . import extracao
@@ -24,15 +25,16 @@ from .pacote import compactar, escrever_documentos, escrever_manifesto, escrever
 from .pseudonimos import Conta, Pseudonimos, atribuir
 
 
-def _tabelas(chave: str, modo: str, janela: Janela, contas: List[Conta],
+def _tabelas(chave: str, modo: str, janela: Janela, contas: List[Conta], participantes: List[Conta],
              pseudonimos: Pseudonimos) -> Dict[str, Iterable[Registro]]:
     return {
         "desafios": extracao.desafios(),
         "equipes": extracao.equipes(contas, pseudonimos),
-        "competidores": extracao.competidores(pseudonimos, contas),
+        "competidores": extracao.competidores(pseudonimos, participantes),
         "submissoes": extracao.submissoes(janela, pseudonimos),
         "acertos": extracao.acertos(janela, pseudonimos),
         "dicas_compradas": extracao.dicas_compradas(janela, pseudonimos),
+        "aulas_abertas": extracao.aulas_abertas(janela, pseudonimos, contas),
         "ondas": extracao.ondas(janela, pseudonimos),
         "eventos": extracao.eventos(chave, janela, pseudonimos),
         "questionario": extracao.questionario(chave, janela, pseudonimos),
@@ -45,11 +47,23 @@ def _cenario(desafios: int) -> Cenario:
     return Cenario(impressao=impressao(pacote_do_cenario), desafios=desafios)
 
 
-def _edicao(execucao, contagens: Dict[str, int]) -> Edicao:
+def participantes_da_pesquisa(contas: List[Conta]) -> List[Conta]:
+    """Quem entra no pacote: com o termo colhido na plataforma, só quem aceitou a
+    versão em vigor; com o termo colhido fora dela, todo competidor."""
+    if not termo.exigido():
+        return list(contas)
+    aceitaram = termo.contas_que_aceitaram()
+    return [conta for conta in contas if conta.conta_id in aceitaram]
+
+
+def _edicao(execucao, contagens: Dict[str, int], sem_aceite: int) -> Edicao:
     return Edicao(
         esquema=VERSAO_DO_ESQUEMA, chave=execucao.key, nome=execucao.name, modo=execucao.scoring_mode,
         inicio=extracao.em_utc(execucao.starts_at), fim=extracao.em_utc(execucao.ends_at),
         duracao_minutos=execucao.duration_minutes, limite_por_equipe=execucao.team_size_limit,
+        aulas=execucao.lesson_policy,
+        consentimento=termo.modo(), versao_do_termo=termo.VERSAO_DO_TERMO if termo.exigido() else None,
+        sem_aceite=sem_aceite,
         cenario=_cenario(contagens["desafios"]), plataforma=Plataforma(produto=PRODUTO, versao=VERSAO),
         exportado_em=datetime.now(timezone.utc), contagens=contagens)
 
@@ -70,10 +84,12 @@ def exportar(chave: str, destino: Path) -> Path:
     execucao = extracao.execucao(chave)
     janela = Janela(execucao)
     contas = extracao.contas_de_competidores()
-    pseudonimos = atribuir(contas)
+    participantes = participantes_da_pesquisa(contas)
+    pseudonimos = atribuir(participantes)
     pasta = destino / f"hikari-{chave}-dados-v{VERSAO_DO_ESQUEMA}"
-    contagens = escrever_tabelas(pasta, _tabelas(chave, execucao.scoring_mode, janela, contas, pseudonimos))
-    escrever_documentos(pasta, _edicao(execucao, contagens))
+    contagens = escrever_tabelas(pasta, _tabelas(chave, execucao.scoring_mode, janela, contas, participantes,
+                                                   pseudonimos))
+    escrever_documentos(pasta, _edicao(execucao, contagens, sem_aceite=len(contas) - len(participantes)))
     escrever_manifesto(pasta)
     pacote = compactar(pasta)
     shutil.rmtree(pasta)

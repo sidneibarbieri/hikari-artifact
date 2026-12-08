@@ -1,6 +1,7 @@
 import functools
 
 from flask import abort, jsonify, redirect, render_template, request, url_for
+from flask_babel import gettext
 
 from CTFd.cache import cache
 from CTFd.utils import config, get_config
@@ -26,13 +27,13 @@ def during_ctf_time_only(f):
                 if view_after_ctf():
                     return f(*args, **kwargs)
                 else:
-                    error = "{} já foi encerrada".format(config.ctf_name())
+                    error = gettext("%(nome)s has ended", nome=config.ctf_name())
                     abort(403, description=error)
             if ctf_started() is False:
                 if is_teams_mode() and get_current_team() is None:
                     return redirect(url_for("teams.private", next=request.full_path))
                 else:
-                    error = "{} ainda não começou".format(config.ctf_name())
+                    error = gettext("%(nome)s has not started yet", nome=config.ctf_name())
                     abort(403, description=error)
 
     return during_ctf_time_only_wrapper
@@ -225,7 +226,7 @@ def require_complete_profile(f):
                         # This is an abort because it's difficult for us to flash information on the teams page
                         return abort(
                             403,
-                            description="Preencha todos os campos obrigatórios do perfil da equipe.",
+                            description=gettext("Fill in all required fields of the team profile."),
                         )
 
                 return f(*args, **kwargs)

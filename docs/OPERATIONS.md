@@ -522,6 +522,14 @@ por ambiente:
     HIKARI_CERTIFICATE_ISSUER       nome de quem emite
     HIKARI_CERTIFICATE_INSTITUTION  instituição, opcional
 
+**O contato da organização** aparece no rodapé e no aviso de privacidade
+(`/privacidade`), como canal para dúvidas e pedidos de titulares:
+
+    HIKARI_CONTACT_EMAIL            e-mail da organização, opcional
+
+**Realização e apoio** são da edição, não da instância: preencha no cartão da
+execução, no painel de competições do administrador.
+
 O endereço de conferência impresso no certificado é o próprio domínio em que
 a instalação responde.
 

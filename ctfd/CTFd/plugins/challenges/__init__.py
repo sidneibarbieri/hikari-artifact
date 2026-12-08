@@ -1,4 +1,5 @@
 from flask import Blueprint
+from flask_babel import gettext
 
 from CTFd.models import (
     ChallengeFiles,
@@ -123,10 +124,10 @@ class BaseChallenge(object):
         for flag in flags:
             try:
                 if get_flag_class(flag.type).compare(flag, submission):
-                    return True, "Correto"
+                    return True, gettext("Correct")
             except FlagException as e:
                 return False, str(e)
-        return False, "Incorreto"
+        return False, gettext("Incorrect")
 
     @classmethod
     def solve(cls, user, team, challenge, request):

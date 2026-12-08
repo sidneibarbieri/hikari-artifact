@@ -3,8 +3,8 @@
 {% block content %}
   <div class="jumbotron hikari-page-hero">
     <div class="container">
-      <h1>Criar equipe</h1>
-      <p class="hikari-page-hero-copy">Crie uma equipe individual ou uma equipe para compartilhar progresso e pontuação durante a competição.</p>
+      <h1>{% trans %}Create a team{% endtrans %}</h1>
+      <p class="hikari-page-hero-copy">{% trans %}Create a team of one, or a team to share progress and score during the competition.{% endtrans %}</p>
     </div>
   </div>
   <div class="container">
@@ -22,7 +22,7 @@
             {{ render_extra_fields(form.extra) }}
 
             <div class="hikari-team-note">
-              Uma equipe pode ter apenas você. Novos integrantes solicitam entrada e dependem da aprovação do capitão; não é necessário compartilhar senha da equipe.
+              {% trans %}A team can be just you. New members request to join and need the captain's approval; no team password is shared.{% endtrans %}
             </div>
             <div class="hikari-settings-actions">
               {{ form.submit(class="btn btn-success px-4") }}

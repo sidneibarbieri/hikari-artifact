@@ -1,5 +1,6 @@
 import Alpine from "alpinejs";
 import CTFd from "../index";
+import { percentual } from "../utils/math";
 import { colorHash } from "@ctfdio/ctfd-js/ui";
 import { getOption as getUserScoreOption } from "../utils/graphs/echarts/userscore";
 import { embed } from "../utils/graphs/echarts";
@@ -15,18 +16,18 @@ Alpine.data("UserGraphs", () => ({
   awardCount: 0,
 
   getSolvePercentage() {
-    return ((this.solveCount / (this.solveCount + this.failCount)) * 100).toFixed(2);
+    return percentual(this.solveCount, this.solveCount + this.failCount);
   },
 
   getFailPercentage() {
-    return ((this.failCount / (this.solveCount + this.failCount)) * 100).toFixed(2);
+    return percentual(this.failCount, this.solveCount + this.failCount);
   },
 
   getCategoryBreakdown() {
     const categories = [];
     const breakdown = {};
 
-    this.solves.data.map(solve => {
+    (this.solves?.data ?? []).forEach(solve => {
       categories.push(solve.challenge.category);
     });
 

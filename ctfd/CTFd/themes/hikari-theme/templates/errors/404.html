@@ -2,12 +2,12 @@
 {% from "components/pagina-de-aviso.html" import pagina_de_aviso %}
 
 {% block content %}
-{% call pagina_de_aviso("Página não encontrada", "Este endereço não existe") %}
-  <p class="hikari-aviso-texto">O link pode estar incompleto, ou a página mudou de lugar.</p>
+{% call pagina_de_aviso(_('Page not found'), _('Nothing lives at this address')) %}
+  <p class="hikari-aviso-texto">{% trans %}The link may be incomplete, or the page has moved.{% endtrans %}</p>
   <div class="hikari-actions">
-    <a class="hikari-action hikari-action-primary" href="{{ url_for('views.static_html', route='/') }}">Página inicial</a>
-    <a class="hikari-action hikari-action-secondary" href="{{ url_for('challenges.listing') }}">Desafios</a>
-    <a class="hikari-action hikari-action-secondary" href="{{ url_for('hikariplugin.hikari_live') }}">Placar ao vivo</a>
+    <a class="hikari-action hikari-action-primary" href="{{ url_for('views.static_html', route='/') }}">{% trans %}Home page{% endtrans %}</a>
+    <a class="hikari-action hikari-action-secondary" href="{{ url_for('challenges.listing') }}">{% trans %}Challenges{% endtrans %}</a>
+    <a class="hikari-action hikari-action-secondary" href="{{ url_for('hikariplugin.hikari_live') }}">{% trans %}Live scoreboard{% endtrans %}</a>
   </div>
 {% endcall %}
 {% endblock %}

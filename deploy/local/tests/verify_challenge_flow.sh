@@ -90,6 +90,7 @@ nonce=$(extract_nonce_form "$page")
 rm -f "$page"
 code=$(curl -sS -c "$player_jar" -b "$player_jar" -o /dev/null -w '%{http_code}' \
   -X POST "$CTFD_URL/register" \
+  --data-urlencode "hikari_termo_de_pesquisa=aceito" \
   --data-urlencode "name=$PLAYER_NAME" \
   --data-urlencode "email=$PLAYER_EMAIL" \
   --data-urlencode "password=$PLAYER_PASSWORD" \

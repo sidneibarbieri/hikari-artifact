@@ -6,11 +6,13 @@ from typing import List, Optional
 
 from pydantic import BaseModel, Field, validator
 
+from ..niveis import NIVEIS
+
 
 _KEY_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]{2,63}$")
 
 
-DIFICULDADES = ("Fácil", "Médio", "Difícil")
+DIFICULDADES = NIVEIS
 
 
 class LibraryHint(BaseModel):

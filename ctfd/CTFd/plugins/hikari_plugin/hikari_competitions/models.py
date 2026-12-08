@@ -27,6 +27,10 @@ class CompetitionRun(db.Model):
     # Quantas pessoas cabem numa equipe nesta execução. Vazio é sem limite: uma
     # competição nacional pode não limitar, e um evento interno limitar a cinco.
     team_size_limit = db.Column(db.Integer, nullable=True)
+    # Quem realiza e quem apoia esta edição, nomes separados por "; ". Um
+    # evento de Estado mostra essas instituições na capa, no telão e no pódio.
+    organizers = db.Column(db.String(512), nullable=True)
+    supporters = db.Column(db.String(512), nullable=True)
     starts_at = db.Column(db.DateTime, nullable=True, index=True)
     ends_at = db.Column(db.DateTime, nullable=True, index=True)
     created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)

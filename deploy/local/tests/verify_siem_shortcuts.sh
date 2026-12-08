@@ -18,7 +18,7 @@ source "$LOCAL_DIR/lib/compose.sh"
 # importa dentro da aplicação, e a inicialização dela também escreve na saída:
 # a linha que interessa vem marcada.
 listar_atalhos='
-for atalho in summary.ATALHOS_DE_CACA:
+for atalho in summary.atalhos_de_caca():
     print("ATALHO", atalho.kql)
 '
 exemplo_de_estado='

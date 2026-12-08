@@ -8,7 +8,9 @@
   const equipes = raiz.querySelector("[data-classificacao-equipes]");
   const competidores = raiz.querySelector("[data-classificacao-competidores]");
   const INTERVALO_MS = 15000;
-  const milhar = new Intl.NumberFormat("pt-BR");
+  const IDIOMA = document.documentElement.lang;
+  const milhar = new Intl.NumberFormat(IDIOMA);
+  const traduzir = window.hikariTexto;
 
   function celula(texto, classe) {
     const td = document.createElement("td");
@@ -21,14 +23,14 @@
     const tr = document.createElement("tr");
     tr.id = `${prefixo}-${item.account_id}`;
     if (item.account_id === minhaId) tr.className = "classificacao-minha";
-    tr.append(celula(`${item.position}º`, "classificacao-posicao"), celula(item.name, "classificacao-nome"),
+    tr.append(celula(traduzir("place", { n: item.position }), "classificacao-posicao"), celula(item.name, "classificacao-nome"),
               celula(milhar.format(item.score), "classificacao-pontos"), celula(String(item.solves)));
     return tr;
   }
 
   function preencher(recipiente, itens, minhaId, vazio, prefixo) {
     const corpo = recipiente.querySelector("tbody");
-    const pontuaram = itens.filter((item) => item.score > 0);
+    const pontuaram = itens.filter((item) => item.solves > 0);
     if (!pontuaram.length) {
       const tr = document.createElement("tr");
       const td = celula(vazio, "classificacao-vazia");
@@ -41,9 +43,9 @@
   }
 
   function filtrar() {
-    const termo = busca.value.trim().toLocaleLowerCase("pt-BR");
+    const termo = busca.value.trim().toLocaleLowerCase(IDIOMA);
     raiz.querySelectorAll("tbody tr[id]").forEach((tr) => {
-      const nome = tr.querySelector(".classificacao-nome").textContent.toLocaleLowerCase("pt-BR");
+      const nome = tr.querySelector(".classificacao-nome").textContent.toLocaleLowerCase(IDIOMA);
       tr.hidden = Boolean(termo) && !nome.includes(termo);
     });
   }
@@ -52,8 +54,8 @@
     const resposta = await fetch("/hikari/live/classificacao/data", { credentials: "same-origin" });
     if (!resposta.ok) return;
     const ranking = await resposta.json();
-    preencher(equipes, ranking.teams, ranking.my_team_id, "Nenhuma equipe pontuou ainda.", "equipe");
-    preencher(competidores, ranking.competitors, ranking.my_user_id, "Nenhum competidor pontuou ainda.", "competidor");
+    preencher(equipes, ranking.teams, ranking.my_team_id, traduzir("no_team_scored"), "equipe");
+    preencher(competidores, ranking.competitors, ranking.my_user_id, traduzir("no_competitor_scored"), "competidor");
     filtrar();
   }
 

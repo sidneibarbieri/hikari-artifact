@@ -64,6 +64,23 @@ with app.app_context():
     print(f"PASS: {edicao.contagens['competidores']} competitors, {edicao.contagens['submissoes']} submissions, "
           f"{edicao.contagens['eventos']} events exported")
 
+    assert edicao.aulas in ("never", "after_end", "during"), f"FAIL: lesson policy {edicao.aulas!r} not recorded"
+    print(f"PASS: the edition sheet records the lesson policy ({edicao.aulas}) and "
+          f"{edicao.contagens['aulas_abertas']} lesson openings")
+
+    from CTFd.plugins.hikari_plugin.hikari_consentimento import servico as termo
+    from CTFd.plugins.hikari_plugin.hikari_dataset import extracao
+    contas = extracao.contas_de_competidores()
+    aceitaram = termo.contas_que_aceitaram()
+    com_aceite = sum(conta.conta_id in aceitaram for conta in contas)
+    assert edicao.consentimento == "platform" and edicao.versao_do_termo == termo.VERSAO_DO_TERMO, \
+        f"FAIL: consent mode {edicao.consentimento!r} / term {edicao.versao_do_termo!r}"
+    assert edicao.contagens["competidores"] == com_aceite, \
+        f"FAIL: {edicao.contagens['competidores']} competitors exported, {com_aceite} accepted the term"
+    assert edicao.sem_aceite == len(contas) - com_aceite, f"FAIL: sem_aceite {edicao.sem_aceite}"
+    print(f"PASS: only the {com_aceite} competitors who accepted the term are exported; "
+          f"{edicao.sem_aceite} left out and counted")
+
     texto = b"".join(pacote.values()).decode()
     competidores = Users.query.filter_by(type="user").all()
     nomes = [pessoa.name for pessoa in competidores] + [equipe.name for equipe in Teams.query.all()]

@@ -15,7 +15,7 @@
     padding: clamp(0.9rem, 2vw, 1.6rem);
     color: #141a22;
     background:
-        radial-gradient(120% 90% at 50% 0%, rgba(212, 163, 90, 0.10), transparent 60%),
+        radial-gradient(120% 90% at 50% 0%, rgba(var(--hikari-accent-rgb), 0.10), transparent 60%),
         #fbf8f1;
     border-radius: var(--hikari-radius);
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
@@ -39,7 +39,7 @@
     font-size: clamp(0.8rem, 1.2vw, 1rem);
     letter-spacing: 0.45em;
     text-transform: uppercase;
-    color: #8a6a3a;
+    color: #92670f;
 }
 .certificado-tipo {
     margin: 0.35rem 0 0;
@@ -81,7 +81,7 @@
 }
 .certificado-rodape p { margin: 0; }
 .certificado-assinatura { display: grid; justify-items: center; gap: 0.35rem; }
-.certificado-linha { width: clamp(9rem, 20vw, 15rem); border-top: 1px solid #8a6a3a; }
+.certificado-linha { width: clamp(9rem, 20vw, 15rem); border-top: 1px solid #92670f; }
 .certificado-autenticidade { text-align: right; overflow-wrap: anywhere; }
 .certificado-autenticidade strong { color: #0f1620; letter-spacing: 0.08em; }
 

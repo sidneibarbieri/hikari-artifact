@@ -2,35 +2,35 @@
 
 {% block stylesheets %}
 {{ super() }}
-<link rel="stylesheet" href="/plugins/hikari_plugin/assets/theme.css">
+<link rel="stylesheet" href="{{ ativo('theme.css') }}">
 {% endblock %}
 
 {% block content %}
 <main class="hikari-competition-admin">
   <header class="hikari-admin-header">
     <div>
-      <h1>Avisos por e-mail</h1>
-      <p>Mensagem enviada ao e-mail de cada competidor das equipes escolhidas. Para um aviso que
-        aparece dentro da plataforma, use <a href="{{ url_for('admin.notifications') }}">Notificações</a>.</p>
+      <h1>{% trans %}Email notices{% endtrans %}</h1>
+      <p>{% trans trimmed avisos=url_for('admin.notifications') %}A message sent to the email of every competitor in the chosen teams. For a notice
+        shown inside the platform, use <a href="{{ avisos }}">Notifications</a>.{% endtrans %}</p>
     </div>
   </header>
 
   {% if not email_configurado %}
   <section class="hikari-admin-note">
-    <h2>E-mail não configurado nesta instalação</h2>
-    <p>Sem servidor de e-mail nenhuma mensagem sai daqui. Durante a competição, avise as equipes por
-      <a href="{{ url_for('admin.notifications') }}">Notificações</a>, que chegam na tela de quem está jogando.</p>
+    <h2>{% trans %}Email is not configured on this installation{% endtrans %}</h2>
+    <p>{% trans trimmed avisos=url_for('admin.notifications') %}Without an email server no message leaves from here. During the competition, reach the teams through
+      <a href="{{ avisos }}">Notifications</a>, which appear on the players' screens.{% endtrans %}</p>
   </section>
   {% endif %}
 
   <section class="hikari-admin-card">
     <form class="hikari-admin-form" action="{{ url_for('hikariplugin.hikari_notify') }}" method="POST">
-      <label style="grid-column: 1 / -1">Mensagem
+      <label style="grid-column: 1 / -1">{% trans %}Message{% endtrans %}
         {{ form.message(class="form-control", rows="8") }}
       </label>
-      <label>Equipes
+      <label>{% trans %}Teams{% endtrans %}
         {{ form.team_selection(class="form-control", size="8") }}
-        <span class="hikari-admin-help">Segure Ctrl (ou ⌘) para escolher mais de uma.</span>
+        <span class="hikari-admin-help">{% trans %}Hold Ctrl (or ⌘) to choose more than one.{% endtrans %}</span>
       </label>
       {{ form.nonce() }}
       <div class="hikari-form-submit">

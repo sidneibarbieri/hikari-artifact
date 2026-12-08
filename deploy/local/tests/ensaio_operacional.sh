@@ -123,6 +123,7 @@ register_competitor() {
   local code
   code=$(curl -sS -c "$jar" -b "$jar" -o /dev/null -w '%{http_code}' \
     -X POST "$CTFD_URL/register" \
+    --data-urlencode "hikari_termo_de_pesquisa=aceito" \
     --data-urlencode "name=jogador_${index}_${stamp}" \
     --data-urlencode "email=jogador_${index}_${stamp}@hikari.local" \
     --data-urlencode "password=senha-${index}-${stamp}" \

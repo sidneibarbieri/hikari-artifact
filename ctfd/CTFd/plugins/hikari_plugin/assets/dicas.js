@@ -1,9 +1,9 @@
-/* Traduz os diálogos de compra de dica, que o CTFd embute em inglês.
+/* Os diálogos de compra de dica, no idioma de quem joga.
  *
- * O tema é todo em português, mas a confirmação e o erro de desbloqueio saem
- * do pacote do CTFd como `confirm()` e `alert()` com texto fixo em inglês. Num
- * evento nacional, o competidor pediria ajuda e receberia a resposta noutro
- * idioma. As duas funções são substituídas depois que o pacote carrega.
+ * A confirmação e o erro de desbloqueio saem do pacote do CTFd como
+ * `confirm()` e `alert()` com texto fixo em inglês. As duas funções são
+ * substituídas depois que o pacote carrega, com o texto que o template publica
+ * em `window.HIKARI_TEXTOS`.
  *
  * A confirmação passa a dizer o preço: decidir sem saber quanto custa não é
  * decidir.
@@ -11,14 +11,11 @@
 (function () {
   "use strict";
 
-  var MENSAGENS_DO_SERVIDOR = {
-    "You do not have enough points to unlock this hint":
-      "Sua equipe ainda não tem pontos suficientes para esta dica. " +
-      "Resolva um desafio primeiro."
-  };
+  var TEXTOS = window.HIKARI_TEXTOS;
+  var SEM_PONTOS = "You do not have enough points to unlock this hint";
 
   function traduzir(mensagem) {
-    return MENSAGENS_DO_SERVIDOR[mensagem] || mensagem;
+    return mensagem === SEM_PONTOS ? TEXTOS.not_enough_points : mensagem;
   }
 
   // O preço é lido do próprio bloco da dica. Uma busca solta por `details`
@@ -30,8 +27,14 @@
     var abertos = document.querySelectorAll(".jchallenge-hint details[open] > summary");
     var resumo = abertos.length ? abertos[abertos.length - 1]
                                 : document.querySelector(SELETOR_DA_DICA);
-    var achado = resumo && resumo.textContent.match(/(\d+)\s*ponto/);
-    return achado ? achado[1] : null;
+    return resumo ? resumo.dataset.custo || null : null;
+  }
+
+  function perguntaDeDesbloqueio(preco) {
+    if (!preco) {
+      return TEXTOS.unlock_hint;
+    }
+    return preco === "1" ? TEXTOS.unlock_hint_one : TEXTOS.unlock_hint_many.replace("{price}", preco);
   }
 
   function instalar(CTFd) {
@@ -39,14 +42,13 @@
 
     CTFd._functions.challenge.displayUnlock = function () {
       preco = precoDaDicaAberta();
-      var custo = preco ? " por " + preco + " ponto" + (preco === "1" ? "" : "s") : "";
-      return window.confirm("Desbloquear esta dica" + custo + "?");
+      return window.confirm(perguntaDeDesbloqueio(preco));
     };
 
     CTFd._functions.challenge.displayUnlockError = function (resposta) {
       var motivos = Object.keys(resposta.errors || {})
         .map(function (chave) { return traduzir(resposta.errors[chave]); });
-      window.alert(motivos.join("\n") || "Não foi possível desbloquear a dica.");
+      window.alert(motivos.join("\n") || TEXTOS.unlock_hint_failed);
     };
 
     if (CTFd.pages && CTFd.pages.challenge) {

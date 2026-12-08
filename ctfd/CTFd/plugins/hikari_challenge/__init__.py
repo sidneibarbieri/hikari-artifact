@@ -32,6 +32,7 @@ def publicar_com_espera(producer, topico, conteudo):
         except BufferError:
             producer.poll(ESPERA_POR_ESCOAMENTO_EM_SEGUNDOS)
     raise BufferError(
+        # i18n: fora da tela — erro de operação, vai para o log
         f"fila do Kafka continuou cheia após {TENTATIVAS_DE_ESCOAMENTO} tentativas")
 
 
@@ -57,15 +58,18 @@ def registros_do_desafio(desafio_id) -> list:
     """Os eventos que a resolução deste desafio injeta no SIEM, lidos do arquivo enviado."""
     desafio = hikari_models.DesafioHikariModelo.query.get(desafio_id)
     if desafio is None:
+        # i18n: fora da tela — erro de operação, vai para o log
         raise ValueError(f"desafio Hikari inexistente: {desafio_id}")
     if desafio.log_filename is None:
         return []
     arquivo = hikari_models.HikariFiles.query.filter_by(filename=desafio.log_filename).one_or_none()
     if arquivo is None:
+        # i18n: fora da tela — erro de operação, vai para o log
         raise ValueError(f"arquivo de registros inexistente: {desafio.log_filename}")
     with get_uploader().open(arquivo.location, "r") as conteudo:
         eventos = json.load(conteudo)
     if type(eventos) is not list:
+        # i18n: fora da tela — erro de operação, vai para o log
         raise ValueError(f"o arquivo de registros deve conter uma lista JSON: {arquivo.filename}")
     return eventos
 

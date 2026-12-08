@@ -24,6 +24,16 @@
     letter-spacing: 0;
 }
 
+.live-edicao {
+    margin: -0.35rem 0 0.6rem;
+    color: var(--hikari-primary-strong);
+    font-size: var(--hikari-size-md);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+.live-edicao::first-letter {
+    text-transform: uppercase;
+}
 .live-subtitle {
     max-width: 78ch;
     margin: 0;
@@ -32,11 +42,9 @@
 }
 
 .live-clock {
-    min-width: 14rem;
-    padding: 1rem 1.15rem;
-    border: 1px solid var(--hikari-border);
-    border-radius: var(--hikari-radius);
-    background: linear-gradient(180deg, rgba(18, 27, 39, 0.9), rgba(12, 18, 27, 0.9));
+    min-width: 12rem;
+    padding: 0.2rem 0 0.2rem 1.15rem;
+    border-left: 1px solid var(--hikari-border);
 }
 
 .live-clock span,
@@ -61,7 +69,7 @@
     border: 1px solid var(--hikari-border);
     border-radius: var(--hikari-radius);
     background:
-        radial-gradient(500px 240px at 86% 0%, rgba(16, 185, 129, 0.08), transparent 62%),
+        radial-gradient(500px 240px at 86% 0%, rgba(var(--hikari-primary-rgb), 0.08), transparent 62%),
         var(--hikari-surface);
 }
 
@@ -106,8 +114,9 @@
     align-items: center;
 }
 
+/* O ouro é de quem lidera; as demais posições ficam no tom do texto. */
 .live-rank-row > span:first-child {
-    color: var(--hikari-accent);
+    color: var(--hikari-text-muted);
     font-family: var(--hikari-font-display);
     font-weight: 700;
     text-align: right;
@@ -141,15 +150,19 @@
     height: 0.62rem;
     overflow: hidden;
     border-radius: var(--hikari-radius-pill);
-    background: rgba(154, 167, 183, 0.12);
+    background: rgba(var(--hikari-muted-rgb), 0.12);
 }
 
 .live-fill {
     width: var(--live-width, 0%);
     height: 100%;
     border-radius: inherit;
-    background: linear-gradient(90deg, var(--hikari-primary), var(--hikari-accent));
+    background: var(--hikari-primary);
     transition: width 500ms ease;
+}
+.live-rank-row:first-child > span:first-child { color: var(--hikari-accent); }
+.live-rank-row:first-child .live-fill {
+    background: linear-gradient(90deg, var(--hikari-primary), var(--hikari-accent));
 }
 
 .live-rank-meta {
@@ -171,8 +184,8 @@
     height: clamp(22rem, 38vw, 30rem);
     border-radius: var(--hikari-radius);
     background:
-        linear-gradient(rgba(154, 167, 183, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(154, 167, 183, 0.06) 1px, transparent 1px);
+        linear-gradient(rgba(var(--hikari-muted-rgb), 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--hikari-muted-rgb), 0.06) 1px, transparent 1px);
     background-size: 48px 48px;
 }
 
@@ -194,7 +207,7 @@
     font-size: var(--hikari-size-sm);
     font-weight: 700;
     paint-order: stroke;
-    stroke: rgba(3, 7, 13, 0.86);
+    stroke: rgba(var(--hikari-bg-rgb), 0.86);
     stroke-width: 4px;
 }
 
@@ -229,9 +242,9 @@
     gap: 0.55rem;
     align-items: center;
     padding: 0.8rem 0.85rem;
-    border: 1px solid rgba(154, 167, 183, 0.15);
+    border: 1px solid rgba(var(--hikari-muted-rgb), 0.15);
     border-radius: var(--hikari-radius);
-    background: rgba(8, 13, 21, 0.68);
+    background: rgba(var(--hikari-bg-rgb), 0.68);
 }
 
 .live-legend-swatch {
@@ -369,16 +382,13 @@
    ele assume o dourado, e no último minuto o vermelho que respira. */
 .live-countdown {
     min-width: 11rem;
-    padding: 1rem 1.15rem;
-    border: 1px solid color-mix(in srgb, var(--hikari-primary) 55%, var(--hikari-border));
-    border-radius: var(--hikari-radius);
-    background: linear-gradient(180deg, rgba(8, 28, 22, 0.92), rgba(6, 16, 14, 0.92));
+    padding: 0.2rem 0 0.2rem 1.15rem;
+    border-left: 2px solid var(--hikari-primary);
     animation: live-surgir 420ms ease-out;
 }
 .live-countdown strong { color: var(--hikari-primary-strong) !important; }
 .live-countdown--reta-final {
-    border-color: var(--hikari-accent);
-    background: linear-gradient(180deg, rgba(30, 24, 12, 0.92), rgba(18, 14, 8, 0.92));
+    border-left-color: var(--hikari-accent);
 }
 .live-countdown--reta-final strong { color: var(--hikari-accent) !important; }
 .live-countdown span {
@@ -392,7 +402,7 @@
 .live-countdown strong {
     display: block;
     margin-top: 0.4rem;
-    color: var(--hikari-accent);
+    color: var(--hikari-primary-strong);
     font-family: var(--hikari-font-display);
     font-size: var(--hikari-size-xl);
     font-variant-numeric: tabular-nums;
@@ -401,15 +411,27 @@
 /* The final minute is the only moment that earns a pulse, and even then it is
    the breathing kind rather than a blink. */
 .live-countdown--urgente {
-    border-color: var(--hikari-danger, #f87171);
+    border-left-color: var(--hikari-danger);
 }
 .live-countdown--urgente strong {
-    color: var(--hikari-danger, #f87171) !important;
+    color: var(--hikari-danger) !important;
     animation: live-respirar 1s ease-in-out infinite;
 }
 
 .live-rank-row--subiu {
     animation: live-subiu 1.6s ease-out;
+}
+/* "▲2" ao lado da posição, por alguns segundos depois da ultrapassagem. */
+.live-subida {
+    display: block;
+    color: var(--hikari-primary-strong);
+    font-size: 0.72em;
+    font-variant-numeric: tabular-nums;
+    animation: live-subida-some 6s ease-in forwards;
+}
+@keyframes live-subida-some {
+    0%, 70% { opacity: 1; }
+    100%    { opacity: 0; }
 }
 .live-solve--novo {
     animation: live-chegou 620ms ease-out;
@@ -424,7 +446,7 @@
     50%      { opacity: 0.55; }
 }
 @keyframes live-subiu {
-    0%   { background-color: rgba(52, 211, 153, 0.16); }
+    0%   { background-color: rgba(var(--hikari-primary-rgb), 0.16); }
     100% { background-color: transparent; }
 }
 @keyframes live-chegou {
@@ -437,14 +459,14 @@
   display: inline-block;
   margin-top: 0.75rem;
   padding: 0.5rem 0.9rem;
-  border: 1px solid var(--hikari-accent, #d4a35a);
+  border: 1px solid var(--hikari-accent, var(--hikari-accent));
   border-radius: 0.5rem;
-  color: var(--hikari-accent, #d4a35a);
+  color: var(--hikari-accent, var(--hikari-accent));
   font-weight: 600;
   text-decoration: none;
 }
 .live-podio-link:hover,
-.live-podio-link:focus-visible { background: rgba(212, 163, 90, 0.12); }
+.live-podio-link:focus-visible { background: rgba(var(--hikari-accent-rgb), 0.12); }
 
 @media (prefers-reduced-motion: reduce) {
     .live-countdown,
@@ -492,12 +514,8 @@
    prêmios individuais. Provisório até o encerramento, e dito assim. */
 .live-podio {
     margin: 0 0 1rem;
-    padding: 1.1rem;
-    border: 1px solid rgba(212, 163, 90, 0.35);
-    border-radius: var(--hikari-radius);
-    background:
-        radial-gradient(600px 220px at 50% 0%, rgba(212, 163, 90, 0.10), transparent 70%),
-        var(--hikari-surface);
+    padding: 0.5rem 0 1rem;
+    background: radial-gradient(600px 220px at 50% 30%, rgba(var(--hikari-accent-rgb), 0.08), transparent 70%);
 }
 .live-podio > header {
     display: flex;
@@ -548,7 +566,7 @@
         linear-gradient(180deg, var(--hikari-surface-2), var(--hikari-surface));
 }
 /* Ouro, prata e bronze. O metal colore a insígnia, a borda e o número do lugar. */
-.live-degrau--1 { --live-metal: #d4a35a; order: 2; min-height: 11rem; }
+.live-degrau--1 { --live-metal: var(--hikari-accent); order: 2; min-height: 11rem; }
 .live-degrau--2 { --live-metal: #b9c2cc; order: 1; min-height: 9rem; }
 .live-degrau--3 { --live-metal: #c08457; order: 3; min-height: 7.5rem; }
 .insignias-definicoes { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -589,13 +607,22 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(105deg, transparent 40%, rgba(255, 236, 200, 0.10) 50%, transparent 60%);
+    background: linear-gradient(105deg, transparent 40%, rgba(var(--hikari-accent-rgb), 0.10) 50%, transparent 60%);
     transform: translateX(-100%);
     animation: live-reflexo 7s ease-in-out infinite;
     pointer-events: none;
 }
-.live-degrau--vago { border-style: dashed; border-bottom-style: solid; }
-.live-degrau--vago .live-degrau-insignia { opacity: 0.35; filter: none; animation: none; }
+/* Degrau sem dono: só a base, baixa, com o número do lugar. Cartões grandes
+   escritos "em aberto" faziam do vazio a primeira coisa vista no telão. */
+.live-degrau.live-degrau--vago {
+    min-height: 4.5rem;
+    align-content: center;
+    border-color: var(--hikari-border-soft);
+    border-bottom-color: color-mix(in srgb, var(--live-metal) 35%, var(--hikari-border));
+    background: var(--hikari-surface);
+}
+.live-degrau--vago .live-degrau-insignia { display: none; }
+.live-degrau--vago .live-degrau-lugar { opacity: 0.6; }
 .live-degrau--vago::after { display: none; }
 .live-degrau--vago .live-degrau-nome {
     color: var(--hikari-text-dim);
@@ -657,8 +684,8 @@
 }
 
 @keyframes live-brilho-do-trofeu {
-    0%, 100% { filter: drop-shadow(0 0 4px rgba(212, 163, 90, 0.25)); }
-    50% { filter: drop-shadow(0 0 14px rgba(212, 163, 90, 0.6)); }
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(var(--hikari-accent-rgb), 0.25)); }
+    50% { filter: drop-shadow(0 0 14px rgba(var(--hikari-accent-rgb), 0.6)); }
 }
 @keyframes live-reflexo {
     0%, 70% { transform: translateX(-100%); }
@@ -699,9 +726,9 @@
     background: var(--hikari-surface);
 }
 .live-bloco--lider {
-    border-color: rgba(212, 163, 90, 0.4);
+    border-color: rgba(var(--hikari-accent-rgb), 0.4);
     background:
-        radial-gradient(520px 200px at 0% 0%, rgba(212, 163, 90, 0.10), transparent 70%),
+        radial-gradient(520px 200px at 0% 0%, rgba(var(--hikari-accent-rgb), 0.10), transparent 70%),
         var(--hikari-surface);
 }
 .live-bloco h2 {
@@ -770,14 +797,11 @@
     font-size: var(--hikari-size-sm);
 }
 .live-nivel-nome { font-weight: 700; }
-.live-nivel[data-nivel="Fácil"] .live-nivel-nome { color: var(--hikari-success-text); }
-.live-nivel[data-nivel="Médio"] .live-nivel-nome { color: var(--hikari-warning-text); }
-.live-nivel[data-nivel="Difícil"] .live-nivel-nome { color: var(--hikari-danger-text); }
 .live-nivel-trilha {
     height: 0.5rem;
     overflow: hidden;
     border-radius: var(--hikari-radius-pill);
-    background: rgba(154, 167, 183, 0.12);
+    background: rgba(var(--hikari-muted-rgb), 0.12);
 }
 .live-nivel-trilha span {
     display: block;
@@ -810,11 +834,22 @@ body.tela-cheia-ativa .live-header h1 {
     white-space: nowrap;
 }
 body.tela-cheia-ativa .live-subtitle { display: none; }
+/* No projetor, o pódio ganha largura e os números crescem com a tela: o nome
+   da equipe e os pontos precisam ser lidos do fundo do auditório. */
+body.tela-cheia-ativa .live-degraus { width: min(100%, 84rem); gap: 1.1rem; }
+body.tela-cheia-ativa .live-degrau { padding: 1.3rem 1.2rem 1.4rem; }
+body.tela-cheia-ativa .live-degrau--1 { min-height: 14rem; }
+body.tela-cheia-ativa .live-degrau--2 { min-height: 11.5rem; }
+body.tela-cheia-ativa .live-degrau--3 { min-height: 9.5rem; }
+body.tela-cheia-ativa .live-degrau-lugar { font-size: clamp(1.4rem, 1.6vw, 2rem); }
+body.tela-cheia-ativa .live-degrau-nome { font-size: clamp(1.4rem, 1.7vw, 2.1rem); }
+body.tela-cheia-ativa .live-degrau--1 .live-degrau-nome { font-size: clamp(1.9rem, 2.4vw, 3rem); }
+body.tela-cheia-ativa .live-degrau-pontos { font-size: clamp(1rem, 1.05vw, 1.3rem); }
+body.tela-cheia-ativa .live-numeros dd { font-size: clamp(2rem, 2.6vw, 3.4rem); }
+body.tela-cheia-ativa .live-degrau.live-degrau--vago { min-height: 6rem; }
 
 
 /* ---------------------------------------------------------- líder em aberto */
-.live-bloco--vago { border-style: dashed; }
-.live-lider-nome--vago { color: var(--hikari-text-dim); }
 .live-bloco-nota { margin: 0; color: var(--hikari-text-muted); font-size: var(--hikari-size-sm); }
 
 /* ------------------------------------------------------------------ fases */
@@ -832,12 +867,12 @@ body.tela-cheia-ativa .live-subtitle { display: none; }
 .live-fase {
     height: 0.55rem;
     border-radius: var(--hikari-radius-pill);
-    background: rgba(154, 167, 183, 0.12);
+    background: rgba(var(--hikari-muted-rgb), 0.12);
     transition: background 600ms ease, box-shadow 600ms ease;
 }
 .live-fase--aberta {
     background: linear-gradient(90deg, var(--hikari-primary), var(--hikari-primary-strong));
-    box-shadow: 0 0 10px rgba(52, 211, 153, 0.35);
+    box-shadow: 0 0 10px rgba(var(--hikari-primary-rgb), 0.35);
 }
 
 /* --------------------------------------------------------- ranking: selos */
@@ -878,10 +913,8 @@ body.tela-cheia-ativa .live-subtitle { display: none; }
     gap: 0.75rem 1.5rem;
     margin: 0 0 1rem;
     padding: 0.85rem 1.1rem;
-    border: 1px solid color-mix(in srgb, var(--hikari-primary) 45%, var(--hikari-border));
-    border-left: 3px solid var(--hikari-primary-strong);
-    border-radius: var(--hikari-radius);
-    background: linear-gradient(90deg, var(--hikari-primary-soft), var(--hikari-surface) 60%);
+    border-left: 2px solid var(--hikari-primary-strong);
+    background: linear-gradient(90deg, var(--hikari-primary-soft), transparent 70%);
     animation: live-surgir 420ms ease-out;
 }
 .live-minha-principal, .live-minha-disputa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; }
@@ -924,7 +957,7 @@ body.tela-cheia-ativa .live-minha { display: none; }
     border: 1px solid color-mix(in srgb, var(--momento-cor) 50%, var(--hikari-border));
     border-left: 3px solid var(--momento-cor);
     border-radius: var(--hikari-radius);
-    background: rgba(9, 14, 21, 0.94);
+    background: rgba(var(--hikari-bg-rgb), 0.94);
     box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
     backdrop-filter: blur(8px);
     animation: live-momento-entra 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -938,7 +971,7 @@ body.tela-cheia-ativa .live-minha { display: none; }
     animation: live-reflexo 1.6s ease-out 200ms 1 forwards;
     pointer-events: none;
 }
-.live-momento--fase { --momento-cor: #5ddeff; }
+.live-momento--fase { --momento-cor: var(--hikari-info); }
 .live-momento--lider, .live-momento--concluiu { --momento-cor: var(--hikari-accent); }
 .live-momento--primeiro { --momento-cor: var(--hikari-primary-strong); }
 .live-momento-insignia { width: 2rem; height: 2rem; color: var(--momento-cor); }
@@ -970,17 +1003,15 @@ body.tela-cheia-ativa .live-minha { display: none; }
 /* --------------------------------------------------------------- pulso */
 .live-pulso {
     margin: 0 0 0.9rem;
-    padding: 0.75rem 0.9rem 0.1rem;
-    border: 1px solid var(--hikari-border-soft);
-    border-radius: var(--hikari-radius);
-    background: linear-gradient(90deg, rgba(93, 222, 255, 0.07), transparent 70%);
+    padding: 0.9rem 0 0.1rem;
+    border-top: 1px solid var(--hikari-border-soft);
 }
 .live-pulso-rotulo {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     margin: 0 0 0.5rem;
-    color: #5ddeff;
+    color: var(--hikari-info);
     font-size: var(--hikari-size-2xs);
     font-weight: 700;
     letter-spacing: 0.1em;
@@ -991,14 +1022,14 @@ body.tela-cheia-ativa .live-minha { display: none; }
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
-    background: #5ddeff;
-    box-shadow: 0 0 0 0 rgba(93, 222, 255, 0.6);
+    background: var(--hikari-info);
+    box-shadow: 0 0 0 0 rgba(var(--hikari-info-rgb), 0.6);
     animation: live-batimento 2.4s ease-out infinite;
 }
-.live-pulso .live-numeros dd { color: #8ae9ff; }
+.live-pulso .live-numeros dd { color: var(--hikari-info); }
 @keyframes live-batimento {
-    0% { box-shadow: 0 0 0 0 rgba(93, 222, 255, 0.55); }
-    70%, 100% { box-shadow: 0 0 0 0.6rem rgba(93, 222, 255, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(var(--hikari-info-rgb), 0.55); }
+    70%, 100% { box-shadow: 0 0 0 0.6rem rgba(var(--hikari-info-rgb), 0); }
 }
 @media (prefers-reduced-motion: reduce) {
     .live-pulso-rotulo::before { animation: none; }
@@ -1007,8 +1038,6 @@ body.tela-cheia-ativa .live-minha { display: none; }
 /* Blocos com display próprio precisam respeitar o atributo hidden. */
 .live-minha[hidden], .live-countdown[hidden] { display: none; }
 
-.live-bloco--lider.live-bloco--vago { display: flex; flex-direction: column; }
-.live-bloco--vago [data-live-lider] { display: grid; flex: 1; align-content: center; justify-items: start; }
 
 /* ------------------------------------------------ ordem de leitura */
 /* O placar se lê de cima para baixo na ordem das perguntas da plateia: quem
@@ -1029,7 +1058,7 @@ body.tela-cheia-ativa .live-minha { display: none; }
 .live-destaques-secao:has(.live-destaques:empty) { display: none; }
 
 /* O último acerto do líder ocupa a base do bloco, alinhada com a do vizinho. */
-.live-bloco--lider { display: flex; flex-direction: column; }
+.live-bloco--lider:not([hidden]) { display: flex; flex-direction: column; }
 .live-bloco--lider > [data-live-lider] { display: flex; flex: 1; flex-direction: column; }
 .live-lider-ultimo {
     margin: auto 0 0;

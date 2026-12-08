@@ -101,16 +101,23 @@ set_default_dashboard_route() {
   echo "Default Kibana route set to dashboard: $SIEM_DASHBOARD_ID"
 }
 
+# Colunas que todo evento da competição tem. Sem elas, o Discover abre cada
+# linha como um bloco de JSON; com elas, a fonte, a estação, a ação e a
+# mensagem ficam lado a lado, como no painel da capa. Nenhuma entrega resposta.
+DISCOVER_COLUMNS='["event.dataset","host.name","event.action","message"]'
+
 apply_siem_settings() {
   response=$(kibana \
     -X POST "http://localhost:5601/hikari/kibana/api/kibana/settings" \
     -H "kbn-xsrf: true" \
     -H "Content-Type: application/json" \
-    -d '{"changes":{"theme:darkMode":true,"security.showInsecureClusterWarning":false}}')
+    -d "$(jq -cn --argjson columns "$DISCOVER_COLUMNS" \
+      '{changes:{"theme:darkMode":true,"security.showInsecureClusterWarning":false,"defaultColumns":$columns}}')")
   dark_mode=$(echo "$response" | jq -r '.settings["theme:darkMode"].userValue')
-  [[ "$dark_mode" == "true" ]] \
+  columns=$(echo "$response" | jq -c '.settings.defaultColumns.userValue')
+  [[ "$dark_mode" == "true" && "$columns" == "$DISCOVER_COLUMNS" ]] \
     || { echo "FAIL: SIEM settings update returned $response"; exit 1; }
-  echo "Dark mode and security warning suppression applied."
+  echo "Dark mode, Discover columns and security warning suppression applied."
 }
 
 # ---- 6. Verify --------------------------------------------------------------

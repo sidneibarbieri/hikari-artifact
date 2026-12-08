@@ -8,8 +8,8 @@
 	{% block name %}
 	<div class="form-group">
 		<label>
-			Nome<br>
-			<small class="form-text text-muted">O título que as equipes veem.</small>
+			{% trans %}Name{% endtrans %}<br>
+			<small class="form-text text-muted">{% trans %}The title teams see.{% endtrans %}</small>
 		</label>
 		<input type="text" class="form-control chal-name" name="name" value="{{ challenge.name }}">
 	</div>
@@ -18,8 +18,8 @@
 	{% block category %}
 	<div class="form-group">
 		<label>
-			Categoria<br>
-			<small class="form-text text-muted">A tática em que o desafio aparece agrupado.</small>
+			{% trans %}Category{% endtrans %}<br>
+			<small class="form-text text-muted">{% trans %}The tactic the challenge is grouped under.{% endtrans %}</small>
 		</label>
 		<input type="text" class="form-control chal-category" name="category" value="{{ challenge.category }}">
 	</div>
@@ -28,9 +28,9 @@
 	{% block message %}
 	<div class="form-group">
 		<label>
-			Enunciado<br>
+			{% trans %}Statement{% endtrans %}<br>
 			<small class="form-text text-muted">
-				O texto que apresenta o desafio às equipes.
+				{% trans %}The text that presents the challenge to the teams.{% endtrans %}
 			</small>
 		</label>
 		<textarea id="desc-editor" class="form-control chal-desc-editor markdown" name="description" rows="10">{{ challenge.description }}</textarea>
@@ -40,9 +40,9 @@
 	{% block connection_info %}
 	<div class="form-group">
 		<label>
-			Informação de conexão<br>
+			{% trans %}Connection information{% endtrans %}<br>
 			<small class="form-text text-muted">
-				Link, endereço ou instrução de acesso, se o desafio precisar.
+				{% trans %}Link, address or access instruction, if the challenge needs one.{% endtrans %}
 			</small>
 		</label>
 		<input type="text" class="form-control chal-connection-info" name="connection_info" value="{{ challenge.connection_info | default('', true) }}">
@@ -52,9 +52,9 @@
 	{% block value %}
 	<div class="form-group">
 		<label for="value">
-			Pontos<br>
+			{% trans %}Points{% endtrans %}<br>
 			<small class="form-text text-muted">
-				Quantos pontos a equipe recebe ao resolver o desafio.
+				{% trans %}How many points the team earns for solving the challenge.{% endtrans %}
 			</small>
 		</label>
 		<input type="number" class="form-control chal-value" name="value" value="{{ challenge.value }}" required>
@@ -64,8 +64,8 @@
 	{% block max_attempts %}
 	<div class="form-group">
 		<label>
-			Tentativas<br>
-			<small class="form-text text-muted">Máximo de respostas por equipe. Deixe 0 para não limitar.</small>
+			{% trans %}Attempts{% endtrans %}<br>
+			<small class="form-text text-muted">{% trans %}Maximum answers per team. Leave 0 for no limit.{% endtrans %}</small>
 		</label>
 
 		<input type="number" class="form-control chal-attempts" name="max_attempts" value="{{ challenge.max_attempts }}">
@@ -75,13 +75,13 @@
 	{% block state %}
 	<div class="form-group">
 		<label>
-			Estado<br>
-			<small class="form-text text-muted">Visível para as equipes ou oculto.</small>
+			{% trans %}Status{% endtrans %}<br>
+			<small class="form-text text-muted">{% trans %}Visible to teams or hidden.{% endtrans %}</small>
 		</label>
 
 		<select class="form-control custom-select" name="state">
-			<option value="visible" {% if challenge.state == "visible" %}selected{% endif %}>Visível</option>
-			<option value="hidden" {% if challenge.state == "hidden" %}selected{% endif %}>Oculto</option>
+			<option value="visible" {% if challenge.state == "visible" %}selected{% endif %}>{% trans %}Visible{% endtrans %}</option>
+			<option value="hidden" {% if challenge.state == "hidden" %}selected{% endif %}>{% trans %}Hidden{% endtrans %}</option>
 		</select>
 	</div>
 	{% endblock %}
@@ -89,10 +89,10 @@
 	{% block file_upload %}
 	<div id="uploadForm">
         <label>
-            Arquivo de eventos (JSON): {{challenge.log_filename}}
+            {% trans arquivo=challenge.log_filename %}Event file (JSON): {{ arquivo }}{% endtrans %}
             <br>
             <small class="form-text text-muted">
-                O arquivo JSON com os eventos que o desafio injeta no SIEM.
+                {% trans %}The JSON file with the events the challenge injects into the SIEM.{% endtrans %}
             </small>
         </label>
         <input type="file" id="fileInput" name="file_log">
@@ -107,7 +107,7 @@
 		<input type="hidden" name="nonce" id="nonce">
 		<input type="hidden" name="challenge_id" id="challengeId">
 		<button id="updateFormBtn" class="btn btn-success btn-outlined float-right" type="submit">
-			Salvar
+			{% trans %}Save{% endtrans %}
 		</button>
 	</div>
 	{% endblock %}

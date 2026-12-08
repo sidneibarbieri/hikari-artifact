@@ -9,7 +9,10 @@ from flask import Blueprint
 def register(blueprint: Blueprint) -> None:
     """Attach administrative execution controls after plugin initialization."""
     from . import views
+    from .timezone import format_local_time
 
+    # Toda data e hora nas telas sai no fuso da instalação e no formato do idioma.
+    blueprint.add_app_template_filter(format_local_time, "hora_local")
     blueprint.add_url_rule(
         "/admin/hikari/competitions",
         endpoint="hikari_competitions_dashboard",
@@ -62,6 +65,18 @@ def register(blueprint: Blueprint) -> None:
         "/admin/hikari/competitions/<int:run_id>/team-size",
         endpoint="hikari_competitions_team_size",
         view_func=views.team_size,
+        methods=["POST"],
+    )
+    blueprint.add_url_rule(
+        "/admin/hikari/competitions/<int:run_id>/credits",
+        endpoint="hikari_competitions_credits",
+        view_func=views.credits,
+        methods=["POST"],
+    )
+    blueprint.add_url_rule(
+        "/admin/hikari/competitions/<int:run_id>/lesson-policy",
+        endpoint="hikari_competitions_lesson_policy",
+        view_func=views.lesson_policy,
         methods=["POST"],
     )
     blueprint.add_url_rule(

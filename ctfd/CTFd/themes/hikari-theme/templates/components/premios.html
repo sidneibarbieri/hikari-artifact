@@ -1,0 +1,15 @@
+{# Prêmios da conta: nome, descrição e valor em uma linha cada, sem grade do Bootstrap. #}
+{% if awards %}
+<section class="hikari-premios">
+  <h3>{% trans %}Awards{% endtrans %}</h3>
+  <ul>
+    {% for award in awards %}
+    <li>
+      <strong>{{ award.name }}</strong>
+      {% if award.description %}<span>{{ award.description }}</span>{% endif %}
+      <em>{{ "%+d" | format(award.value) }}</em>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

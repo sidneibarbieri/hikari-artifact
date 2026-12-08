@@ -61,6 +61,7 @@ desafio=$(hikari_mariadb -N -B -e "SELECT id FROM challenges WHERE name = 'just-
 
 curl -sS -c "$jar" -b "$jar" -o "$page" "$CTFD_URL/register"
 curl -sS -c "$jar" -b "$jar" -o /dev/null -X POST "$CTFD_URL/register" \
+  --data-urlencode "hikari_termo_de_pesquisa=aceito" \
   --data-urlencode "name=just_$stamp" --data-urlencode "email=just_$stamp@teste.local" \
   --data-urlencode "password=JusticaTeste123" --data-urlencode "nonce=$(nonce_de "$page")"
 curl -sS -c "$jar" -b "$jar" -o "$page" "$CTFD_URL/teams/new"

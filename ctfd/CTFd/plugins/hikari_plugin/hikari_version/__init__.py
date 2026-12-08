@@ -9,6 +9,8 @@ is running?" was to compare served HTML against the repository.
 The answer now travels with the code and is readable over HTTP.
 """
 
+from flask_babel import lazy_gettext
+
 from .dto import Build
 from .views import register
 
@@ -21,11 +23,11 @@ PRODUTO = "Hikari"
 MARCA = "Hikari"
 # A frase que acompanha a marca na interface. Vive ao lado dela porque troca
 # junto: uma nova identidade visual não deve carregar a frase da anterior.
-SLOGAN = "siga a evidência"
+SLOGAN = lazy_gettext("follow the evidence")
 
 # Bumped by hand, deliberately: a release is a decision, not a side effect of a
 # commit. Keep it in step with the tag and with CHANGELOG.md.
-VERSAO = "1.3.1"
+VERSAO = "1.6.0"
 
 # A execução de referência desta linhagem. Serve de âncora para quem compara um
 # ambiente com o que rodou de verdade numa competição nacional.

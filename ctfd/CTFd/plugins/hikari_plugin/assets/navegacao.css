@@ -36,3 +36,98 @@
         background-repeat: no-repeat;
     }
 }
+
+/* Sino de notificações: só o ícone, com a contagem por cima. */
+.hikari-sino { position: relative; }
+.hikari-sino-contagem {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.05rem;
+    min-width: 1rem;
+    padding: 0 0.25rem;
+    color: var(--hikari-bg);
+    border-radius: 999px;
+    background: var(--hikari-accent);
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1rem;
+    text-align: center;
+}
+
+/* Menu da conta: perfil, equipe, configurações, administração e saída. */
+.hikari-conta { position: relative; }
+.hikari-conta > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    list-style: none;
+}
+.hikari-conta > summary::-webkit-details-marker { display: none; }
+.hikari-conta > summary::after {
+    content: "";
+    flex: none;
+    display: block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-left: 0.1rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    opacity: 0.7;
+}
+.hikari-conta-nome {
+    max-width: 11rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.hikari-conta-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    z-index: 1040;
+    min-width: 13rem;
+    margin: 0;
+    padding: 0.4rem;
+    list-style: none;
+    border: 1px solid var(--hikari-border);
+    border-radius: var(--hikari-radius);
+    background: var(--hikari-surface-2);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.hikari-conta-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.65rem;
+    color: var(--hikari-text);
+    border-radius: var(--hikari-radius-sm);
+    font-size: var(--hikari-size-sm);
+    text-decoration: none;
+}
+.hikari-conta-menu a:hover,
+.hikari-conta-menu a:focus-visible { background: rgba(var(--hikari-primary-rgb), 0.12); }
+.hikari-conta-separador { height: 1px; margin: 0.35rem 0.2rem; background: var(--hikari-border); }
+
+@media (max-width: 767.98px) {
+    .hikari-conta-menu { position: static; box-shadow: none; }
+    /* O CSS móvel do tema põe .nav-link em bloco, e a seta caía para a linha de baixo. */
+    .navbar .navbar-collapse .hikari-conta > summary.nav-link { display: inline-flex; }
+}
+
+.hikari-icone {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.hikari-conta-menu .hikari-icone { width: 1rem; height: 1rem; color: var(--hikari-text-muted); }
+.hikari-so-no-celular { display: none; }
+@media (max-width: 767.98px) {
+    .hikari-so-no-celular { display: inline; }
+}

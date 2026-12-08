@@ -1,0 +1,11 @@
+{% for idioma in idiomas if idioma.codigo != idioma_atual.codigo %}
+  <li class="nav-item">
+    <form method="post" action="{{ url_for('hikari_idioma.trocar', codigo=idioma.codigo) }}" class="d-inline">
+      <input type="hidden" name="nonce" value="{{ Session.nonce }}">
+      <button type="submit" class="nav-link jnav-link hikari-idioma" lang="{{ idioma.tag_html }}"
+              title="{{ _('Change language') }}" aria-label="{{ _('Change language') }}: {{ idioma.nome }}">
+        {{ idioma.nome }}
+      </button>
+    </form>
+  </li>
+{% endfor %}

@@ -48,8 +48,10 @@ FORA_DO_ARTEFATO = [
 AVISO = """> **Retrato público da versão {marcacao}.** Contém o programa inteiro, executável
 > e verificável com `make acceptance`. Ficam fora os dados das edições, o
 > conteúdo de desafios escrito por colaboradores e as ferramentas que só curam
-> essas edições. Todos os direitos reservados: é vedado o uso comercial sem
-> negociação prévia e contrato escrito de licença paga com o autor (`LICENSE`).
+> essas edições. Todos os direitos reservados. Ensino e pesquisa sem fins
+> lucrativos: uso gratuito para quem registrar o uso (aba Issues, "Registro de
+> uso não comercial"), citar o software e o artigo (`CITATION.cff`) e manter o
+> crédito visível. Uso comercial: só com contrato de licença paga (`LICENSE`).
 
 """
 

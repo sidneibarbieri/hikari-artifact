@@ -10,17 +10,19 @@ into one description that every surface renders the same way.
 from datetime import datetime
 from typing import Optional
 
+from flask_babel import lazy_gettext
 from pydantic import BaseModel
 
+from .dto import split_credits
 from .models import CompetitionRun
-from .timezone import format_schedule_time
+from .timezone import format_local_time, time_zone_name
 
 
 ROTULOS_DE_ESTADO = {
-    "scheduled": "Ainda não começou",
-    "running": "Em andamento",
-    "paused": "Pausada",
-    "finished": "Encerrada",
+    "scheduled": lazy_gettext("Not started yet"),
+    "running": lazy_gettext("In progress"),
+    "paused": lazy_gettext("Paused"),
+    "finished": lazy_gettext("Finished"),
 }
 
 
@@ -34,6 +36,10 @@ class CompetitionWindow(BaseModel):
     ends_at_label: Optional[str] = None
     duration_minutes: int
     seconds_remaining: Optional[int] = None
+    time_zone_label: str
+    scoring_mode: str = "teams"
+    organizers: list[str] = []
+    supporters: list[str] = []
 
 
 def current_window(now: Optional[datetime] = None) -> Optional[CompetitionWindow]:
@@ -45,11 +51,15 @@ def current_window(now: Optional[datetime] = None) -> Optional[CompetitionWindow
     return CompetitionWindow(
         name=run.name,
         status=run.status,
-        status_label=ROTULOS_DE_ESTADO.get(run.status, run.status),
-        starts_at_label=format_schedule_time(run.starts_at),
-        ends_at_label=format_schedule_time(run.ends_at),
+        status_label=str(ROTULOS_DE_ESTADO.get(run.status, run.status)),
+        starts_at_label=format_local_time(run.starts_at),
+        ends_at_label=format_local_time(run.ends_at),
         duration_minutes=_duration_minutes(run),
         seconds_remaining=_seconds_remaining(run, now or datetime.utcnow()),
+        time_zone_label=time_zone_name(),
+        scoring_mode=run.scoring_mode,
+        organizers=split_credits(run.organizers),
+        supporters=split_credits(run.supporters),
     )
 
 

@@ -6,7 +6,21 @@
     botao.addEventListener("click", () => {
       const aberto = menu.classList.toggle("hikari-menu-aberto");
       botao.setAttribute("aria-expanded", String(aberto));
-      botao.setAttribute("aria-label", aberto ? "Fechar o menu" : "Abrir o menu");
+      botao.setAttribute("aria-label", hikariTexto(aberto ? "menu_close" : "menu_open"));
     });
+  });
+})();
+
+// O menu da conta fecha ao clicar fora dele e com a tecla Esc.
+(function () {
+  const contas = document.querySelectorAll(".hikari-conta");
+  function fecharFora(evento) {
+    contas.forEach((conta) => {
+      if (!conta.contains(evento.target)) conta.open = false;
+    });
+  }
+  document.addEventListener("click", fecharFora);
+  document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape") contas.forEach((conta) => { conta.open = false; });
   });
 })();

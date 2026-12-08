@@ -3,10 +3,12 @@
 
 from datetime import datetime, timedelta, timezone
 
+from flask_babel import gettext, ngettext
+
 from CTFd.models import Submissions, db
 from CTFd.utils import get_config, set_config
 
-from .lesson_policy import challenges_stay_visible_after_end
+from .lesson_policy import POLITICAS, challenges_stay_visible_after_end
 from .models import CompetitionRun
 
 
@@ -52,11 +54,11 @@ def schedule_run(run: CompetitionRun, starts_at: datetime, now: datetime) -> Non
     """Schedule a draft execution while keeping registration available."""
     other = active_run()
     if other is not None and other.id != run.id:
-        raise ValueError("Já existe uma execução controlando esta instalação")
+        raise ValueError(gettext("A run already controls this installation"))
     if run.status != "draft":
-        raise ValueError("Apenas execuções em rascunho podem ser agendadas")
+        raise ValueError(gettext("Only draft runs can be scheduled"))
     if starts_at <= now:
-        raise ValueError("Escolha um horário futuro para o início")
+        raise ValueError(gettext("Choose a future time for the start"))
     _validate_scoring_mode(run)
     _refuse_without_license()
 
@@ -71,9 +73,9 @@ def start_run(run: CompetitionRun, now: datetime) -> None:
     """Start a draft or scheduled execution immediately."""
     other = active_run()
     if other is not None and other.id != run.id:
-        raise ValueError("Já existe uma execução ativa nesta instalação")
+        raise ValueError(gettext("There is already an active run on this installation"))
     if run.status not in {"draft", "scheduled"}:
-        raise ValueError("A execução não pode ser iniciada no estado atual")
+        raise ValueError(gettext("The run cannot be started in its current state"))
     _validate_scoring_mode(run)
     _refuse_without_license()
 
@@ -113,17 +115,17 @@ MINIMUM_REMAINING_MINUTES = 5
 def adjust_run(run: CompetitionRun, minutes: int, now: datetime) -> None:
     """Move the deadline of a running execution forward or backward."""
     if run.status != "running" or run.ends_at is None:
-        raise ValueError("Apenas uma execução em andamento pode ter o prazo ajustado")
+        raise ValueError(gettext("Only a running run can have its time limit adjusted"))
     if run.ends_at <= now:
-        raise ValueError("O prazo da execução já terminou. Inicie uma nova execução.")
+        raise ValueError(gettext("The run's time limit has already ended. Start a new run."))
     if minutes == 0 or abs(minutes) > 480 or minutes % 5:
-        raise ValueError("Informe de -480 a 480 minutos, em múltiplos de cinco")
+        raise ValueError(gettext("Enter -480 to 480 minutes, in multiples of five"))
 
     adjusted = run.ends_at + timedelta(minutes=minutes)
     if adjusted < now + timedelta(minutes=MINIMUM_REMAINING_MINUTES):
         raise ValueError(
-            f"O novo prazo precisa deixar ao menos {MINIMUM_REMAINING_MINUTES} minutos. "
-            "Para terminar agora, use Encerrar."
+            gettext("The new time limit must leave at least %(minimo)s minutes. To end now, use Finish.",
+                    minimo=MINIMUM_REMAINING_MINUTES)
         )
 
     run.ends_at = adjusted
@@ -139,13 +141,13 @@ def reschedule_start(run: CompetitionRun, minutes: int, now: datetime) -> None:
     with the start, so the operator answers one question instead of two.
     """
     if run.status != "scheduled" or run.starts_at is None:
-        raise ValueError("Apenas uma execução agendada pode ter o início movido")
+        raise ValueError(gettext("Only a scheduled run can have its start moved"))
     if minutes == 0 or abs(minutes) > 480 or minutes % 5:
-        raise ValueError("Informe de -480 a 480 minutos, em múltiplos de cinco")
+        raise ValueError(gettext("Enter -480 to 480 minutes, in multiples of five"))
 
     adjusted = run.starts_at + timedelta(minutes=minutes)
     if adjusted <= now:
-        raise ValueError("O novo início precisa ser futuro. Para começar agora, use Iniciar.")
+        raise ValueError(gettext("The new start must be in the future. To begin now, use Start now."))
 
     run.starts_at = adjusted
     run.ends_at = adjusted + timedelta(minutes=run.duration_minutes)
@@ -156,10 +158,10 @@ def reschedule_start(run: CompetitionRun, minutes: int, now: datetime) -> None:
 def pause_run(run: CompetitionRun, now: datetime) -> None:
     """Pause a run and preserve its remaining active time."""
     if run.status != "running" or run.ends_at is None:
-        raise ValueError("A execução não está em andamento")
+        raise ValueError(gettext("The run is not in progress"))
     remaining = int((run.ends_at - now).total_seconds())
     if remaining <= 0:
-        raise ValueError("O prazo da execução já terminou")
+        raise ValueError(gettext("The run's time limit has already ended"))
 
     run.paused_remaining_seconds = remaining
     run.status = "paused"
@@ -170,9 +172,9 @@ def pause_run(run: CompetitionRun, now: datetime) -> None:
 def resume_run(run: CompetitionRun, now: datetime) -> None:
     """Resume a paused execution using the active time saved on pause."""
     if run.status != "paused":
-        raise ValueError("A execução não está pausada")
+        raise ValueError(gettext("The run is not paused"))
     if run.paused_remaining_seconds is None or run.paused_remaining_seconds <= 0:
-        raise ValueError("A execução pausada não tem tempo restante válido")
+        raise ValueError(gettext("The paused run has no valid remaining time"))
 
     run.ends_at = now + timedelta(seconds=run.paused_remaining_seconds)
     run.paused_remaining_seconds = None
@@ -184,7 +186,7 @@ def resume_run(run: CompetitionRun, now: datetime) -> None:
 def finish_run(run: CompetitionRun, now: datetime) -> None:
     """End an execution and prevent further participant submissions."""
     if run.status not in ACTIVE_STATUSES:
-        raise ValueError("A execução já foi encerrada")
+        raise ValueError(gettext("The run has already finished"))
 
     run.ends_at = now
     run.paused_remaining_seconds = None
@@ -200,7 +202,7 @@ def change_team_size(run: CompetitionRun, limit: "int | None", now: datetime) ->
     não tiraria ninguém — só confundiria quem ainda tenta entrar.
     """
     if run.status not in {"draft", "scheduled"}:
-        raise ValueError("O limite de integrantes só pode ser alterado antes do início")
+        raise ValueError(gettext("The member limit can only be changed before the start"))
     run.team_size_limit = limit
     if run.status == "scheduled":
         _apply_team_size(run)
@@ -208,6 +210,32 @@ def change_team_size(run: CompetitionRun, limit: "int | None", now: datetime) ->
         return
     db.session.commit()
     close_for_draft(run, now)
+
+
+def change_lesson_policy(run: CompetitionRun, politica: str) -> None:
+    """Decide quando a solução comentada abre, antes do início.
+
+    Com a prova em andamento a regra já foi anunciada e entra nos dados da
+    pesquisa: trocá-la no meio mudaria o comportamento de quem joga.
+    """
+    if run.status not in {"draft", "scheduled"}:
+        raise ValueError(gettext("The solution policy can only be changed before the start"))
+    if politica not in POLITICAS:
+        raise ValueError(gettext("Unknown solution policy"))
+    run.lesson_policy = politica
+    db.session.commit()
+
+
+def change_credits(run: CompetitionRun, organizers: "str | None",
+                   supporters: "str | None") -> None:
+    """Registra quem realiza e quem apoia a edição, em qualquer fase.
+
+    Um apoio fechado na véspera ou durante a prova precisa aparecer no telão
+    sem esperar a próxima edição.
+    """
+    run.organizers = organizers
+    run.supporters = supporters
+    db.session.commit()
 
 
 def change_duration(run: CompetitionRun, total_minutes: int, now: datetime) -> None:
@@ -220,8 +248,8 @@ def change_duration(run: CompetitionRun, total_minutes: int, now: datetime) -> N
     """
     if run.status not in {"draft", "scheduled"}:
         raise ValueError(
-            "A duração só pode ser alterada antes do início. "
-            "Com a execução em andamento, use Ajustar prazo"
+            gettext("The duration can only be changed before the start. "
+                    "With the run in progress, use Adjust deadline")
         )
 
     run.duration_minutes = total_minutes
@@ -249,14 +277,15 @@ def revert_to_draft(run: CompetitionRun, now: datetime) -> None:
     """
     if run.status not in ACTIVE_STATUSES:
         raise ValueError(
-            "Apenas uma execução agendada, em andamento ou pausada pode voltar a rascunho"
+            gettext("Only a scheduled, running or paused run can return to draft")
         )
 
     scored = _submissions_since(run.starts_at)
     if scored:
         raise ValueError(
-            f"Esta execução já registrou {scored} submissão(ões). "
-            "Use Encerrar para preservar o resultado."
+            ngettext("This run already recorded %(num)s submission. Use Finish to keep the result.",
+                     "This run already recorded %(num)s submissions. Use Finish to keep the result.",
+                     scored)
         )
 
     run.status = "draft"
@@ -279,7 +308,7 @@ def _submissions_since(moment: datetime | None) -> int:
 def cancel_run(run: CompetitionRun, now: datetime) -> None:
     """Cancel a scheduled execution while keeping play surfaces closed."""
     if run.status != "scheduled":
-        raise ValueError("Apenas uma execução agendada pode ser cancelada")
+        raise ValueError(gettext("Only a scheduled run can be cancelled"))
 
     run.status = "cancelled"
     close_for_draft(run, now)
@@ -302,7 +331,7 @@ def _instante_em_utc(momento: datetime) -> int:
 def _apply_schedule(run: CompetitionRun, paused: bool) -> None:
     """Synchronize the active run with CTFd's global schedule settings."""
     if run.starts_at is None or run.ends_at is None:
-        raise ValueError("A execução precisa ter início e término definidos")
+        raise ValueError(gettext("The run needs a defined start and end"))
     set_config("ctf_name", run.name)
     set_config("user_mode", run.scoring_mode)
     set_config("start", _instante_em_utc(run.starts_at))
@@ -342,9 +371,9 @@ def _refuse_without_license() -> None:
     situacao = current_standing()
     if refuses_new_competition(situacao):
         raise ValueError(
-            f"A licença desta instalação venceu em {situacao.valid_until}. "
-            f"Procure {situacao.holder} para renovar antes de abrir uma "
-            f"competição nova.")
+            gettext("The license of this installation expired on %(data)s. Contact %(titular)s to "
+                    "renew it before opening a new competition.",
+                    data=situacao.valid_until, titular=situacao.holder))
 
 
 def _validate_scoring_mode(run: CompetitionRun) -> None:
@@ -354,8 +383,8 @@ def _validate_scoring_mode(run: CompetitionRun) -> None:
         return
     if Submissions.query.count() > 0:
         raise ValueError(
-            "A modalidade não pode mudar nesta instalação porque já há submissões. "
-            "Use uma instalação isolada para a nova execução."
+            gettext("The format cannot change on this installation because there are already "
+                    "submissions. Use an isolated installation for the new run.")
         )
 
 

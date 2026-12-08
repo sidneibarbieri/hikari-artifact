@@ -12,7 +12,7 @@ from typing import Any, Dict, List, Optional, Type
 
 from pydantic import BaseModel, Field
 
-VERSAO_DO_ESQUEMA = "1.0.0"
+VERSAO_DO_ESQUEMA = "1.2.0"
 
 
 class Registro(BaseModel):
@@ -39,6 +39,13 @@ class Edicao(Registro):
     fim: datetime = Field(..., description="Fim da prova, em UTC.")
     duracao_minutos: int = Field(..., description="Duração programada da prova.")
     limite_por_equipe: Optional[int] = Field(None, description="Máximo de pessoas por equipe; vazio quando não há limite.")
+    aulas: str = Field(..., description="Quando a solução comentada abria: 'never', 'after_end' (só depois da prova) ou "
+                       "'during' (durante a prova, ao custo dos pontos do desafio). Com 'during', um acerto pode ter "
+                       "vindo de resposta repassada por quem abriu a aula; veja aulas_abertas.")
+    consentimento: str = Field(..., description="Onde o termo de pesquisa foi colhido: 'platform' (a plataforma pediu o "
+                               "aceite, e só entra quem aceitou) ou 'external' (a organização colheu fora dela).")
+    versao_do_termo: Optional[str] = Field(None, description="Versão do termo aceito na plataforma; vazio com 'external'.")
+    sem_aceite: int = Field(..., description="Competidores deixados fora do pacote por não terem aceitado o termo em vigor.")
     cenario: Cenario = Field(..., description="O cenário jogado; veja a seção cenario.")
     plataforma: Plataforma = Field(..., description="A plataforma que conduziu a prova; veja a seção plataforma.")
     exportado_em: datetime = Field(..., description="Momento da exportação, em UTC.")
@@ -97,6 +104,13 @@ class DicaComprada(Momento):
     custo: int = Field(..., description="Pontos descontados.")
 
 
+class AulaAberta(Momento):
+    pessoa: str = Field(..., description="Quem abriu a solução comentada.")
+    equipe: Optional[str] = Field(None, description="Equipe de quem abriu; no modo teams, a equipe inteira perde os pontos do desafio.")
+    desafio_id: int = Field(..., description="Desafio cuja solução foi aberta.")
+    ja_resolvido: bool = Field(..., description="A conta já tinha resolvido o desafio: a aula foi revisão e nenhum ponto se perdeu.")
+
+
 class OndaLiberada(Momento):
     desafio_id: int = Field(..., description="Desafio cuja evidência entrou no SIEM.")
     equipe: Optional[str] = Field(None, description="Equipe cujo acerto liberou a onda; vazio nas ondas da largada.")
@@ -115,11 +129,13 @@ class Evento(Momento):
 class Resposta(Momento):
     pessoa: str = Field(..., description="Quem respondeu o questionário.")
     equipe: Optional[str] = Field(None, description="Equipe de quem respondeu.")
-    respostas: Dict[str, Any] = Field(..., description="Respostas do questionário, com os nomes de campo do formulário.")
+    respostas: Dict[str, Any] = Field(..., description="Respostas do questionário, com os nomes de campo do formulário; "
+                                       "language diz o idioma em que foi respondido e falta nas respostas anteriores à 1.4.0, todas em português.")
 
 
 class Classificacao(Registro):
-    posicao: int = Field(..., description="Posição no placar oficial ao fim da prova.")
+    posicao: int = Field(..., description="Posição no placar oficial ao fim da prova. Contas fora do pacote não têm linha, "
+                         "e a posição das demais continua a do placar.")
     conta: str = Field(..., description="Equipe (modo teams) ou pessoa (modo users) que pontuou.")
     pontos: int = Field(..., description="Pontuação final, já descontadas as dicas.")
 
@@ -132,6 +148,7 @@ TABELAS: Dict[str, Type[Registro]] = {
     "submissoes": Submissao,
     "acertos": Acerto,
     "dicas_compradas": DicaComprada,
+    "aulas_abertas": AulaAberta,
     "ondas": OndaLiberada,
     "eventos": Evento,
     "questionario": Resposta,

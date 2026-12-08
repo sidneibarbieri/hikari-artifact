@@ -19,10 +19,14 @@ echo "PASS: home page 200"
 
 grep -q "Siga a evidência" "$page" \
   || { echo "FAIL: home page missing impact line"; exit 1; }
-grep -q 'class="hikari-wordmark">Hikari</h1>' "$page" \
+grep -q 'class="hikari-wordmark">Hikari</span>' "$page" \
   || { echo "FAIL: home page missing Hikari wordmark"; exit 1; }
-grep -q "Caça a ameaças gamificada para equipes de defesa." "$page" \
-  || { echo "FAIL: home page missing operational strapline"; exit 1; }
+grep -q 'class="hikari-capa-titulo">Threat hunting gamificado, individual ou em equipe.</h1>' "$page" \
+  || { echo "FAIL: home page title is not the operational promise"; exit 1; }
+grep -q "telemetria-aurora-cdn.net" "$page" \
+  || { echo "FAIL: home page missing the demo hunt panel"; exit 1; }
+grep -q 'href="/hikari/feedback"' "$page" \
+  && { echo "FAIL: visitor menu still shows member-only items"; exit 1; }
 grep -q "Placar ao vivo" "$page" \
   || { echo "FAIL: home page missing live scoreboard action"; exit 1; }
 grep -q "hikari-support-item" "$page" \
@@ -45,6 +49,26 @@ fi
 grep -q 'class="hikari-footer"' "$page" \
   || { echo "FAIL: Hikari footer block not present"; exit 1; }
 echo "PASS: footer replaced with Hikari attribution"
+
+# Rodapé institucional: aviso de privacidade e versão em toda tela.
+grep -q 'href="/privacidade"' "$page" \
+  || { echo "FAIL: footer missing the privacy notice link"; exit 1; }
+grep -Eq '(Versão|Version) [0-9]+\.[0-9]+\.[0-9]+' "$page" \
+  || { echo "FAIL: footer missing the running version"; exit 1; }
+privacy=$(mktemp)
+code=$(curl -sSL -o "$privacy" -w '%{http_code}' "$CTFD_URL/privacidade")
+[[ "$code" == "200" ]] || { echo "FAIL: privacy notice returned $code"; exit 1; }
+grep -q 'LGPD, art. 18' "$privacy" \
+  || { echo "FAIL: privacy notice missing data-subject rights"; exit 1; }
+rm -f "$privacy"
+echo "PASS: footer links the privacy notice and states the version"
+
+# Um link colado num mensageiro mostra a marca, não uma caixa vazia.
+grep -q 'property="og:image" content="[^"]*hikari-social.png"' "$page" \
+  || { echo "FAIL: home page missing the social card"; exit 1; }
+code=$(curl -sS -o /dev/null -w '%{http_code}' "$CTFD_URL/themes/hikari-theme/static/img/hikari-social.png")
+[[ "$code" == "200" ]] || { echo "FAIL: social card image returned $code"; exit 1; }
+echo "PASS: social card declared and served"
 
 grep -q '/plugins/hikari_plugin/assets/theme.css' "$page" \
   || { echo "FAIL: theme.css not linked from rendered HTML"; exit 1; }

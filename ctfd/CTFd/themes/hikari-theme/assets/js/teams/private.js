@@ -1,5 +1,6 @@
 import Alpine from "alpinejs";
 import CTFd from "../index";
+import { percentual } from "../utils/math";
 import { Modal } from "bootstrap";
 import { serializeJSON } from "@ctfdio/ctfd-js/forms";
 import { copyToClipboard } from "../utils/clipboard";
@@ -146,18 +147,18 @@ Alpine.data("TeamGraphs", () => ({
   awardCount: 0,
 
   getSolvePercentage() {
-    return ((this.solveCount / (this.solveCount + this.failCount)) * 100).toFixed(2);
+    return percentual(this.solveCount, this.solveCount + this.failCount);
   },
 
   getFailPercentage() {
-    return ((this.failCount / (this.solveCount + this.failCount)) * 100).toFixed(2);
+    return percentual(this.failCount, this.solveCount + this.failCount);
   },
 
   getCategoryBreakdown() {
     const categories = [];
     const breakdown = {};
 
-    this.solves.data.map(solve => {
+    (this.solves?.data ?? []).forEach(solve => {
       categories.push(solve.challenge.category);
     });
 

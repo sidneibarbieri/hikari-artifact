@@ -38,6 +38,7 @@ register() {
   rm -f "$page"
   code=$(curl -sS -c "$jar" -b "$jar" -o /dev/null -w '%{http_code}' \
     -X POST "$CTFD_URL/register" \
+    --data-urlencode "hikari_termo_de_pesquisa=aceito" \
     --data-urlencode "name=$name" \
     --data-urlencode "email=$email" \
     --data-urlencode "password=$password" \

@@ -9,6 +9,7 @@ testada, e o template só desenha.
 
 from typing import List, Optional
 
+from flask_babel import gettext, ngettext
 from pydantic import BaseModel
 
 from .destaques import Destaque, EntradasDosDestaques, destaques_da_competicao
@@ -27,13 +28,6 @@ class Anuncio(BaseModel):
     mostra_classificacao: bool
 
 
-RESULTADO_FINAL = Anuncio(rotulo="Resultado final", final=True, mostra_classificacao=True)
-CLASSIFICACAO_PARCIAL = Anuncio(rotulo="Classificação parcial", final=False,
-                                mostra_classificacao=True)
-ANTES_DO_INICIO = Anuncio(rotulo="A competição ainda não começou", final=False,
-                          mostra_classificacao=False)
-
-
 class Podio(BaseModel):
     anuncio: Anuncio
     degraus: List[LiveStanding]
@@ -44,10 +38,11 @@ class Podio(BaseModel):
 def anuncio_para(situacao: Optional[str]) -> Anuncio:
     """Antes do encerramento não há resultado, e a tela não pode dizer que há."""
     if situacao == "finished":
-        return RESULTADO_FINAL
+        return Anuncio(rotulo=gettext("Final result"), final=True, mostra_classificacao=True)
     if situacao in SITUACOES_EM_DISPUTA:
-        return CLASSIFICACAO_PARCIAL
-    return ANTES_DO_INICIO
+        return Anuncio(rotulo=gettext("Partial ranking"), final=False, mostra_classificacao=True)
+    return Anuncio(rotulo=gettext("The competition has not started yet"), final=False,
+                   mostra_classificacao=False)
 
 
 def desfecho_entre(degraus: List[LiveStanding], final: bool) -> Optional[str]:
@@ -61,13 +56,20 @@ def desfecho_entre(degraus: List[LiveStanding], final: bool) -> Optional[str]:
         return None
     primeiro, segundo = degraus[0], degraus[1]
     vantagem = primeiro.score - segundo.score
+    nomes = {"primeiro": primeiro.name, "segundo": segundo.name}
+    if vantagem > 0 and final:
+        return ngettext("%(primeiro)s won by %(pontos)s point over %(segundo)s.",
+                        "%(primeiro)s won by %(pontos)s points over %(segundo)s.",
+                        vantagem, pontos=milhar(vantagem), **nomes)
     if vantagem > 0:
-        verbo = "venceu" if final else "lidera"
-        return (f"{primeiro.name} {verbo} com {milhar(vantagem)} pontos de vantagem "
-                f"sobre {segundo.name}.")
-    verbo = "empataram" if final else "empatam"
-    return (f"{primeiro.name} e {segundo.name} {verbo} em {milhar(primeiro.score)} pontos; "
-            f"{primeiro.name} fica à frente por ter chegado primeiro a essa pontuação.")
+        return ngettext("%(primeiro)s leads by %(pontos)s point over %(segundo)s.",
+                        "%(primeiro)s leads by %(pontos)s points over %(segundo)s.",
+                        vantagem, pontos=milhar(vantagem), **nomes)
+    if final:
+        return gettext("%(primeiro)s and %(segundo)s tied at %(pontos)s points; %(primeiro)s ranks "
+                       "ahead for reaching that score first.", pontos=milhar(primeiro.score), **nomes)
+    return gettext("%(primeiro)s and %(segundo)s are tied at %(pontos)s points; %(primeiro)s ranks "
+                   "ahead for reaching that score first.", pontos=milhar(primeiro.score), **nomes)
 
 
 def montar_podio(board: LiveBoard, situacao: Optional[str],
@@ -76,7 +78,7 @@ def montar_podio(board: LiveBoard, situacao: Optional[str],
     anuncio = anuncio_para(situacao)
     if not anuncio.mostra_classificacao:
         return Podio(anuncio=anuncio, degraus=[])
-    pontuaram = [equipe for equipe in board.team_standings if equipe.score > 0]
+    pontuaram = [equipe for equipe in board.team_standings if equipe.em_disputa]
     degraus = pontuaram[:LUGARES_NO_PODIO]
     return Podio(anuncio=anuncio, degraus=degraus,
                  desfecho=desfecho_entre(degraus, anuncio.final),

@@ -1,23 +1,25 @@
+{% from "components/icone.html" import icone with context %}
 <div :class="getStyles()" role="document" x-data="Challenge" x-init="id = {{ challenge.id }}; max_attempts = {{ max_attempts }}; attempts = {{ attempts }}; showSolves();">
   <div class="modal-content">
   <div class="jchallenge">
       <div class="jchall-box1">
         <header class="jchallenge-header">
           <div>
-            <p class="jchallenge-kicker">Investigação atual</p>
+            <p class="jchallenge-kicker">{% trans %}Current investigation{% endtrans %}</p>
             <p class="jchall-title">{{ challenge.name }}</p>
           </div>
           <div class="jchallenge-meta">
-            <span>{{ challenge.value }} pontos</span>
+            <span>{% trans valor=challenge.value %}{{ valor }} points{% endtrans %}</span>
           </div>
+          <button type="button" class="jchallenge-fechar" data-bs-dismiss="modal" aria-label="{{ _('Close') }}" title="{{ _('Close') }}">&times;</button>
         </header>
 
-        <nav class="jchallenge-actions" aria-label="Ações de investigação">
+        <nav class="jchallenge-actions" aria-label="{{ _('Investigation actions') }}">
           <a class="jchallenge-button jchallenge-button-primary" href="/hikari/siem" target="_blank" rel="noopener">
-            Abrir SIEM
+            {% trans %}Open SIEM{% endtrans %}
           </a>
           <a class="jchallenge-button" href="/hikari/live" target="_blank" rel="noopener">
-            Placar ao vivo
+            {% trans %}Live scoreboard{% endtrans %}
           </a>
         </nav>
 
@@ -25,8 +27,9 @@
           <div class="jchallenge-tags text-left">
             {% if tags %}
               {% block tags %}
+                {% set niveis = nomes_dos_niveis() %}
                 {% for tag in tags %}
-                  <span class="jchallenge-tag">{{ tag }}</span>
+                  <span class="jchallenge-tag">{{ niveis.get(tag, tag) }}</span>
                 {% endfor %}
               {% endblock %}
             {% else %}
@@ -44,7 +47,7 @@
               <br>
               {% if challenge.connection_info %}
                 <div>
-                  <h4>Informações de conexão</h4>
+                  <h4>{% trans %}Connection info{% endtrans %}</h4>
                   <span class="challenge-connection-info">
                     {% block connection_info %}
                       {% set conn = challenge.connection_info %}
@@ -80,7 +83,7 @@
                       href="{{ file }}"
                       title="{{ filename }}"
                   >
-                    <i class="fas fa-download"></i>
+                    {{ icone('baixar') }}
                     <small>
                       {{ filename }}
                     </small>
@@ -93,10 +96,10 @@
       </div>
 
       <div class="jchall-box2">
-        <section class="jchallenge-submit-panel" aria-label="Enviar flag">
-          <h3>Enviar resposta</h3>
-          <p>Use o SIEM para investigar os eventos e envie a flag quando tiver evidência suficiente.</p>
-          <p class="jchall-format">Formato: <code>flag{resposta}</code>. Escreva sua resposta entre as chaves. Maiúsculas e minúsculas não importam.</p>
+        <section class="jchallenge-submit-panel" aria-label="{{ _('Submit flag') }}">
+          <h3>{% trans %}Submit your answer{% endtrans %}</h3>
+          <p>{% trans %}Use the SIEM to investigate the events and submit the flag once you have enough evidence.{% endtrans %}</p>
+          <p class="jchall-format">{% trans %}Format: <code>flag{answer}</code>. Write your answer between the braces. Upper and lower case do not matter.{% endtrans %}</p>
           <div class="jchall-input-form">
             {% block input %}
               <input
@@ -107,7 +110,7 @@
                   id="challenge-input" class="jchallenge-input"
                   type="text" name="submission"
                   @keyup.enter="submitChallenge()"
-                  placeholder="flag{sua resposta}" x-model="submission"
+                  placeholder="{{ _('flag{your answer}') }}" x-model="submission"
               >
             {% endblock %}
             {% block submit %}
@@ -116,7 +119,7 @@
                   class="jchallenge-submit" type="submit"
                   @click.debounce.500ms="submitChallenge()"
               >
-                Enviar
+                {% trans %}Submit{% endtrans %}
               </button>
             {% endblock %}
           </div>
@@ -151,17 +154,17 @@
                           {% trans %}Share{% endtrans %}
                         </button>
                         <div class="btn-group mt-3" role="group" x-show="share_url">
-                          <button type="button" class="btn btn-sm btn-outline-secondary" @click="copyShareUrl()" data-bs-toggle="tooltip" data-bs-title="Copied!">
-                            <i class="fa-solid fa-copy"></i>
+                          <button type="button" class="btn btn-sm btn-outline-secondary" @click="copyShareUrl()" data-bs-toggle="tooltip" data-bs-title="{{ _('Copied!') }}">
+                            {% trans %}Copy link{% endtrans %}
                           </button>
                           <a :href="'https://twitter.com/intent/tweet?url=' + encodeURIComponent(share_url)" role="button" class="btn btn-sm btn-outline-secondary" target="_blank">
-                            <i class="fa-brands fa-twitter"></i>
+                            X
                           </a>
                           <a :href="'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(share_url)" role="button" class="btn btn-sm btn-outline-secondary" target="_blank">
-                            <i class="fa-brands fa-facebook-f"></i>
+                            Facebook
                           </a>
                           <a :href="'http://www.linkedin.com/shareArticle?url=' + encodeURIComponent(share_url)" role="button" class="btn btn-sm btn-outline-secondary" target="_blank">
-                            <i class="fa-brands fa-linkedin-in"></i>
+                            LinkedIn
                           </a>
                         </div>
                       </div>
@@ -181,13 +184,13 @@
         <div class="jsub-box-2">
           <details class="jchallenge-solves" id="solves">
             <summary>
-              <span>Quem já resolveu</span>
+              <span>{% trans %}Who has solved it{% endtrans %}</span>
               <span x-text="solves.length"></span>
             </summary>
             <div class="jtable-header">
               <ul>
-                <li>Nome</li>
-                <li>Data</li>
+                <li>{% trans %}Name{% endtrans %}</li>
+                <li>{% trans %}Date{% endtrans %}</li>
               </ul>
             </div>
             <template x-for="solve in solves">
@@ -200,28 +203,26 @@
 
 
           {% if hints %}
-          <div class="jchallenge-hints"> 
-            <div class="col-12 mb-3">
+          <div class="jchallenge-hints">
               {% for hint in hints | sort(attribute="cost") %}
                 <div class="jchallenge-hint" x-data="Hint" x-init="id = {{ hint.id }}">
                   {% if hint.content %}
                   <details>
-                    <summary>Ver dica{% if hint.title %}: {{ hint.title }}{% endif %}</summary>
+                    <summary>{% if hint.title %}{% trans titulo=hint.title %}View hint: {{ titulo }}{% endtrans %}{% else %}{% trans %}View hint{% endtrans %}{% endif %}</summary>
                     <div>{{ hint.html | safe }}</div>
                   </details>
                   {% else %}
                   <details @toggle="showHint(event)">
                     {% if hint.title %}
-                    <summary>{{ hint.title }} (custo: {{ hint.cost }} ponto{{ hint.cost|pluralize }})</summary>
+                    <summary data-custo="{{ hint.cost }}">{% trans titulo=hint.title, count=hint.cost %}{{ titulo }} (cost: {{ count }} point){% pluralize %}{{ titulo }} (cost: {{ count }} points){% endtrans %}</summary>
                     {% else %}
-                    <summary>Desbloquear dica por {{ hint.cost }} ponto{{ hint.cost|pluralize }}</summary>
+                    <summary data-custo="{{ hint.cost }}">{% trans count=hint.cost %}Unlock hint for {{ count }} point{% pluralize %}Unlock hint for {{ count }} points{% endtrans %}</summary>
                     {% endif %}
                     <div x-html="html"></div>
                   </details>
                   {% endif %}
                 </div>
               {% endfor %}
-              </div>
           </div>
 
           {% endif %}
@@ -234,31 +235,31 @@
             <template x-if="!opened">
               <div class="jlesson-offer">
                 <div>
-                  <strong>Solução comentada</strong>
-                  <span x-show="costsScore">A resposta, o raciocínio que chega até
-                    ela e o que o caso ensina. Ao abrir, este desafio deixa de
-                    pontuar para a sua equipe.</span>
-                  <span x-show="!costsScore">Você já resolveu este desafio. Ler a
-                    solução não custa nada.</span>
+                  <strong>{% trans %}Commented solution{% endtrans %}</strong>
+                  <span x-show="costsScore">{% trans trimmed %}The answer, the reasoning that leads
+                    to it and what the case teaches. Once you open it, this
+                    challenge stops scoring for your team.{% endtrans %}</span>
+                  <span x-show="!costsScore">{% trans trimmed %}You have already solved this
+                    challenge. Reading the solution costs nothing.{% endtrans %}</span>
                 </div>
                 <button type="button" class="jlesson-button" @click="open()"
-                        x-text="costsScore ? 'Encerrar e ver a solução' : 'Ver a solução'">
+                        x-text="costsScore ? HIKARI_TEXTOS.lesson_close_and_view : HIKARI_TEXTOS.lesson_view">
                 </button>
               </div>
             </template>
             <template x-if="opened">
               <div class="jlesson-content">
                 <div class="jlesson-part">
-                  <h4>A resposta</h4>
+                  <h4>{% trans %}The answer{% endtrans %}</h4>
                   <p x-text="content.answer"></p>
                 </div>
                 <div class="jlesson-part">
-                  <h4>O raciocínio</h4>
+                  <h4>{% trans %}The reasoning{% endtrans %}</h4>
                   <p class="jlesson-text"><template x-for="(parte, indice) in content.how_to_solve.split('`')" :key="indice"><span :class="indice % 2 ? 'jlesson-code' : ''" x-text="parte"></span></template></p>
                 </div>
                 <template x-if="content.worth_knowing">
                   <div class="jlesson-part">
-                    <h4>O que o caso ensina</h4>
+                    <h4>{% trans %}What the case teaches{% endtrans %}</h4>
                     <p class="jlesson-text"><template x-for="(parte, indice) in content.worth_knowing.split('`')" :key="indice"><span :class="indice % 2 ? 'jlesson-code' : ''" x-text="parte"></span></template></p>
                   </div>
                 </template>

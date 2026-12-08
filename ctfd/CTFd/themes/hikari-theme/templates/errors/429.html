@@ -2,13 +2,17 @@
 {% from "components/pagina-de-aviso.html" import pagina_de_aviso %}
 
 {% block content %}
-{% call pagina_de_aviso("Aguarde um instante", "Muitas tentativas seguidas") %}
+{% call pagina_de_aviso(_('One moment, please'), _('Too many attempts in a row')) %}
   <p class="hikari-aviso-texto">
-    A plataforma recebeu pedidos demais deste mesmo endereço de rede em poucos segundos.
-    <strong>Aguarde alguns segundos e tente de novo.</strong> Nada foi perdido, e sua conta não foi bloqueada.
+    {% trans trimmed %}
+    The platform received too many requests from this network address in a few seconds.
+    <strong>Wait a few seconds and try again.</strong> Nothing was lost, and your account was not blocked.
+    {% endtrans %}
   </p>
   <p class="hikari-aviso-texto hikari-aviso-texto--secundario">
-    Se sua equipe está toda na mesma rede, é comum que isso aconteça quando várias pessoas entram ao mesmo tempo.
+    {% trans trimmed %}
+    If your whole team is on the same network, this often happens when several people log in at the same time.
+    {% endtrans %}
   </p>
 {% endcall %}
 {% endblock %}

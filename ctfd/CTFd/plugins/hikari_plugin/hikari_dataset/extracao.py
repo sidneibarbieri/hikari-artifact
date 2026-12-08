@@ -17,8 +17,9 @@ from ..hikari_challenge_library.dto import DIFICULDADES
 from ..hikari_challenge_library.models import ChallengeLibraryEntry
 from ..hikari_competitions.models import CompetitionRun
 from ..hikari_feedback.models import FeedbackResponse
+from ..hikari_lessons.models import LessonUnlock
 from ..hikari_models import DesafioHikariModelo
-from .esquema import (Acerto, Classificacao, Competidor, Desafio, DicaComprada, Equipe, Evento,
+from .esquema import (Acerto, AulaAberta, Classificacao, Competidor, Desafio, DicaComprada, Equipe, Evento,
                       OndaLiberada, Resposta, Submissao)
 from .pseudonimos import Conta, Pseudonimos
 
@@ -133,6 +134,17 @@ def dicas_compradas(janela: Janela, pseudonimos: Pseudonimos) -> Iterator[DicaCo
                            desafio_id=dica.challenge_id, custo=dica.cost or 0)
 
 
+def aulas_abertas(janela: Janela, pseudonimos: Pseudonimos, contas: List[Conta]) -> Iterator[AulaAberta]:
+    equipe_de = {conta.conta_id: conta.equipe_id for conta in contas}
+    for abertura in _na_janela(LessonUnlock, LessonUnlock.opened_at, janela):
+        quem = abertura.opened_by_user_id
+        if not pseudonimos.participa(quem):
+            continue
+        yield AulaAberta(em=em_utc(abertura.opened_at), segundos_de_prova=janela.segundos(abertura.opened_at),
+                         pessoa=pseudonimos.da_pessoa(quem), equipe=pseudonimos.da_equipe(equipe_de.get(quem)),
+                         desafio_id=abertura.challenge_id, ja_resolvido=abertura.already_solved)
+
+
 def ondas(janela: Janela, pseudonimos: Pseudonimos) -> Iterator[OndaLiberada]:
     from CTFd.plugins.hikari_challenge.hikari_waves.models import WaveRelease
 
@@ -167,4 +179,7 @@ def questionario(chave: str, janela: Janela, pseudonimos: Pseudonimos) -> Iterat
 def classificacao(modo: str, pseudonimos: Pseudonimos) -> Iterator[Classificacao]:
     rotulo = pseudonimos.da_equipe if modo == "teams" else pseudonimos.da_pessoa
     for posicao, linha in enumerate(get_standings(), start=1):
-        yield Classificacao(posicao=posicao, conta=rotulo(linha.account_id), pontos=int(linha.score))
+        conta = rotulo(linha.account_id)
+        if conta is None:
+            continue
+        yield Classificacao(posicao=posicao, conta=conta, pontos=int(linha.score))

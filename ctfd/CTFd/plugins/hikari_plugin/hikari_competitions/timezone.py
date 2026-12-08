@@ -2,7 +2,11 @@
 """Operator-facing time conversion for competition schedules."""
 
 from datetime import datetime, timezone
+from typing import Optional
 from zoneinfo import ZoneInfo
+
+from babel.dates import format_date, format_datetime, get_timezone_name
+from flask_babel import get_locale
 
 from CTFd.plugins.hikari_plugin.settings import settings
 
@@ -26,3 +30,22 @@ def format_schedule_time(value: datetime | None) -> str:
         return "-"
     utc_time = value.replace(tzinfo=timezone.utc)
     return utc_time.astimezone(operator_time_zone()).strftime("%d/%m/%Y %H:%M")
+
+
+def format_local_time(value: Optional[datetime]) -> Optional[str]:
+    """Data e hora da instalação, no formato do idioma de quem lê."""
+    if value is None:
+        return None
+    local_time = value.replace(tzinfo=timezone.utc).astimezone(operator_time_zone())
+    return format_datetime(local_time, format="short", locale=get_locale())
+
+
+def format_local_date(value: datetime) -> str:
+    """A data por extenso, no fuso da instalação e no idioma de quem lê."""
+    local_time = value.replace(tzinfo=timezone.utc).astimezone(operator_time_zone())
+    return format_date(local_time.date(), format="long", locale=get_locale())
+
+
+def time_zone_name() -> str:
+    """O nome do fuso da instalação, no idioma de quem lê."""
+    return get_timezone_name(operator_time_zone(), width="long", locale=get_locale())

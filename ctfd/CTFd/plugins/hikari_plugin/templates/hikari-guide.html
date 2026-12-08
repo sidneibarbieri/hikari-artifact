@@ -3,221 +3,253 @@
 {% block content %}
 <main class="container hikari-guide">
   <header class="hikari-section-heading">
-    <p class="hikari-eyebrow">Orientação ao competidor</p>
-    <h1>Como participar</h1>
-    <p>Leia estas instruções antes do início. Elas valem para toda a competição.</p>
+    <p class="hikari-eyebrow">{% trans %}Competitor briefing{% endtrans %}</p>
+    <h1>{% trans %}How to take part{% endtrans %}</h1>
+    <p>{% trans %}Read these instructions before the start. They apply to the whole competition.{% endtrans %}</p>
   </header>
 
   <ol class="hikari-guide-steps">
-    <li><strong>Crie sua conta.</strong> Use <em>Cadastro</em> no menu do alto. Você escolhe um nome de usuário e informa um e-mail, ou entra com sua conta Google.</li>
-    <li><strong>Entre em uma equipe.</strong> Quem pontua é sempre uma equipe — e a equipe pode ser só você. Quem cria a equipe é o capitão dela; quem chega depois entra pelo convite do capitão ou pede entrada e aguarda a aprovação.</li>
-    <li><strong>Aguarde o início.</strong> Até a hora marcada dá para se cadastrar e montar a equipe, mas os desafios e o SIEM ainda não abrem. O horário de início e de término fica no alto da página inicial.</li>
-    <li><strong>Investigue no SIEM.</strong> Abra o desafio, procure a evidência nos eventos do SIEM e envie a flag que a investigação revelar.</li>
-    <li><strong>Acompanhe a competição.</strong> Consulte o placar ao vivo para ver a classificação e os últimos acertos. A organização pode pausar, estender ou encurtar o prazo.</li>
-    <li><strong>Registre sua experiência.</strong> Ao terminar, responda ao questionário de feedback. As respostas complementam os dados técnicos da competição.</li>
+    <li>{% trans trimmed %}<strong>Create your account.</strong> Use <em>Register</em> in the top menu. You choose a username and give an email address, or sign in with your Google account.{% endtrans %}</li>
+    <li>{% trans trimmed %}<strong>Join a team.</strong> Points always go to a team — and the team can be just you. Whoever creates the team is its captain; whoever arrives later joins through the captain's invitation or asks to join and waits for approval.{% endtrans %}</li>
+    <li>{% trans trimmed %}<strong>Wait for the start.</strong> Until the set time you can register and build the team, but the challenges and the SIEM stay closed. The start and end times are at the top of the home page.{% endtrans %}</li>
+    <li>{% trans trimmed %}<strong>Investigate in the SIEM.</strong> Open the challenge, look for the evidence in the SIEM events and submit the flag the investigation reveals.{% endtrans %}</li>
+    <li>{% trans trimmed %}<strong>Follow the competition.</strong> Check the live scoreboard for the ranking and the latest solves. The organizers may pause, extend or shorten the time limit.{% endtrans %}</li>
+    <li>{% trans trimmed %}<strong>Record your experience.</strong> When you finish, answer the feedback questionnaire. The answers complement the technical data of the competition.{% endtrans %}</li>
   </ol>
 
   <section class="hikari-guide-rules" aria-labelledby="guide-team-title">
-    <h2 id="guide-team-title">Conta, equipe e capitão</h2>
+    <h2 id="guide-team-title">{% trans %}Account, team and captain{% endtrans %}</h2>
     <p>
-      <strong>Sem equipe você não vê os desafios.</strong> A conta sozinha
-      serve para entrar na plataforma; quem pontua é a equipe.
-      <strong>Competir sozinho é permitido</strong>: basta criar uma equipe só
-      sua. Se você abrir <em>Desafios</em> sem estar em uma equipe, a plataforma
-      leva você para a tela <strong>Equipe</strong>, que é onde isso se resolve.
-      Faça isso antes do início, não na hora da largada.
+      {% trans trimmed %}
+      <strong>Without a team you cannot see the challenges.</strong> The account
+      alone lets you into the platform; points go to the team.
+      <strong>Competing alone is allowed</strong>: just create a team of your
+      own. If you open <em>Challenges</em> without being on a team, the platform
+      takes you to the <strong>Team</strong> screen, which is where this gets sorted out.
+      Do it before the start, not at the starting line.
+      {% endtrans %}
     </p>
     {% if Configs.team_size %}
     <p>
-      <strong>Cada equipe tem no máximo {{ Configs.team_size }} integrantes</strong>,
-      contando o capitão. Com a equipe completa, novos pedidos e convites são recusados.
+      {% trans trimmed tamanho=Configs.team_size %}
+      <strong>Each team has at most {{ tamanho }} members</strong>,
+      counting the captain. Once the team is full, new requests and invitations are refused.
+      {% endtrans %}
     </p>
     {% endif %}
-    <h3>Se você vai criar a equipe</h3>
+    <h3>{% trans %}If you will create the team{% endtrans %}</h3>
     <ul>
-      <li>Abra <strong>Equipe</strong> no menu, no canto direito, e clique em <strong>Criar equipe, inclusive individual</strong>.</li>
-      <li><strong>Quem cria a equipe é o capitão.</strong> Não há outro passo: o papel é de quem clicou.</li>
-      <li><strong>Vai competir sozinho? Então acabou aqui.</strong> Uma equipe com você dentro já é uma equipe, e você já pode jogar.</li>
-      <li>Avise o nome exato da equipe aos seus colegas. É por esse nome que eles vão encontrá-la.</li>
-      <li>Existem dois caminhos para os demais entrarem, e <strong>os dois dependem de você</strong>: aprovar os pedidos que chegarem, ou enviar o link de convite (ícone <strong>Convidar usuários</strong> na tela da equipe). Quem recebe o link entra direto, sem esperar aprovação.</li>
-      <li>Fique atento aos pedidos pendentes: enquanto você não aprovar, seu colega não consegue jogar.</li>
+      <li>{% trans trimmed %}Open <strong>Team</strong> in the menu, on the right, and click <strong>Create a team, even a team of one</strong>.{% endtrans %}</li>
+      <li>{% trans trimmed %}<strong>Whoever creates the team is the captain.</strong> There is no other step: the role belongs to whoever clicked.{% endtrans %}</li>
+      <li>{% trans trimmed %}<strong>Competing alone? Then you are done here.</strong> A team with you in it is already a team, and you can already play.{% endtrans %}</li>
+      <li>{% trans trimmed %}Tell your teammates the exact team name. That name is how they will find it.{% endtrans %}</li>
+      <li>{% trans trimmed %}There are two ways for the others to join, and <strong>both depend on you</strong>: approve the requests that arrive, or send the invitation link (the <strong>Invite users</strong> button on the team screen). Whoever gets the link joins directly, with no wait for approval.{% endtrans %}</li>
+      <li>{% trans trimmed %}Watch for pending requests: until you approve, your teammate cannot play.{% endtrans %}</li>
     </ul>
-    <h3>Se você vai entrar em uma equipe existente</h3>
+    <h3>{% trans %}If you will join an existing team{% endtrans %}</h3>
     <ul>
-      <li>Abra <strong>Equipe</strong> no menu, clique em <strong>Encontrar equipe</strong>, procure a equipe pelo nome e clique em <strong>Solicitar entrada</strong>.</li>
-      <li>O pedido fica pendente até o capitão aprovar. Não existe senha de equipe: <strong>quem decide é sempre o capitão</strong>.</li>
-      <li>Mais rápido ainda: peça ao capitão o <strong>link de convite</strong>. Quem abre esse link entra na equipe na hora, sem fila de aprovação.</li>
-      <li>Você só pode ter um pedido pendente e só pode pertencer a uma equipe.</li>
+      <li>{% trans trimmed %}Open <strong>Team</strong> in the menu, click <strong>Find a team</strong>, look for the team by name and click <strong>Request to join</strong>.{% endtrans %}</li>
+      <li>{% trans trimmed %}The request stays pending until the captain approves. There is no team password: <strong>the captain always decides</strong>.{% endtrans %}</li>
+      <li>{% trans trimmed %}Faster still: ask the captain for the <strong>invitation link</strong>. Whoever opens that link joins the team at once, with no approval queue.{% endtrans %}</li>
+      <li>{% trans trimmed %}You can have only one pending request and can belong to only one team.{% endtrans %}</li>
     </ul>
-    <h3>Se você é o capitão e precisa aprovar</h3>
+    <h3>{% trans %}If you are the captain and need to approve{% endtrans %}</h3>
     <ul>
-      <li>Abra <strong>Equipe</strong> no menu (a sua equipe, no canto direito) e clique em <strong>Solicitações de entrada</strong>.</li>
-      <li>Cada pedido tem <strong>Aprovar</strong> e <strong>Recusar</strong>. Aprovar já coloca a pessoa na equipe.</li>
-      <li>Só o capitão vê essa tela. Se você não a encontra, você não é o capitão desta equipe.</li>
+      <li>{% trans trimmed %}Open <strong>Team</strong> in the menu (your team, on the right) and click <strong>Join requests</strong>.{% endtrans %}</li>
+      <li>{% trans trimmed %}Each request has <strong>Approve</strong> and <strong>Decline</strong>. Approving puts the person on the team right away.{% endtrans %}</li>
+      <li>{% trans trimmed %}Only the captain sees that screen. If you cannot find it, you are not the captain of this team.{% endtrans %}</li>
     </ul>
   </section>
 
   <section class="hikari-guide-rules" aria-labelledby="guide-scoring-title">
-    <h2 id="guide-scoring-title">Como se pontua</h2>
+    <h2 id="guide-scoring-title">{% trans %}How scoring works{% endtrans %}</h2>
     <ul>
-      <li>Cada desafio tem uma <strong>flag</strong>: um valor que você encontra investigando os eventos. Escreva-a no campo de resposta do desafio, no formato <code>flag{valor}</code>.</li>
-      <li>Maiúsculas e minúsculas não importam. O que importa é o valor certo.</li>
-      <li>Cada desafio mostra o <strong>nível</strong> — Fácil, Médio ou Difícil — e vale 100, 200 ou 300 pontos. Os fáceis rendem menos, mas costumam ser o caminho mais curto para a primeira pontuação da equipe.</li>
-      <li>O acerto vale para a <strong>equipe inteira</strong>: um integrante resolve, todos pontuam.</li>
-      <li>Os desafios <strong>não limitam as tentativas</strong>, e <strong>errar não tira pontos</strong>. Se algum desafio limitar, ele mesmo avisa quantas tentativas restam.</li>
-      <li>Toda dica <strong>custa pontos</strong>, e o preço aparece antes de você confirmar. Nenhum desafio precisa de dica para ser resolvido; a dica é atalho, não requisito.</li>
+      <li>{% trans trimmed %}Each challenge has a <strong>flag</strong>: a value you find by investigating the events. Type it in the challenge's answer field, in the format <code>flag{value}</code>.{% endtrans %}</li>
+      <li>{% trans trimmed %}Upper and lower case do not matter. What matters is the right value.{% endtrans %}</li>
+      <li>{% trans trimmed %}Each challenge shows its <strong>level</strong> — Easy, Medium or Hard — and is worth 100, 200 or 300 points. Easy ones pay less, but they are usually the shortest path to the team's first points.{% endtrans %}</li>
+      <li>{% trans trimmed %}A solve counts for the <strong>whole team</strong>: one member solves, everyone scores.{% endtrans %}</li>
+      <li>{% trans trimmed %}Challenges <strong>place no limit on attempts</strong>, and <strong>wrong answers cost no points</strong>. If a challenge sets a limit, it says how many attempts remain.{% endtrans %}</li>
+      <li>{% trans trimmed %}Every hint <strong>costs points</strong>, and the price shows before you confirm. No challenge needs a hint to be solved; a hint is a shortcut, not a requirement.{% endtrans %}</li>
     </ul>
 
-    <h3 id="guide-ranking-title">Classificação e desempate</h3>
+    <h3 id="guide-ranking-title">{% trans %}Ranking and tiebreak{% endtrans %}</h3>
     <ol class="hikari-guide-criterios">
-      <li><strong>Pontos.</strong> Fica à frente quem tem mais pontos, já descontado o que foi gasto em dicas.</li>
-      <li><strong>Quem chegou antes.</strong> Com os pontos empatados, fica à frente a equipe que chegou primeiro àquela pontuação: vale o horário do último acerto ou da última dica aberta, porque os dois mudam a pontuação.</li>
-      <li><strong>Ordem de registro.</strong> Se o horário também coincidir, fica à frente a equipe cujo último acerto ou dica foi gravado primeiro pela plataforma.</li>
+      <li>{% trans trimmed %}<strong>Points.</strong> The team with more points ranks ahead, after subtracting what was spent on hints.{% endtrans %}</li>
+      <li>{% trans trimmed %}<strong>Who got there first.</strong> With points tied, the team that reached that score first ranks ahead: the time of the last solve or of the last hint opened counts, because both change the score.{% endtrans %}</li>
+      <li>{% trans trimmed %}<strong>Recording order.</strong> If the time also matches, the team whose last solve or hint the platform recorded first ranks ahead.{% endtrans %}</li>
     </ol>
     <p>
-      Duas equipes que resolvem todos os desafios com o mesmo gasto em dicas
-      terminam empatadas em pontos, e a campeã é a que terminou primeiro. Não há
-      bônus por tempo: resolver com calma não tira pontos de ninguém, e a
-      velocidade decide exatamente o empate. O placar ao vivo, o pódio e o
-      placar oficial usam esta mesma ordem.
+      {% trans trimmed %}
+      Two teams that solve every challenge with the same spending on hints
+      end tied on points, and the champion is the one that finished first. There
+      is no time bonus: solving calmly takes points from nobody, and
+      speed decides exactly the tie. The live scoreboard, the podium and the
+      official scoreboard all use this same order.
+      {% endtrans %}
     </p>
   </section>
 
   <section class="hikari-guide-siem" aria-labelledby="guide-siem-title">
-    <h2 id="guide-siem-title">Como investigar no SIEM</h2>
+    <h2 id="guide-siem-title">{% trans %}How to investigate in the SIEM{% endtrans %}</h2>
     <p>
-      O SIEM é onde ficam os registros da rede investigada. Ele abre quando a
-      competição começa: clique em <strong>Abrir SIEM</strong>, botão que fica
-      no alto da tela <strong>Desafios</strong> e também dentro de cada
-      desafio. A busca fica no alto da tela: você escreve o que procura e a
-      lista abaixo mostra os eventos correspondentes. A ferramenta é o
-      <strong>Kibana</strong> e a linguagem de busca chama-se <strong>KQL</strong>.
-      Vale saber os nomes se quiser estudar mais por fora.
+      {% trans trimmed %}
+      The SIEM is where the records of the investigated network live. It opens when the
+      competition starts: click <strong>Open SIEM</strong>, a button at the
+      top of the <strong>Challenges</strong> screen and also inside each
+      challenge. The search bar is at the top of the screen: you type what you are looking for and the
+      list below shows the matching events. The tool is
+      <strong>Kibana</strong> and the search language is called <strong>KQL</strong>.
+      The names are worth knowing if you want to study more on your own.
+      {% endtrans %}
     </p>
 
-    <h3>Quatro buscas para começar</h3>
+    <h3>{% trans %}Four searches to start with{% endtrans %}</h3>
     <dl class="hikari-query-list">
       <div>
         <dt><code>event.outcome:denied</code></dt>
-        <dd>Eventos que as fontes registraram como negados. Restrinja por <code>event.dataset</code> para encontrar a fonte relevante.</dd>
+        <dd>{% trans trimmed %}Events the sources recorded as denied. Narrow by <code>event.dataset</code> to find the relevant source.{% endtrans %}</dd>
       </div>
       <div>
         <dt><code>destination.port:445</code></dt>
-        <dd>Conversas em uma porta específica. Troque o número pela porta que o desafio citar.</dd>
+        <dd>{% trans trimmed %}Conversations on a specific port. Swap the number for the port the challenge mentions.{% endtrans %}</dd>
       </div>
       <div>
         <dt><code>source.ip:"198.18.0.0/16"</code></dt>
-        <dd>Tudo que partiu de uma faixa de rede inteira. Use quando o desafio falar de uma sub-rede.</dd>
+        <dd>{% trans trimmed %}Everything that came from a whole network range. Use it when the challenge talks about a subnet.{% endtrans %}</dd>
       </div>
       <div>
         <dt><code>user.name:"ana.lima"</code></dt>
-        <dd>Tudo que uma pessoa fez. Vale também para <code>host.name</code> e <code>source.ip</code>.</dd>
+        <dd>{% trans trimmed %}Everything one person did. It also works for <code>host.name</code> and <code>source.ip</code>.{% endtrans %}</dd>
       </div>
     </dl>
     <p class="hikari-guide-note">
-      Combine buscas com <code>AND</code> para restringir e <code>OR</code> para
-      ampliar. Use aspas quando o valor tiver ponto, arroba ou espaço.
+      {% trans trimmed %}
+      Combine searches with <code>AND</code> to narrow and <code>OR</code> to
+      widen. Use quotes when the value has a dot, an at sign or a space.
+      {% endtrans %}
     </p>
 
-    <h3>Onde procurar</h3>
+    <h3>{% trans %}Where to look{% endtrans %}</h3>
     <p>
-      Cada registro pertence a um conjunto, identificado pelo campo
-      <code>event.dataset</code>. O desafio quase sempre indica qual olhar.
-      Para ver um conjunto inteiro, busque <code>event.dataset:dns</code>.
+      {% trans trimmed %}
+      Each record belongs to a dataset, identified by the field
+      <code>event.dataset</code>. The challenge almost always says which one to check.
+      To see a whole dataset, search <code>event.dataset:dns</code>.
+      {% endtrans %}
     </p>
     <p>
-      Os conjuntos são de três tipos. Há a telemetria das ferramentas de
-      segurança da rede, como <code>auth</code> (autenticação),
+      {% trans trimmed %}
+      The datasets come in three kinds. There is the telemetry from the network's
+      security tools, such as <code>auth</code> (authentication),
       <code>firewall</code>, <code>dns</code>, <code>edr</code> (endpoints),
       <code>vpn</code>, <code>waf</code>, <code>ips</code>, <code>nac</code>,
-      <code>email</code>, <code>ddos</code> e <code>appdb</code> (banco da
-      aplicação).
+      <code>email</code>, <code>ddos</code> and <code>appdb</code> (application
+      database).
+      {% endtrans %}
     </p>
     <p>
-      Há casos inteiros já correlacionados pelo SIEM, com o nome da regra que os
-      agrupou, como <code>CS-Execution-PowerShell</code> ou
-      <code>Possible Local Worm Detected</code>, e há <code>credenciais</code>,
-      com o despejo de um serviço de exportação. E há as fases do incidente em
-      curso, como <code>portal</code> e <code>varredura</code>, que surgem no
-      SIEM conforme a investigação avança.
+      {% trans trimmed %}
+      There are whole cases already correlated by the SIEM, with the name of the rule that
+      grouped them, such as <code>CS-Execution-PowerShell</code> or
+      <code>Possible Local Worm Detected</code>, and there is <code>credenciais</code>,
+      with the dump from an export service. And there are the phases of the incident in
+      progress, such as <code>portal</code> and <code>varredura</code>, which show up in the
+      SIEM as the investigation moves forward.
+      {% endtrans %}
     </p>
     <p>
-      Você nunca precisa adivinhar quais existem: a tela do SIEM lista os
-      conjuntos, a contagem e os campos de cada um, e a lista cresce conforme a
-      competição progride. Os casos com nome de regra aparecem ali juntos,
-      como demais registros.
+      {% trans trimmed %}
+      You never need to guess which ones exist: the SIEM screen lists the
+      datasets, the count and the fields of each one, and the list grows as the
+      competition progresses. The cases with a rule name appear there together,
+      like the other records.
+      {% endtrans %}
     </p>
 
-    <h3>Como é a resposta</h3>
+    <h3>{% trans %}What the answer looks like{% endtrans %}</h3>
     <p>
-      A flag tem o formato <code>flag{valor}</code>. Às vezes o valor está
-      escrito no log, como um endereço IP ou um nome de usuário. Outras vezes é
-      a conclusão a que você chega depois de somar os eventos, como uma
-      contagem. Escreva a resposta entre as chaves e envie no campo do desafio.
-      Maiúsculas e minúsculas não importam.
+      {% trans trimmed %}
+      The flag has the format <code>flag{value}</code>. Sometimes the value is
+      written in the log, such as an IP address or a username. Other times it is
+      the conclusion you reach after adding up the events, such as a
+      count. Write the answer between the braces and submit it in the challenge field.
+      Upper and lower case do not matter.
+      {% endtrans %}
     </p>
 
-    <h3>Se a busca não trouxer nada</h3>
+    <h3>{% trans %}If the search returns nothing{% endtrans %}</h3>
     <ul>
-      <li><strong>Aumente o período.</strong> É o motivo mais comum, e o primeiro a conferir. Os registros desta competição não são de hoje: cada fase investiga um período diferente. No seletor de datas, no canto superior direito, escolha um período largo, como <strong>Last 5 years</strong>. Os atalhos da tela do SIEM já abrem com um período que cobre tudo.</li>
-      <li><strong>Confira o campo.</strong> <code>source.ip</code> é quem enviou; <code>destination.ip</code> é quem recebeu. Campos exportados do QRadar têm espaço no nome e vão entre aspas: <code>"Source IP":"192.0.2.10"</code>.</li>
-      <li><strong>Procure por pedaço.</strong> <code>message:*varredura*</code> encontra a palavra em qualquer lugar do texto do evento.</li>
+      <li>{% trans trimmed %}<strong>Widen the time range.</strong> It is the most common reason, and the first one to check. The records of this competition are not from today: each phase investigates a different period. In the date picker, at the top right, choose a wide range, such as <strong>Last 5 years</strong>. The shortcuts on the SIEM screen already open with a range that covers everything.{% endtrans %}</li>
+      <li>{% trans trimmed %}<strong>Check the field.</strong> <code>source.ip</code> is the sender; <code>destination.ip</code> is the receiver. Fields exported from QRadar have a space in the name and go in quotes: <code>"Source IP":"192.0.2.10"</code>.{% endtrans %}</li>
+      <li>{% trans trimmed %}<strong>Search for a fragment.</strong> <code>message:*varredura*</code> finds the word anywhere in the event text.{% endtrans %}</li>
     </ul>
   </section>
 
   <section class="hikari-guide-rules" aria-labelledby="guide-pace-title">
-    <h2 id="guide-pace-title">Por que resolver logo</h2>
+    <h2 id="guide-pace-title">{% trans %}Why solve early{% endtrans %}</h2>
     <p>
-      Guardar uma flag para enviar depois não protege sua equipe: prejudica.
-      Cada desafio resolvido libera o próximo, e liberar o próximo
-      <strong>injeta novos eventos no SIEM</strong>, para todo mundo e ao
-      mesmo tempo. A base fica maior e mais ruidosa a cada avanço da investigação.
+      {% trans trimmed %}
+      Holding a flag to submit later puts your team at a disadvantage.
+      Each solved challenge unlocks the next one, and unlocking the next one
+      <strong>injects new events into the SIEM</strong>, for everyone at the
+      same time. The data grows larger and noisier with each step of the investigation.
+      {% endtrans %}
     </p>
     <p>
-      Quem envia cedo trabalha numa base limpa e já pontuou. Quem segura a flag
-      continua procurando na base que os outros acabaram de sujar, e recebe os
-      mesmos pontos por um trabalho que ficou mais difícil. Envie assim que
-      tiver certeza.
+      {% trans trimmed %}
+      Whoever submits early works on clean data and has already scored. Whoever holds the flag
+      keeps searching in the data the others have just muddied, and gets the
+      same points for work that became harder. Submit as soon as you
+      are sure.
+      {% endtrans %}
     </p>
     <p>
-      Os eventos novos levam alguns segundos para entrar no SIEM — no máximo
-      cerca de um minuto, para as levas maiores. Se você resolver um desafio e
-      abrir o seguinte na mesma hora, pode ver a busca ainda enchendo. Não é
-      erro: repita a busca daqui a pouco.
+      {% trans trimmed %}
+      New events take a few seconds to reach the SIEM — at most
+      about a minute, for the larger batches. If you solve a challenge and
+      open the next one right away, you may see the search still filling up. It is not an
+      error: repeat the search in a moment.
+      {% endtrans %}
     </p>
     <p>
-      Quem chega primeiro em cada desafio recebe a marca de
-      <strong>Primeira a resolver</strong> no placar ao vivo. Ela não vale pontos e
-      só pode acontecer uma vez por desafio. O pódio também anuncia quatro
-      destaques, que não valem pontos: <strong>Maior pontuação</strong> (maior
-      pontuação individual), <strong>Pioneirismo</strong> (mais desafios
-      resolvidos antes de qualquer outra equipe), <strong>Precisão</strong> (equipe
-      com a maior proporção de desafios resolvidos na primeira resposta) e
-      <strong>Abertura de fases</strong> (equipe que mais liberou fases da
-      investigação para todas). Nenhum destaque premia tentativa e erro: chutar
-      a flag não ensina a investigar.
+      {% trans trimmed %}
+      The first team to solve each challenge gets the
+      <strong>First to solve</strong> mark on the live scoreboard. It is worth no points and
+      can happen only once per challenge. The podium also announces four
+      highlights, which are worth no points: <strong>Top score</strong> (highest
+      individual score), <strong>Pioneering</strong> (most challenges
+      solved before any other team), <strong>Precision</strong> (team
+      with the highest share of challenges solved on the first answer) and
+      <strong>Phase opening</strong> (team that unlocked the most phases of the
+      investigation for everyone). No highlight rewards trial and error: guessing
+      the flag teaches nothing about investigating.
+      {% endtrans %}
     </p>
     {% if Configs.view_after_ctf %}
     <p>
-      Encerrada a competição, cada desafio passa a mostrar a sua
-      <strong>solução comentada</strong>: a resposta, o caminho até ela e o que o
-      caso ensina. Acertar depois do encerramento é conferido, mas não pontua.
+      {% trans trimmed %}
+      Once the competition ends, each challenge shows its
+      <strong>commented solution</strong>: the answer, the path to it and what the
+      case teaches. A correct answer after the end is checked and scores no points.
+      {% endtrans %}
     </p>
     {% endif %}
     <p>
-      Depois do encerramento, quem atuou na competição e respondeu ao
-      questionário emite o <strong>certificado de participação</strong>, com o
-      nome completo, a equipe e um código que qualquer pessoa confere.
+      {% trans trimmed %}
+      After the end, whoever took part in the competition and answered the
+      questionnaire issues the <strong>certificate of participation</strong>, with
+      their full name, the team and a code anyone can verify.
+      {% endtrans %}
     </p>
   </section>
 
   <section class="hikari-guide-rules" aria-labelledby="guide-rules-title">
-    <h2 id="guide-rules-title">Regras de conduta</h2>
+    <h2 id="guide-rules-title">{% trans %}Code of conduct{% endtrans %}</h2>
     <ul>
-      <li>Use somente sua conta e os recursos liberados pela organização.</li>
-      <li>Não compartilhe flags, credenciais, sessões ou dados de outra equipe.</li>
-      <li>Não automatize tentativas de flag nem execute ações contra a infraestrutura da plataforma.</li>
-      <li>Registre problemas técnicos com a organização, sem explorar falhas da plataforma.</li>
+      <li>{% trans %}Use only your own account and the resources the organizers make available.{% endtrans %}</li>
+      <li>{% trans %}Do not share flags, credentials, sessions or data from another team.{% endtrans %}</li>
+      <li>{% trans %}Do not automate flag attempts or run actions against the platform's infrastructure.{% endtrans %}</li>
+      <li>{% trans %}Report technical problems to the organizers, without exploiting platform flaws.{% endtrans %}</li>
     </ul>
   </section>
 </main>

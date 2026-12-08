@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% from "components/icone.html" import icone with context %}
 
 {% block content %}
   <div class="jbig-header">
     <div class="container">
-      <h1>Equipes</h1>
+      <h1>{% trans %}Teams{% endtrans %}</h1>
     </div>
   </div>
 
@@ -12,10 +13,10 @@
       <div class="col-md-12">
         {% if q and field %}
           <h5 class="text-muted text-center">
-            Buscando equipes com <strong>{{ field }}</strong> correspondente a <strong>{{ q }}</strong>
+            {% trans field=field, q=q %}Searching teams with <strong>{{ field }}</strong> matching <strong>{{ q }}</strong>{% endtrans %}
           </h5>
           <h6 class="text-muted text-center pb-3">
-            Página {{ teams.page }} de {{ teams.total }} resultados
+            {% trans pagina=teams.page, total=teams.total %}Page {{ pagina }} of {{ total }} results{% endtrans %}
           </h6>
         {% endif %}
 
@@ -23,9 +24,9 @@
           <form method="GET" class="jsearch-form">
               <input name="field" type="hidden" value="name">
 
-              {{ form.q(class="jform-control-2 ", placeholder="Buscar equipes") }}
+              {{ form.q(class="jform-control-2 ", placeholder=_('Search teams')) }}
 
-              <button type="submit" class="btn btn-primary">Buscar</button>
+              <button type="submit" class="btn btn-primary">{% trans %}Search{% endtrans %}</button>
           </form>
         {% endwith %}
       </div>
@@ -35,13 +36,14 @@
 
     <div class="row">
       <div class="col-md-12">
+        {% if teams.items %}
         <table class="table table-striped align-middle">
           <thead>
           <tr>
-            <th class="text-md-start">Equipe</th>
-            <th>Site</th>
-            <th class="d-none d-md-table-cell">Afiliação</th>
-            <th class="d-none d-md-table-cell">País</th>
+            <th class="text-md-start">{% trans %}Team{% endtrans %}</th>
+            <th>{% trans %}Website{% endtrans %}</th>
+            <th class="d-none d-md-table-cell">{% trans %}Affiliation{% endtrans %}</th>
+            <th class="d-none d-md-table-cell">{% trans %}Country{% endtrans %}</th>
           </tr>
           </thead>
           <tbody>
@@ -61,7 +63,7 @@
 
                 {% if team.oauth_id %}
                   <a href="https://majorleaguecyber.org/t/{{ team.name }}">
-                    <span class="badge bg-primary ms-2">Oficial</span>
+                    <span class="badge bg-primary ms-2">{% trans %}Official{% endtrans %}</span>
                   </a>
                 {% endif %}
               </td>
@@ -69,12 +71,7 @@
               <td style="width: 10px;">
                 {% if team.website and (team.website.startswith('http://') or team.website.startswith('https://')) %}
                   <a href="{{ team.website }}" target="_blank" rel="noopener">
-                    <i
-                        class="fas fa-external-link-alt"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                        title="{{ team.website }}"
-                    ></i>
+                    <span class="hikari-site" role="img" aria-label="{{ _('Website') }}" title="{{ team.website }}">{{ icone('externo') }}</span>
                   </a>
                 {% endif %}
               </td>
@@ -110,6 +107,9 @@
 
           </tbody>
         </table>
+        {% else %}
+        <p class="hikari-vazio">{% trans %}No teams to show yet.{% endtrans %}</p>
+        {% endif %}
       </div>
     </div>
 
@@ -117,10 +117,10 @@
       <div class="row">
         <div class="col-md-12">
           <div class="text-center">
-            Página <br>
+            {% trans %}Page{% endtrans %} <br>
 
             {% if teams.page != 1 %}
-              <a class="btn btn-secondary btn-sm" href="{{ prev_page }}">Anterior</a>
+              <a class="btn btn-secondary btn-sm" href="{{ prev_page }}">{% trans %}Previous{% endtrans %}</a>
             {% endif %}
 
             <select class="page-select">
@@ -130,7 +130,7 @@
             </select>
 
             {% if teams.next_num %}
-              <a class="btn btn-secondary btn-sm" href="{{ next_page }}">Próxima</a>
+              <a class="btn btn-secondary btn-sm" href="{{ next_page }}">{% trans %}Next page{% endtrans %}</a>
             {% endif %}
           </div>
         </div>

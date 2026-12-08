@@ -35,6 +35,11 @@ OBRA DERIVADA, com titularidade limitada às modificações:
     Declarar isto com precisão é o que sustenta a reivindicação sobre o que é
     de fato original. Reivindicação excessiva enfraquece o documento inteiro.
 
+    Desde a 1.5.0, a marca (monograma em H, favicon e a imagem do
+    certificado) é desenhada em código por deploy/identidade/gerar_marca.py.
+    Ela substitui o emblema e as ilustrações usados até a 1.4.0, que não
+    fazem parte desta versão (docs/IDENTIDADE.md).
+
   ctfd/ (arquivos do núcleo do CTFd 3.7.3 alterados)
 
     Os 45 arquivos listados em deploy/registro/alterados-do-ctfd-3.7.3.txt,
@@ -128,5 +133,6 @@ PROVENIÊNCIA VERIFICÁVEL
   marcações   v1.0.0-reseg2026 é a construção que rodou o RESEG 2026
               v1.1.0 é a estabilização posterior
               v1.2.0 é a linhagem da Ciber Week Brisanet 2026
-              v1.3.1 é a versão depositada no INPI
+              v1.3.1 é a prova inteira jogada no navegador, com carga
+              v1.4.0 é a versão bilíngue, preparada para o depósito no INPI
   registro    CHANGELOG.md descreve cada linhagem

@@ -27,31 +27,21 @@
         }
         if (window.echarts.__hikariThemeApplied) return;
 
+        var raiz = getComputedStyle(document.documentElement);
+        function token(nome) {
+            return raiz.getPropertyValue("--hikari-" + nome).trim();
+        }
         var hk = {
-            bg:        "#0f1a2c",
-            surface2:  "#142139",
-            border:    "#1f2f4a",
-            text:      "#edf3f8",
-            textMuted: "#9aa7b7",
-            primary:   "#10b981",
+            surface2:  token("surface-2"),
+            border:    token("border"),
+            text:      token("text"),
+            textMuted: token("text-muted"),
+            primary:   token("primary"),
         };
 
-        // Hikari-tinted palette: ordered for accessibility on dark BG.
-        // First color is the brand primary; remainder cycle through
-        // analogous teals, ambers and muted purples — no pure red/green
-        // (reserved for solve/fail semantics) and no pure cyan/magenta.
-        var palette = [
-            "#10b981", // primary
-            "#22d3ee", // teal
-            "#f59e0b", // amber
-            "#a78bfa", // muted purple
-            "#fb7185", // soft coral
-            "#84cc16", // lime
-            "#38bdf8", // sky
-            "#f472b6", // soft pink
-            "#fbbf24", // gold
-            "#34d399", // mint
-        ];
+        // The same series order as the live scoreboard, read from tokens.css
+        // so the charts follow the palette without repeating its values.
+        var palette = ["primary", "accent", "info", "text", "text-muted"].map(token);
 
         var theme = {
             color: palette,
@@ -85,11 +75,11 @@
             },
             line: { itemStyle: { borderWidth: 1 }, lineStyle: { width: 2 } },
             bar: { itemStyle: { borderRadius: [3, 3, 0, 0] } },
-            pie: { itemStyle: { borderColor: hk.bg, borderWidth: 1 } },
+            pie: { itemStyle: { borderColor: token("bg"), borderWidth: 1 } },
             dataZoom: {
                 backgroundColor: "transparent",
                 dataBackgroundColor: hk.surface2,
-                fillerColor: "rgba(16, 185, 129, 0.18)",
+                fillerColor: "rgba(" + token("primary-rgb") + ", 0.18)",
                 handleColor: hk.primary,
                 handleSize: "100%",
                 textStyle: { color: hk.textMuted },

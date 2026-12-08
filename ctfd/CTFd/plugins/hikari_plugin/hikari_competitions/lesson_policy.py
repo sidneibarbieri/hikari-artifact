@@ -19,13 +19,8 @@ NUNCA = "never"
 DEPOIS_DO_FIM = "after_end"
 DURANTE = "during"
 
-POLITICAS = {
-    NUNCA: "Nunca — a prova não oferece solução comentada",
-    DEPOIS_DO_FIM: "Depois do encerramento — o competidor estuda o que não resolveu",
-    DURANTE: "Durante a prova — treino, em que aprender vale mais que o placar",
-}
-
 PADRAO = DEPOIS_DO_FIM
+POLITICAS = (DEPOIS_DO_FIM, DURANTE, NUNCA)
 
 
 def policy_of(run: Optional[CompetitionRun]) -> str:

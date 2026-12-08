@@ -41,6 +41,7 @@ nonce=$(extract_nonce "$page")
 code=$(curl -sS -c "$cookie_jar" -b "$cookie_jar" \
   -o /dev/null -w '%{http_code}' \
   -X POST "$CTFD_URL/register" \
+  --data-urlencode "hikari_termo_de_pesquisa=aceito" \
   --data-urlencode "name=$PLAYER_NAME" \
   --data-urlencode "email=$PLAYER_EMAIL" \
   --data-urlencode "password=$PLAYER_PASSWORD" \
@@ -143,6 +144,9 @@ sus_freq=$(db_value "SELECT JSON_EXTRACT(payload, '\$.sus_would_use_frequently')
 nps=$(db_value "SELECT JSON_EXTRACT(payload, '\$.nps_recommend') FROM hikari_feedback_responses WHERE user_id=$player_id;" | tr -d '[:space:]')
 [[ "$nps" == "9" ]] || { echo "expected nps_recommend=9 got '$nps'"; exit 1; }
 echo "PASS: payload carries workload, usability, and recommendation fields"
+language=$(db_value "SELECT JSON_UNQUOTE(JSON_EXTRACT(payload, '\$.language')) FROM hikari_feedback_responses WHERE user_id=$player_id;" | tr -d '[:space:]')
+[[ "$language" == "pt_BR" || "$language" == "en" ]] || { echo "expected the questionnaire language, got '$language'"; exit 1; }
+echo "PASS: payload records the questionnaire language ($language)"
 
 echo "== export feedback as admin =="
 page=/tmp/hikari-feedback-admin-login.html

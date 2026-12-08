@@ -17,6 +17,7 @@ from CTFd.models import Awards, Configs, Teams, Users
 
 CHAVE = "hikari_pontos_iniciais"
 NOME_DO_PREMIO = "Pontos iniciais"
+# i18n: fora da tela — gravado no banco ao criar a conta
 DESCRICAO = "Saldo do treino para abrir dicas pagas."
 
 

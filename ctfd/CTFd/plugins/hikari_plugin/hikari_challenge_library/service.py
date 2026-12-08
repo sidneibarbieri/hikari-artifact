@@ -7,6 +7,7 @@ from pathlib import PurePosixPath
 from typing import Dict, Iterable, Mapping
 from zipfile import BadZipFile, ZipFile
 
+from flask_babel import gettext
 from pydantic import ValidationError
 from sqlalchemy.exc import IntegrityError
 
@@ -51,11 +52,11 @@ class _ValidatedPackage:
 
 def _read_package(file_obj: object) -> _ValidatedPackage:
     if file_obj is None or not getattr(file_obj, "filename", ""):
-        raise ChallengeLibraryError("Selecione um arquivo ZIP de biblioteca")
+        raise ChallengeLibraryError(gettext("Select a library ZIP file"))
     try:
         archive = ZipFile(file_obj)
     except BadZipFile as error:
-        raise ChallengeLibraryError("O arquivo enviado não é um ZIP válido") from error
+        raise ChallengeLibraryError(gettext("The uploaded file is not a valid ZIP")) from error
 
     with archive:
         _validate_archive_members(archive)
@@ -67,42 +68,42 @@ def _read_package(file_obj: object) -> _ValidatedPackage:
 
 def _validate_archive_members(archive: ZipFile) -> None:
     if sum(member.file_size for member in archive.infolist()) > MAX_PACKAGE_BYTES:
-        raise ChallengeLibraryError("A biblioteca excede o limite de 512 MB descompactados")
+        raise ChallengeLibraryError(gettext("The library exceeds the 512 MB uncompressed limit"))
     for member in archive.infolist():
         path = PurePosixPath(member.filename)
         if path.is_absolute() or ".." in path.parts:
-            raise ChallengeLibraryError("A biblioteca contém um caminho de arquivo inválido")
+            raise ChallengeLibraryError(gettext("The library contains an invalid file path"))
 
 
 def _read_manifest(archive: ZipFile) -> ChallengeLibraryManifest:
     try:
         raw_manifest = archive.read(MANIFEST_NAME)
     except KeyError as error:
-        raise ChallengeLibraryError("A biblioteca precisa conter manifest.json") from error
+        raise ChallengeLibraryError(gettext("The library must contain manifest.json.")) from error
     try:
         payload = json.loads(raw_manifest)
         return ChallengeLibraryManifest.parse_obj(payload)
     except (json.JSONDecodeError, ValidationError) as error:
-        raise ChallengeLibraryError(f"Manifesto inválido: {error}") from error
+        raise ChallengeLibraryError(gettext("Invalid manifest: %(erro)s", erro=error)) from error
 
 
 def _validate_challenge_graph(challenges: Iterable[LibraryChallenge]) -> None:
     challenge_list = list(challenges)
     keys = [challenge.key for challenge in challenge_list]
     if len(keys) != len(set(keys)):
-        raise ChallengeLibraryError("Cada desafio precisa ter uma chave única")
+        raise ChallengeLibraryError(gettext("Each challenge needs a unique key"))
     known_keys = set(keys)
     for challenge in challenge_list:
         prerequisites = set(challenge.prerequisites)
         if challenge.key in prerequisites:
             raise ChallengeLibraryError(
-                f"O desafio {challenge.key} não pode depender de si mesmo"
+                gettext("Challenge %(desafio)s cannot depend on itself", desafio=challenge.key)
             )
         unknown = prerequisites - known_keys
         if unknown:
             raise ChallengeLibraryError(
-                f"O desafio {challenge.key} referencia dependências inexistentes: "
-                f"{', '.join(sorted(unknown))}"
+                gettext("Challenge %(desafio)s refers to missing dependencies: %(faltam)s",
+                        desafio=challenge.key, faltam=", ".join(sorted(unknown)))
             )
     _reject_dependency_cycles(challenge_list)
 
@@ -117,7 +118,7 @@ def _reject_dependency_cycles(challenges: Iterable[LibraryChallenge]) -> None:
     def visit(challenge_key: str) -> None:
         if challenge_key in visiting:
             raise ChallengeLibraryError(
-                f"A biblioteca contém um ciclo de dependências em {challenge_key}"
+                gettext("The library has a dependency cycle at %(desafio)s", desafio=challenge_key)
             )
         if challenge_key in visited:
             return
@@ -144,17 +145,19 @@ def _read_log_payloads(
             raw_log = archive.read(challenge.log_file)
         except KeyError as error:
             raise ChallengeLibraryError(
-                f"O desafio {challenge.key} referencia {challenge.log_file}, mas o arquivo não existe"
+                gettext("Challenge %(desafio)s refers to %(arquivo)s, but the file is missing",
+                        desafio=challenge.key, arquivo=challenge.log_file)
             ) from error
         try:
             records = json.loads(raw_log)
         except json.JSONDecodeError as error:
             raise ChallengeLibraryError(
-                f"O arquivo de logs de {challenge.key} não é JSON válido"
+                gettext("The log file of %(desafio)s is not valid JSON", desafio=challenge.key)
             ) from error
         if not isinstance(records, list) or not all(isinstance(item, dict) for item in records):
             raise ChallengeLibraryError(
-                f"O arquivo de logs de {challenge.key} deve ser uma lista JSON de objetos"
+                gettext("The log file of %(desafio)s must be a JSON list of objects",
+                        desafio=challenge.key)
             )
         payloads[challenge.key] = raw_log
     return payloads
@@ -163,9 +166,9 @@ def _read_log_payloads(
 def _validate_log_path(log_file: str) -> None:
     path = PurePosixPath(log_file)
     if path.is_absolute() or ".." in path.parts or path.parts[:1] != ("logs",):
-        raise ChallengeLibraryError("Arquivos de log devem ficar no diretório logs/")
+        raise ChallengeLibraryError(gettext("Log files must be in the logs/ directory"))
     if path.suffix.lower() != ".json":
-        raise ChallengeLibraryError("Arquivos de log devem usar a extensão .json")
+        raise ChallengeLibraryError(gettext("Log files must use the .json extension"))
 
 
 def _ensure_import_is_allowed(manifest: ChallengeLibraryManifest) -> None:
@@ -173,10 +176,10 @@ def _ensure_import_is_allowed(manifest: ChallengeLibraryManifest) -> None:
         CompetitionRun.status.in_({"scheduled", "running", "paused"})
     ).first():
         raise ChallengeLibraryError(
-            "Não importe desafios enquanto houver uma execução agendada ou ativa"
+            gettext("Do not import challenges while a run is scheduled or active")
         )
     if ChallengeLibraryImport.query.filter_by(package_key=manifest.package_key).first():
-        raise ChallengeLibraryError("Esta biblioteca já foi importada nesta instalação")
+        raise ChallengeLibraryError(gettext("This library was already imported on this installation"))
 
 
 def _persist_library(
@@ -246,14 +249,14 @@ def _persist_library(
         db.session.commit()
     except IntegrityError as error:
         db.session.rollback()
-        raise ChallengeLibraryError("Não foi possível persistir a biblioteca") from error
+        raise ChallengeLibraryError(gettext("The library could not be saved")) from error
     return library
 
 
 def _store_log(package_key: str, challenge_key: str, payload: bytes) -> str:
     filename = f"library-{package_key}-{challenge_key}.json"
     if hikari_models.HikariFiles.query.filter_by(filename=filename).first() is not None:
-        raise ChallengeLibraryError(f"O arquivo de log {filename} já existe")
+        raise ChallengeLibraryError(gettext("Log file %(arquivo)s already exists", arquivo=filename))
     location = _uploader().upload(io.BytesIO(payload), filename)
     db.session.add(hikari_models.HikariFiles(filename=filename, location=location))
     return filename

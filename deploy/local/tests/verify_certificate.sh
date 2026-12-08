@@ -47,7 +47,8 @@ hikari_compose exec -T ctfd env PYTHONPATH=/opt/CTFd python - <<'PY' | grep -E '
 from CTFd import create_app
 
 # Os módulos do CTFd consultam a aplicação corrente já ao serem importados.
-create_app().app_context().push()
+app = create_app()
+app.app_context().push()
 
 from pydantic import ValidationError
 
@@ -79,8 +80,15 @@ exigir(NomeCompleto(valor="Joaquim Ângelo da Conceição").valor == "Joaquim Â
 exigir(NomeCompleto(valor="Joana D'Arc Sant'Anna").valor.startswith("Joana"), "apóstrofo em nome é aceito")
 from CTFd.plugins.hikari_plugin.hikari_certificates.service import duracao
 
-exigir([duracao(360), duracao(45), duracao(90), duracao(0)] == ["6 horas", "45 minutos", "1 hora e 30 minutos", "0 minutos"],
-       "a duração diz a unidade certa")
+from flask import session
+
+DURACOES = {"pt_BR": ["6 horas", "45 minutos", "1 hora e 30 minutos", "0 minutos"],
+            "en": ["6 hours", "45 minutes", "1 hour and 30 minutes", "0 minutes"]}
+for idioma, esperado in DURACOES.items():
+    with app.test_request_context("/"):
+        session["hikari_idioma"] = idioma
+        exigir([duracao(360), duracao(45), duracao(90), duracao(0)] == esperado,
+               f"a duração diz a unidade certa ({idioma})")
 exigir(recusa("Maria") and recusa("h4ck3r 1337") and recusa("<b>Ana</b> Souza"),
        "apelido, dígitos e marcação não passam como nome")
 
@@ -118,7 +126,8 @@ curl -sS -c "$admin_jar" -b "$admin_jar" -o /dev/null -X POST "$CTFD_URL/login" 
 echo "== durante a prova, o competidor atua =="
 execucao=$(iniciar_execucao_de_teste "$admin_jar" "certificado-$stamp")
 enviar /register --data-urlencode "name=cert_$stamp" \
-  --data-urlencode "email=cert_$stamp@hikari.local" --data-urlencode "password=senha-$stamp" > /dev/null
+  --data-urlencode "email=cert_$stamp@hikari.local" --data-urlencode "password=senha-$stamp" \
+  --data-urlencode "hikari_termo_de_pesquisa=aceito" > /dev/null
 enviar /teams/new --data-urlencode "name=Equipe Cert $stamp" --data-urlencode "password=senha-$stamp" > /dev/null
 competidor=$(consultar "SELECT id FROM users WHERE name='cert_$stamp';")
 [[ -n "$competidor" ]] || { echo "FAIL: o competidor de teste não foi criado"; exit 1; }

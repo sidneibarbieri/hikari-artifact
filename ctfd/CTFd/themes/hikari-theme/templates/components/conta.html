@@ -1,0 +1,24 @@
+{# Tudo o que é da pessoa fica num só menu, para a barra mostrar só o evento. #}
+{% from "components/icone.html" import icone with context %}
+<li class="nav-item">
+  <details class="hikari-conta">
+    <summary class="nav-link jnav-link" aria-label="{{ _('Account') }}" title="{{ _('Account') }}">
+      {{ icone('pessoa') }}
+      <span class="hikari-conta-nome">{{ get_current_user_attrs().name }}</span>
+    </summary>
+    <ul class="hikari-conta-menu">
+      {% if is_admin() %}
+        <li><a href="{{ url_for('admin.view') }}">{{ icone('escudo') }}{% trans %}Admin panel{% endtrans %}</a></li>
+        <li><a href="/admin/hikari/research">{{ icone('grafico') }}{% trans %}Research analysis{% endtrans %}</a></li>
+        <li class="hikari-conta-separador" role="separator"></li>
+      {% endif %}
+      {% if Configs.user_mode == "teams" %}
+        <li><a href="{{ url_for('teams.private') }}">{{ icone('equipe') }}{% trans %}Team{% endtrans %}</a></li>
+      {% endif %}
+      <li><a href="{{ url_for('users.private') }}">{{ icone('pessoa') }}{% trans %}Profile{% endtrans %}</a></li>
+      <li><a href="{{ url_for('views.settings') }}">{{ icone('ajustes') }}{% trans %}Settings{% endtrans %}</a></li>
+      <li class="hikari-conta-separador" role="separator"></li>
+      <li><a href="{{ url_for('auth.logout') }}">{{ icone('sair') }}{% trans %}Log out{% endtrans %}</a></li>
+    </ul>
+  </details>
+</li>

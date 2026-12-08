@@ -3,8 +3,8 @@
     <div x-ref="toast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true">
       <div class="toast-header">
         <strong class="me-auto" x-text="$store.toast.title"></strong>
-        <small>agora mesmo</small>
-        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Fechar"></button>
+        <small>{% trans %}just now{% endtrans %}</small>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="{{ _('Close') }}"></button>
       </div>
       <div class="toast-body" x-html="$store.toast.html">
       </div>
@@ -19,13 +19,13 @@
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" x-text="$store.modal.title"></h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _('Close') }}"></button>
         </div>
         <div class="modal-body">
           <p x-html="$store.modal.html"></p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Entendi</button>
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">{% trans %}Got it{% endtrans %}</button>
         </div>
       </div>
     </div>

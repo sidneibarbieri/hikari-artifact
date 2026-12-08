@@ -37,6 +37,9 @@ _TEXT_SETTINGS = {
     "license_valid_until": "HIKARI_LICENSE_VALID_UNTIL",
     "certificate_issuer": "HIKARI_CERTIFICATE_ISSUER",
     "certificate_institution": "HIKARI_CERTIFICATE_INSTITUTION",
+    "default_locale": "HIKARI_DEFAULT_LOCALE",
+    "contact_email": "HIKARI_CONTACT_EMAIL",
+    "research_consent": "HIKARI_RESEARCH_CONSENT",
 }
 
 _FLAG_SETTINGS = {
@@ -79,10 +82,20 @@ class HikariSettings(BaseModel):
     # em andamento. Derrubar uma prova por causa de relógio seria transformar um
     # controle comercial em risco operacional. Desligado por padrão.
     license_strict: bool = False
-    # Quem assina os certificados desta instalação. A instituição é opcional;
-    # vazia, a linha sai do documento.
-    certificate_issuer: str = "Organização do evento"
+    # Quem assina os certificados desta instalação; vazio, assina a organização
+    # do evento, no idioma do certificado. A instituição é opcional; vazia, a
+    # linha sai do documento.
+    certificate_issuer: str = ""
     certificate_institution: str = ""
+    # Idioma de quem ainda não escolheu na própria conta: pt_BR ou en.
+    default_locale: str = "pt_BR"
+    # Canal da organização para dúvidas e pedidos de titulares (LGPD, art. 18).
+    # Aparece no rodapé e no aviso de privacidade; vazio, as telas pedem que o
+    # participante procure a organização do evento.
+    contact_email: str = ""
+    # "platform": the platform asks every competitor to accept the research term;
+    # "external": the organizers collected it elsewhere and answer for it.
+    research_consent: str = "platform"
 
     class Config:
         allow_mutation = False

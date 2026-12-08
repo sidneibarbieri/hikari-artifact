@@ -1,6 +1,7 @@
 from typing import List  # noqa: I001
 
 from flask import abort, render_template, request, url_for
+from flask_babel import gettext, ngettext
 from flask_restx import Namespace, Resource
 from sqlalchemy.sql import and_
 
@@ -525,7 +526,7 @@ class ChallengeAttempt(Resource):
                     "success": True,
                     "data": {
                         "status": "paused",
-                        "message": "{} está pausada.".format(config.ctf_name()),
+                        "message": gettext("%(nome)s is paused.", nome=config.ctf_name()),
                     },
                 },
                 403,
@@ -593,7 +594,7 @@ class ChallengeAttempt(Resource):
                     "success": True,
                     "data": {
                         "status": "ratelimited",
-                        "message": "Você está enviando flags rápido demais. Espere um instante.",
+                        "message": gettext("You are submitting flags too fast. Wait a moment."),
                     },
                 },
                 429,
@@ -613,7 +614,7 @@ class ChallengeAttempt(Resource):
                         "success": True,
                         "data": {
                             "status": "incorrect",
-                            "message": "Você não tem mais tentativas neste desafio.",
+                            "message": gettext("You have no attempts left on this challenge."),
                         },
                     },
                     403,
@@ -628,7 +629,10 @@ class ChallengeAttempt(Resource):
                     clear_standings()
                     clear_challenges()
                 else:
-                    message = f"{message}. A prova terminou: o acerto é conferido, mas não conta ponto."
+                    message = gettext(
+                        "%(mensagem)s. The competition is over: the answer is checked, but scores no points.",
+                        mensagem=message,
+                    )
 
                 log(
                     "submissions",
@@ -662,13 +666,10 @@ class ChallengeAttempt(Resource):
                 if max_tries:
                     # Off by one since fails has changed since it was gotten
                     attempts_left = max_tries - fails - 1
-                    # "Resta 1 tentativa" e "Restam 2 tentativas": o verbo
-                    # concorda com o número, e o competidor lê a frase inteira
-                    # depois de cada erro.
-                    tries_str = (
-                        "Resta 1 tentativa"
-                        if attempts_left == 1
-                        else f"Restam {attempts_left} tentativas"
+                    # O verbo concorda com o número ("Resta 1 tentativa"), e o
+                    # competidor lê a frase inteira depois de cada erro.
+                    tries_str = ngettext(
+                        "%(num)d attempt left", "%(num)d attempts left", attempts_left
                     )
                     # Add a punctuation mark if there isn't one
                     if message[-1] not in "!().;?[]{}":
@@ -700,7 +701,7 @@ class ChallengeAttempt(Resource):
                 "success": True,
                 "data": {
                     "status": "already_solved",
-                    "message": "Sua equipe já resolveu este desafio.",
+                    "message": gettext("Your team has already solved this challenge."),
                 },
             }
 

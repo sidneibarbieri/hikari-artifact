@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: >-
+  Se você usar o Hikari em ensino ou pesquisa, cite o software, com a versão
+  usada, e o artigo abaixo. A citação é condição da licença não comercial
+  (LICENSE, item 4.1).
+type: software
+title: "Hikari: plataforma gamificada de caça a ameaças cibernéticas"
+authors:
+  - family-names: Barbieri
+    given-names: Sidnei
+version: 1.6.0
+date-released: 2026-12-08
+url: "https://sidneibarbieri.github.io/hikari/"
+repository-code: "https://github.com/sidneibarbieri/hikari-artifact"
+license-url: "https://github.com/sidneibarbieri/hikari-artifact/blob/main/LICENSE"
+keywords:
+  - threat hunting
+  - capture the flag
+  - cybersecurity education
+  - SIEM
+preferred-citation:
+  type: conference-paper
+  title: "HIKARI – Desafios Reais, Ameaças Ocultas: Uma Plataforma de Threat Hunting Gamificada"
+  authors:
+    - family-names: Barbieri
+      given-names: Sidnei
+    - family-names: Belo
+      given-names: Bruno Moreira Camargos
+    - family-names: Chahud
+      given-names: Leonardo
+    - family-names: Meneses
+      given-names: Leonardo Vaz de
+    - family-names: Marcondes
+      given-names: Cesar
+    - family-names: Pereira Júnior
+      given-names: Lourenço Alves
+  collection-title: "Anais do XXV Simpósio Brasileiro de Segurança da Informação e de Sistemas Computacionais (SBSeg 2025)"
+  publisher:
+    name: Sociedade Brasileira de Computação
+  year: 2025
+  doi: 10.5753/sbseg.2025.11500

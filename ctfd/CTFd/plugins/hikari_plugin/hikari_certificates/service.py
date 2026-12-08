@@ -6,11 +6,14 @@ from datetime import datetime
 from typing import Optional
 from urllib.parse import urlsplit
 
+from flask_babel import gettext, ngettext
+
 from CTFd.models import Teams, db
 
 from CTFd.plugins.hikari_plugin.hikari_activity.models import HikariActivity
+from CTFd.plugins.hikari_plugin.hikari_competitions.dto import split_credits
 from CTFd.plugins.hikari_plugin.hikari_competitions.models import CompetitionRun
-from CTFd.plugins.hikari_plugin.hikari_competitions.timezone import format_schedule_time
+from CTFd.plugins.hikari_plugin.hikari_competitions.timezone import format_local_date
 from CTFd.plugins.hikari_plugin.hikari_competitions.window import run_on_display
 from CTFd.plugins.hikari_plugin.hikari_feedback.models import FeedbackResponse
 
@@ -84,31 +87,33 @@ def por_codigo(codigo: str) -> Optional[ParticipationCertificate]:
     return ParticipationCertificate.query.filter_by(code=codigo.strip().upper()).first()
 
 
-def _plural(quantidade: int, singular: str, plural: str) -> str:
-    return f"{quantidade} {singular if quantidade == 1 else plural}"
-
-
 def duracao(minutos: int) -> str:
     """"6 horas", "45 minutos", "1 hora e 30 minutos"."""
     horas, resto = divmod(minutos, 60)
-    partes = [_plural(horas, "hora", "horas")] if horas else []
-    if resto or not horas:
-        partes.append(_plural(resto, "minuto", "minutos"))
-    return " e ".join(partes)
+    em_horas = ngettext("%(num)d hour", "%(num)d hours", horas)
+    em_minutos = ngettext("%(num)d minute", "%(num)d minutes", resto)
+    if not horas:
+        return em_minutos
+    if not resto:
+        return em_horas
+    return gettext("%(horas)s and %(minutos)s", horas=em_horas, minutos=em_minutos)
 
 
 def para_exibir(registro: ParticipationCertificate) -> Certificado:
+    edicao = CompetitionRun.query.filter_by(key=registro.competition_key).first()
     return Certificado(
         codigo=registro.code, nome_completo=registro.full_name,
         equipe=registro.team_name, evento=registro.event_name,
-        data=format_schedule_time(registro.held_on).split(" ")[0],
+        data=format_local_date(registro.held_on),
         duracao=duracao(registro.duration_minutes),
-        emitido_em=format_schedule_time(registro.issued_at).split(" ")[0])
+        emitido_em=format_local_date(registro.issued_at),
+        realizacao=split_credits(edicao.organizers) if edicao else [],
+        apoio=split_credits(edicao.supporters) if edicao else [])
 
 
 def emissor_desta_instalacao(url_de_verificacao: str) -> Emissor:
     """Quem assina, pela configuração; onde conferir, pelo endereço em que a instalação responde."""
     configuracao = settings()
-    return Emissor(nome=configuracao.certificate_issuer,
+    return Emissor(nome=configuracao.certificate_issuer or gettext("Event organizers"),
                    instituicao=configuracao.certificate_institution,
                    endereco=urlsplit(url_de_verificacao).netloc)

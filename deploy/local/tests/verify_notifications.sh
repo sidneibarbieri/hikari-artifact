@@ -125,6 +125,7 @@ competitor_password="notif-pw-$stamp"
 reg_code=$(curl -sS -c "$competitor_cookies" -b "$competitor_cookies" \
   -o /dev/null -w '%{http_code}' \
   -X POST "$CTFD_URL/register" \
+  --data-urlencode "hikari_termo_de_pesquisa=aceito" \
   --data-urlencode "name=$competitor_name" \
   --data-urlencode "email=$competitor_email" \
   --data-urlencode "password=$competitor_password" \

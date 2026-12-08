@@ -103,6 +103,55 @@ else
   esac
 fi
 
+# Um ID de exemplo, fora do formato que o Google emite, não acende o botão: o
+# participante iria parar na página "OAuth client was not found".
+botao_de_exemplo=$(hikari_compose -f "$COMPOSE_FILE" exec -T \
+  -e HIKARI_GOOGLE_CLIENT_ID=exemplo.apps.googleusercontent.com \
+  -e HIKARI_GOOGLE_CLIENT_SECRET=exemplo \
+  ctfd env PYTHONPATH=/opt/CTFd python - <<'PY' 2>/dev/null | grep -E '^(PASS|FAIL)'
+from CTFd import create_app
+
+app = create_app()
+cliente = app.test_client()
+html = cliente.get("/login").get_data(as_text=True)
+print("FAIL: a placeholder client ID shows the Google button" if "/auth/google/login" in html
+      else "PASS: a placeholder client ID keeps the Google button hidden")
+with app.app_context():
+    from CTFd.models import Users
+    admin = Users.query.filter_by(type="admin").first()
+with cliente.session_transaction() as sessao:
+    sessao["id"] = admin.id
+painel = cliente.get("/admin/hikari/competitions").get_data(as_text=True)
+print("PASS: the admin panel warns about the malformed client ID" if "hikari-admin-alerta" in painel
+      else "FAIL: no warning about the malformed client ID on the admin panel")
+PY
+)
+echo "$botao_de_exemplo"
+[[ "$botao_de_exemplo" != *FAIL* && $(grep -c '^PASS' <<< "$botao_de_exemplo") == 2 ]] \
+  || { echo "FAIL: malformed Google client ID not rejected and reported"; exit 1; }
+
+# A configured installation must offer the Google button on both entry pages.
+# The check runs in a fresh process with well-formed placeholder credentials,
+# so it holds whatever the running container was started with.
+botao_configurado=$(hikari_compose -f "$COMPOSE_FILE" exec -T \
+  -e HIKARI_GOOGLE_CLIENT_ID=123456789012-exemplo0hikari.apps.googleusercontent.com \
+  -e HIKARI_GOOGLE_CLIENT_SECRET=exemplo \
+  ctfd env PYTHONPATH=/opt/CTFd python - <<'PY' 2>/dev/null | grep -E '^(PASS|FAIL)'
+from CTFd import create_app
+
+app = create_app()
+cliente = app.test_client()
+for pagina in ("/login", "/register"):
+    html = cliente.get(pagina).get_data(as_text=True)
+    tem_botao = 'class="jbtn jbtn-secondary hikari-auth-google"' in html and "/auth/google/login" in html
+    print(f"PASS: {pagina} offers Google sign-in when configured" if tem_botao
+          else f"FAIL: {pagina} lost the Google button although credentials are set")
+PY
+)
+echo "$botao_configurado"
+[[ "$(grep -c '^PASS' <<< "$botao_configurado")" == 2 ]] \
+  || { echo "FAIL: the Google button is missing from a configured installation"; exit 1; }
+
 # With registration closed, Google only signs in existing accounts. A competition
 # that opens registration on the day must not gain accounts before it through
 # the Google button. Google itself is simulated: only the platform's decision

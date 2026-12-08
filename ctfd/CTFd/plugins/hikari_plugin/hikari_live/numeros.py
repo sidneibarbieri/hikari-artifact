@@ -1,5 +1,9 @@
-"""Números como a plateia lê: separador de milhar com ponto, à brasileira."""
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+"""Números como a plateia lê: separador de milhar do idioma de quem lê."""
+
+from babel.numbers import format_decimal
+from flask_babel import get_locale
 
 
 def milhar(valor: int) -> str:
-    return f"{valor:,}".replace(",", ".")
+    return format_decimal(valor, locale=get_locale())

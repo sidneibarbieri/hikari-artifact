@@ -4,16 +4,18 @@
   <div class="container">
     <section class="hikari-challenges-header">
       <div>
-        <p class="hikari-eyebrow">Operação de threat hunting</p>
-        <h1>Desafios</h1>
+        <p class="hikari-eyebrow">{% trans %}Threat hunting operation{% endtrans %}</p>
+        <h1>{% trans %}Challenges{% endtrans %}</h1>
         <p>
-          Resolva investigações, envie flags e desbloqueie novos eventos no SIEM.
-          Cada avanço altera a superfície de análise da competição.
+          {% trans trimmed %}
+          Solve investigations, submit flags and unlock new events in the SIEM.
+          Every step forward changes what the competition gives you to analyze.
+          {% endtrans %}
         </p>
       </div>
       <div class="hikari-challenges-actions">
-        <a class="hikari-action hikari-action-primary" href="{{ url_for('hikariplugin.siem_entrypoint') }}">Abrir SIEM</a>
-        <a class="hikari-action hikari-action-secondary" href="{{ url_for('hikariplugin.hikari_live') }}">Placar ao vivo</a>
+        <a class="hikari-action hikari-action-primary" href="{{ url_for('hikariplugin.siem_entrypoint') }}">{% trans %}Open SIEM{% endtrans %}</a>
+        <a class="hikari-action hikari-action-secondary" href="{{ url_for('hikariplugin.hikari_live') }}">{% trans %}Live scoreboard{% endtrans %}</a>
       </div>
     </section>
 
@@ -38,7 +40,7 @@
       <div x-show="!loaded">
         <div class="min-vh-50 d-flex align-items-center">
           <div class="text-center w-100">
-            <i class="fas fa-circle-notch fa-spin fa-3x fa-fw spinner"></i>
+            <span class="hikari-carregando" role="status" aria-label="{{ _('Loading') }}"></span>
           </div>
         </div>
       </div>
@@ -47,11 +49,8 @@
         <template x-for="(category, idx) in getCategories()" :key="idx">
           <section class="hikari-category-section">
             <div class="category-header">
-              <div>
-                <span>Categoria</span>
-                <h2 x-text="category"></h2>
-              </div>
-              <strong x-text="`${getChallenges(category).length} ${getChallenges(category).length === 1 ? 'desafio' : 'desafios'}`"></strong>
+              <h2 x-text="category"></h2>
+              <strong x-text="`${getChallenges(category).length} ${getChallenges(category).length === 1 ? HIKARI_TEXTOS.challenge_one : HIKARI_TEXTOS.challenge_many}`"></strong>
             </div>
 
             <div class="hikari-challenge-grid">
@@ -63,19 +62,19 @@
                       ...c.tags.map((tag) => `tag-${tag.value.replace(/ /g, '-')}`),
                     ];"
                     :value="c.id" @click="loadChallenge(c.id)"
-                    x-data="{ nivel: c.tags.map((tag) => tag.value).find((valor) => ['Fácil', 'Médio', 'Difícil'].includes(valor)) }"
+                    x-data="{ nivel: c.tags.map((tag) => tag.value).find((valor) => valor in HIKARI_TEXTOS.levels) }"
                 >
                   <span class="hikari-challenge-meta">
-                    <span class="hikari-challenge-status" x-text="c.solved_by_me ? 'Resolvido' : 'Aberto'"></span>
+                    <span class="hikari-challenge-status" x-text="c.solved_by_me ? HIKARI_TEXTOS.solved : HIKARI_TEXTOS.open"></span>
                     <span class="hikari-challenge-level" x-show="nivel" :data-nivel="nivel">
                       <span class="hikari-level-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-                      <span x-text="nivel"></span>
+                      <span x-text="HIKARI_TEXTOS.levels[nivel]"></span>
                     </span>
                   </span>
                   <strong x-text="c.name"></strong>
                   <span class="hikari-challenge-points">
                     <span x-text="c.value"></span>
-                    <small>pontos</small>
+                    <small>{% trans %}points{% endtrans %}</small>
                   </span>
                 </button>
               </template>
@@ -89,8 +88,25 @@
 
 {% block scripts %}
   {{ Assets.js("assets/js/challenges.js") }}
-  {# Os diálogos de compra de dica vêm do pacote do CTFd em inglês; este
-     script os substitui por texto em português, depois que o pacote carrega. #}
-  <script defer src="/plugins/hikari_plugin/assets/dicas.js"></script>
-  <script defer src="/plugins/hikari_plugin/assets/licao.js"></script>
+  {# Os diálogos de dica e de solução comentada leem o texto daqui, no idioma
+     de quem joga; o pacote do CTFd os traria fixos em inglês. #}
+  {% set textos = {
+    "levels": nomes_dos_niveis(),
+    "solved": _("Done"),
+    "open": _("Open"),
+    "challenge_one": _("challenge"),
+    "challenge_many": _("challenges"),
+    "unlock_hint": _("Unlock this hint?"),
+    "unlock_hint_one": _("Unlock this hint for 1 point?"),
+    "unlock_hint_many": _("Unlock this hint for {price} points?"),
+    "unlock_hint_failed": _("The hint could not be unlocked."),
+    "not_enough_points": _("This hint costs more points than your team has. Solve a challenge first."),
+    "lesson_confirm": _("Viewing the solution closes this challenge for your team: it stops scoring, and this cannot be undone.\n\nOpen it anyway?"),
+    "lesson_refused": _("The platform refused the request for the commented solution"),
+    "lesson_close_and_view": _("Close it and view the solution"),
+    "lesson_view": _("View the solution"),
+  } %}
+  <script>Object.assign(window.HIKARI_TEXTOS, {{ textos|tojson }});</script>
+  <script defer src="{{ ativo('dicas.js') }}"></script>
+  <script defer src="{{ ativo('licao.js') }}"></script>
 {% endblock %}

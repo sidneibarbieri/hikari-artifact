@@ -1,10 +1,12 @@
 # Hikari
 
-> **Retrato público da versão v1.3.1.** Contém o programa inteiro, executável
+> **Retrato público da versão v1.6.0.** Contém o programa inteiro, executável
 > e verificável com `make acceptance`. Ficam fora os dados das edições, o
 > conteúdo de desafios escrito por colaboradores e as ferramentas que só curam
-> essas edições. Todos os direitos reservados: é vedado o uso comercial sem
-> negociação prévia e contrato escrito de licença paga com o autor (`LICENSE`).
+> essas edições. Todos os direitos reservados. Ensino e pesquisa sem fins
+> lucrativos: uso gratuito para quem registrar o uso (aba Issues, "Registro de
+> uso não comercial"), citar o software e o artigo (`CITATION.cff`) e manter o
+> crédito visível. Uso comercial: só com contrato de licença paga (`LICENSE`).
 
 Hikari é uma plataforma de treinamento para equipes de defesa. Os competidores
 investigam fluxos de eventos no Kibana e submetem indicadores de comprometimento
@@ -161,7 +163,8 @@ competidores, desafios ou flags de uma execução real.
 | `docs/DATA.md` | Pesquisador | Atividade capturada, fatos do Kibana e esquema do feedback |
 | `docs/ARTIFACT.md` | Revisor | Evidências de execução e escopo operacional |
 
-Toda a documentação está em português, o idioma do público da plataforma.
+A documentação está em português. As telas falam português e inglês, e cada
+pessoa escolhe o idioma no menu; as regras estão em `docs/I18N.md`.
 
 ## Compatibilidade
 
@@ -215,8 +218,13 @@ explícita:
 Copyright (c) 2025-2026 Sidnei Barbieri. Todos os direitos reservados.
 
 É vedado todo uso comercial sem negociação prévia e contrato escrito de licença
-paga com o autor. Ensino e pesquisa sem fins lucrativos dependem de autorização
-escrita, que pode ser gratuita. Os termos completos estão em `LICENSE`.
+paga com o autor. Ensino, pesquisa e avaliação técnica sem fins lucrativos são
+licenciados de graça a quem registrar o uso (formulário "Registro de uso não
+comercial" na aba Issues do repositório público, ou mensagem ao autor), citar
+o software e o artigo indicados em `CITATION.cff` e manter visível o crédito de
+autoria. Os termos completos estão em `LICENSE`.
+
+Registro de programa de computador no INPI: processo BR 51 2026 012310-0.
 
 O Hikari estende o [CTFd](https://github.com/CTFd/CTFd), licenciado sob Apache
 2.0, cuja licença segue em `ctfd/LICENSE`; `NOTICE` separa o que é obra própria

@@ -1,9 +1,9 @@
 /* Shared Hikari design tokens for CTFd theme and plugin pages. */
 
-@import url('fonts.css');
-@import url('tokens.css');
-@import url('cabecalho.css');
-@import url('navegacao.css');
+@import url('fonts.css?v=20261207h');
+@import url('tokens.css?v=20261207h');
+@import url('cabecalho.css?v=20261207h');
+@import url('navegacao.css?v=20261207h');
 
 /* O pacote de estilos do tema público não traz o reset de caixa que o
    Bootstrap normalmente aplica, então todo elemento media em content-box e o
@@ -86,6 +86,10 @@ hr {
 .navbar .nav-link:hover {
     color: var(--hikari-primary) !important;
 }
+/* A tela atual: um fio esmeralda sob o link, como uma aba selecionada. */
+.navbar .nav-link[aria-current="page"] {
+    box-shadow: inset 0 -2px 0 var(--hikari-primary);
+}
 .navbar-brand {
     display: inline-flex;
     align-items: center;
@@ -94,18 +98,17 @@ hr {
     margin-right: 1.4rem;
 }
 .hikari-nav-mark {
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
     object-fit: contain;
-    filter: drop-shadow(0 0 16px rgba(212, 163, 90, 0.26));
 }
 .hikari-nav-wordmark {
     color: var(--hikari-text);
     font-family: var(--hikari-font-display);
-    font-weight: 700;
-    font-size: var(--hikari-size-md);
-    letter-spacing: 0;
+    font-weight: 600;
+    font-size: var(--hikari-size-sm);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
 }
 .navbar-collapse {
     min-width: 0;
@@ -234,6 +237,7 @@ select option {
     background-repeat: no-repeat;
     background-size: 0.85rem 0.85rem;
     padding-right: 2.4rem;
+    appearance: none;
     text-decoration: none !important;
     text-decoration-line: none !important;
     -webkit-text-decoration: none !important;
@@ -272,7 +276,7 @@ select option {
 .hikari-settings-nav,
 .hikari-settings-panel {
     background:
-        linear-gradient(180deg, rgba(18, 27, 39, 0.86), rgba(8, 12, 19, 0.94));
+        linear-gradient(180deg, rgba(var(--hikari-surface-rgb), 0.86), rgba(var(--hikari-bg-rgb), 0.94));
     border: 1px solid var(--hikari-border);
     border-radius: var(--hikari-radius);
 }
@@ -282,6 +286,8 @@ select option {
     padding: 0.55rem;
 }
 .hikari-settings-tabs {
+    display: flex;
+    flex-direction: column;
     gap: 0.4rem;
 }
 .hikari-settings-tabs .nav-link {
@@ -302,7 +308,7 @@ select option {
 .hikari-settings-section {
     margin: 0 0 1rem;
     padding-bottom: 0.8rem;
-    border-bottom: 1px solid rgba(154, 167, 183, 0.16);
+    border-bottom: 1px solid rgba(var(--hikari-muted-rgb), 0.16);
 }
 .hikari-settings-section:not(:first-child) {
     margin-top: 1.6rem;
@@ -377,26 +383,26 @@ select option {
     padding: 0.75rem 1rem;
 }
 .alert-success {
-    background-color: rgba(34, 197, 94, 0.12);
-    border-color: rgba(34, 197, 94, 0.4);
+    background-color: rgba(var(--hikari-success-rgb), 0.12);
+    border-color: rgba(var(--hikari-success-rgb), 0.4);
     color: var(--hikari-success-text);
 }
 .alert-warning {
-    background-color: rgba(245, 158, 11, 0.12);
-    border-color: rgba(245, 158, 11, 0.4);
+    background-color: rgba(var(--hikari-warning-rgb), 0.12);
+    border-color: rgba(var(--hikari-warning-rgb), 0.4);
     color: var(--hikari-warning-text);
 }
 .alert-info,
 .alert-primary,
 .alert-secondary,
 .alert-light {
-    background-color: rgba(18, 27, 39, 0.92);
+    background-color: rgba(var(--hikari-surface-rgb), 0.92);
     border-color: var(--hikari-border);
     color: var(--hikari-text);
 }
 .alert-danger {
-    background-color: rgba(239, 68, 68, 0.12);
-    border-color: rgba(239, 68, 68, 0.4);
+    background-color: rgba(var(--hikari-danger-rgb), 0.12);
+    border-color: rgba(var(--hikari-danger-rgb), 0.4);
     color: var(--hikari-danger-text);
 }
 .alert .btn-close {
@@ -430,13 +436,16 @@ select option {
 }
 .table td,
 .table th {
-    border-color: rgba(154, 167, 183, 0.14);
+    border-color: rgba(var(--hikari-muted-rgb), 0.14);
     padding: 0.78rem 0.9rem;
     vertical-align: middle;
 }
+.table th:not([class*="text-"]) {
+    text-align: start;
+}
 .table-striped > tbody > tr:nth-of-type(odd) > * {
     color: var(--hikari-text);
-    background-color: rgba(18, 27, 39, 0.46);
+    background-color: rgba(var(--hikari-surface-rgb), 0.46);
 }
 .table-hover tbody tr:hover {
     background-color: var(--hikari-primary-soft);
@@ -515,7 +524,7 @@ select option {
 
 .nav-pills .nav-link {
     color: var(--hikari-text);
-    background-color: var(--hikari-surface-2, #142139);
+    background-color: var(--hikari-surface-2);
     border: 1px solid var(--hikari-border);
     border-radius: var(--hikari-radius);
     font-weight: 600;
@@ -523,8 +532,8 @@ select option {
 }
 .nav-pills .nav-link:hover,
 .nav-pills .nav-link:focus-visible {
-    background-color: var(--hikari-surface-3, #1a2944);
-    border-color: rgba(16, 185, 129, 0.45);
+    background-color: var(--hikari-surface-3);
+    border-color: rgba(var(--hikari-primary-rgb), 0.45);
     color: var(--hikari-text);
 }
 .nav-pills .nav-link.active {
@@ -578,15 +587,17 @@ select option {
     gap: 1rem;
     margin: 0 0 0.75rem;
     padding-bottom: 0.55rem;
-    border-bottom: 1px solid rgba(154, 167, 183, 0.16);
+    border-bottom: 1px solid rgba(var(--hikari-muted-rgb), 0.16);
 }
 .category-header span,
 .category-header strong {
+    flex: none;
     color: var(--hikari-text-muted);
     font-size: var(--hikari-size-xs);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0;
+    white-space: nowrap;
 }
 .category-header h2 {
     margin: 0.1rem 0 0;
@@ -607,7 +618,7 @@ select option {
     min-height: 9.25rem;
     padding: 1rem;
     background:
-        linear-gradient(180deg, rgba(18, 27, 39, 0.96), rgba(8, 12, 19, 0.98));
+        linear-gradient(180deg, rgba(var(--hikari-surface-rgb), 0.96), rgba(var(--hikari-bg-rgb), 0.98));
     border: 1px solid var(--hikari-border);
     border-radius: var(--hikari-radius);
     color: var(--hikari-text);
@@ -616,7 +627,7 @@ select option {
 }
 .jchallenge-button:hover,
 .jchallenge-button:focus {
-    border-color: rgba(16, 185, 129, 0.62);
+    border-color: rgba(var(--hikari-primary-rgb), 0.62);
     background-color: var(--hikari-primary-soft);
     transform: translateY(-1px);
     outline: none;
@@ -677,18 +688,18 @@ select option {
 .hikari-level-bars i:nth-child(1) { height: 6px; }
 .hikari-level-bars i:nth-child(2) { height: 9px; }
 .hikari-level-bars i:nth-child(3) { height: 12px; }
-.hikari-challenge-level[data-nivel="Fácil"] { color: var(--hikari-success-text); }
-.hikari-challenge-level[data-nivel="Médio"] { color: var(--hikari-warning-text); }
-.hikari-challenge-level[data-nivel="Difícil"] { color: var(--hikari-danger-text); }
+/* Dificuldade sem semáforo: verde, laranja e vermelho já significam acerto,
+ * alerta e erro. A palavra e o número de barras dizem o nível; a cor é a da marca. */
+.hikari-challenge-level[data-nivel] { color: var(--hikari-text-soft); }
 .hikari-challenge-level[data-nivel="Fácil"] .hikari-level-bars i:nth-child(-n+1),
 .hikari-challenge-level[data-nivel="Médio"] .hikari-level-bars i:nth-child(-n+2),
 .hikari-challenge-level[data-nivel="Difícil"] .hikari-level-bars i:nth-child(-n+3) {
-    background-color: currentColor;
+    background-color: var(--hikari-primary);
 }
 .jchallenge-solved .hikari-challenge-status {
     color: var(--hikari-primary-strong);
-    background-color: rgba(16, 185, 129, 0.10);
-    border-color: rgba(16, 185, 129, 0.24);
+    background-color: rgba(var(--hikari-primary-rgb), 0.10);
+    border-color: rgba(var(--hikari-primary-rgb), 0.24);
 }
 .hikari-challenge-points {
     display: inline-flex;
@@ -704,8 +715,8 @@ select option {
     font-size: var(--hikari-size-2xs);
 }
 .jchallenge-solved {
-    border-color: rgba(16, 185, 129, 0.8);
-    box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.24);
+    border-color: rgba(var(--hikari-primary-rgb), 0.8);
+    box-shadow: inset 0 0 0 1px rgba(var(--hikari-primary-rgb), 0.24);
 }
 
 #challenge-window.modal {
@@ -715,8 +726,8 @@ select option {
     overflow-x: hidden;
     overflow-y: auto;
     background:
-        radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.08), transparent 28rem),
-        rgba(3, 7, 13, 0.86);
+        radial-gradient(circle at 20% 20%, rgba(var(--hikari-primary-rgb), 0.08), transparent 28rem),
+        rgba(var(--hikari-bg-rgb), 0.86);
 }
 #challenge-window .modal-dialog {
     position: relative;
@@ -730,7 +741,7 @@ select option {
     min-height: 0 !important;
     overflow: visible;
     background-color: var(--hikari-surface) !important;
-    border: 1px solid rgba(154, 167, 183, 0.22);
+    border: 1px solid rgba(var(--hikari-muted-rgb), 0.22);
     border-radius: var(--hikari-radius);
 }
 .jchallenge {
@@ -769,6 +780,10 @@ select option {
     gap: 1rem;
     align-items: start;
 }
+.jchallenge-header > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+}
 .jchallenge-kicker {
     margin: 0 0 0.35rem;
     color: var(--hikari-primary-strong);
@@ -790,8 +805,8 @@ select option {
     flex: 0 0 auto;
     padding: 0.45rem 0.62rem;
     color: var(--hikari-accent);
-    background: rgba(212, 163, 90, 0.09);
-    border: 1px solid rgba(212, 163, 90, 0.22);
+    background: rgba(var(--hikari-accent-rgb), 0.09);
+    border: 1px solid rgba(var(--hikari-accent-rgb), 0.22);
     border-radius: var(--hikari-radius-pill);
     font-size: var(--hikari-size-xs);
     font-weight: 800;
@@ -815,7 +830,7 @@ select option {
     padding: 0 0.95rem;
     color: var(--hikari-text);
     background: transparent;
-    border: 1px solid rgba(154, 167, 183, 0.24);
+    border: 1px solid rgba(var(--hikari-muted-rgb), 0.24);
     border-radius: var(--hikari-radius);
     font-weight: 800;
     text-align: center;
@@ -836,7 +851,7 @@ select option {
     display: inline-flex;
     padding: 0.24rem 0.5rem;
     color: var(--hikari-text-muted);
-    border: 1px solid rgba(154, 167, 183, 0.22);
+    border: 1px solid rgba(var(--hikari-muted-rgb), 0.22);
     border-radius: var(--hikari-radius-pill);
     font-size: var(--hikari-size-2xs);
     font-weight: 700;
@@ -851,6 +866,12 @@ select option {
     color: var(--hikari-text);
     line-height: 1.6;
     overflow-wrap: anywhere;
+}
+/* O tema herdado limitava o enunciado a 40vh com rolagem própria: no celular,
+   a leitura do caso virava uma janela dentro da janela. Quem rola é o modal. */
+.jchall-description > .jchall-text {
+    max-height: none;
+    overflow-y: visible;
 }
 .jchall-text img,
 .jchall-text iframe,
@@ -868,11 +889,11 @@ select option {
 }
 .jchallenge-submit-panel {
     padding: 1rem;
-    border: 1px solid rgba(154, 167, 183, 0.16);
+    border: 1px solid rgba(var(--hikari-muted-rgb), 0.16);
     border-radius: var(--hikari-radius);
     background:
-        radial-gradient(320px 160px at 100% 0%, rgba(16, 185, 129, 0.08), transparent 70%),
-        rgba(8, 13, 21, 0.58);
+        radial-gradient(320px 160px at 100% 0%, rgba(var(--hikari-primary-rgb), 0.08), transparent 70%),
+        rgba(var(--hikari-bg-rgb), 0.58);
 }
 .jchallenge-submit-panel h3 {
     margin: 0 0 0.35rem;
@@ -941,8 +962,8 @@ select option {
     width: 100% !important;
     box-sizing: border-box;
     padding: 0.85rem;
-    background-color: rgba(18, 27, 39, 0.58);
-    border: 1px solid rgba(154, 167, 183, 0.16);
+    background-color: rgba(var(--hikari-surface-rgb), 0.58);
+    border: 1px solid rgba(var(--hikari-muted-rgb), 0.16);
     border-radius: var(--hikari-radius);
 }
 .jchallenge-solves {
@@ -1062,22 +1083,22 @@ select option {
 .hikari-team-note {
     margin-top: 1.25rem;
     padding: 0.8rem 0.9rem;
-    border-left: 3px solid var(--hikari-accent);
-    background-color: var(--hikari-accent-soft);
+    border-left: 3px solid var(--hikari-primary);
+    background-color: var(--hikari-primary-soft);
     color: var(--hikari-text-muted);
     font-size: var(--hikari-size-sm);
     line-height: 1.5;
 }
 .hikari-team-captain-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
     margin-top: 1rem;
 }
 /* Lista vazia: uma frase discreta, e não um título que parece conteúdo. */
 .hikari-vazio {
     margin: 1.5rem 0 2.5rem;
-    padding: 1.25rem 1.5rem;
     color: var(--hikari-text-muted);
-    border: 1px dashed var(--hikari-border);
-    border-radius: var(--hikari-radius);
 }
 .hikari-team-directory,
 .hikari-team-requests {
@@ -1119,7 +1140,7 @@ select option {
     height: 1.55rem;
     place-items: center;
     background: var(--hikari-primary-soft);
-    border: 1px solid rgba(16, 185, 129, 0.45);
+    border: 1px solid rgba(var(--hikari-primary-rgb), 0.45);
     border-radius: 50%;
     color: var(--hikari-primary-strong);
     font-size: var(--hikari-size-xs);
@@ -1131,7 +1152,7 @@ select option {
 .hikari-guide-rules {
     padding: 1.1rem 1.2rem;
     background: var(--hikari-surface);
-    border-left: 3px solid var(--hikari-accent);
+    border-left: 3px solid var(--hikari-primary);
 }
 .hikari-guide-rules h2 {
     margin: 0 0 0.6rem;
@@ -1192,7 +1213,7 @@ select option {
 .hikari-query-list div {
     padding: 0.7rem 0.85rem;
     background: var(--hikari-surface-2);
-    border-left: 3px solid var(--hikari-accent);
+    border-left: 3px solid var(--hikari-primary);
     border-radius: 0 var(--hikari-radius) var(--hikari-radius) 0;
 }
 .hikari-query-list dt {
@@ -1308,9 +1329,16 @@ select option {
     }
     .jchallenge-header {
         display: grid;
+        position: relative;
+        padding-right: 2.75rem;
     }
     .jchallenge-meta {
         justify-self: start;
+    }
+    .jchallenge-fechar {
+        position: absolute;
+        top: 0;
+        right: 0;
     }
     .jchall-input-form {
         grid-template-columns: 1fr;
@@ -1341,7 +1369,7 @@ select option {
     }
 }
 
-/* Landing page rendered by apply_branding.sh into the index Page. */
+/* Página inicial e página do questionário: templates de hikari_paginas. */
 .hikari-landing {
     position: relative;
     min-height: calc(100svh - 5rem);
@@ -1360,29 +1388,23 @@ select option {
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(760px 420px at 79% 42%, rgba(16, 185, 129, 0.16), transparent 64%),
-        radial-gradient(780px 460px at 16% 4%, rgba(212, 163, 90, 0.10), transparent 58%),
-        linear-gradient(90deg, rgba(5, 8, 13, 1) 0%, rgba(5, 8, 13, 0.97) 39%, rgba(5, 8, 13, 0.84) 65%, rgba(5, 8, 13, 0.98) 100%);
+        radial-gradient(620px 520px at 75% 50%, rgba(var(--hikari-primary-rgb), 0.07), transparent 70%),
+        linear-gradient(rgba(var(--hikari-muted-rgb), 0.05) 1px, transparent 1px) 0 0 / 72px 72px,
+        linear-gradient(90deg, rgba(var(--hikari-muted-rgb), 0.05) 1px, transparent 1px) 0 0 / 72px 72px,
+        var(--hikari-bg);
+    -webkit-mask-image: radial-gradient(1200px 800px at 70% 50%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(1200px 800px at 70% 50%, #000 40%, transparent 100%);
 }
 .hikari-landing::after {
     content: "";
     position: absolute;
     z-index: 1;
-    right: clamp(2rem, 12vw, 15rem);
+    right: clamp(2rem, 10vw, 13rem);
     top: 50%;
-    width: clamp(24rem, 29vw, 36rem);
-    aspect-ratio: 3 / 4;
-    border: 1px solid rgba(16, 185, 129, 0.58);
-    border-radius: 1.45rem;
-    background:
-        linear-gradient(180deg, rgba(5, 8, 13, 0.02), rgba(5, 8, 13, 0.08)),
-        url("/themes/hikari-theme/static/img/hikari-sword.png") center / cover no-repeat;
-    box-shadow:
-        0 0 0 1px rgba(212, 163, 90, 0.08) inset,
-        0 28px 92px -48px rgba(16, 185, 129, 0.88),
-        0 22px 70px -44px rgba(0, 0, 0, 0.92);
-    transform: translateY(-48%);
-    opacity: 0.96;
+    width: clamp(18rem, 28vw, 30rem);
+    aspect-ratio: 1 / 1;
+    background: url("/themes/hikari-theme/static/img/hikari-marca.svg") center / contain no-repeat;
+    transform: translateY(-50%);
     pointer-events: none;
 }
 .hikari-hero {
@@ -1396,48 +1418,42 @@ select option {
     padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4.5vw, 4rem) 2.4rem;
     text-align: left;
 }
-.hikari-hero-mark {
-    width: clamp(4.6rem, 6vw, 6.4rem);
-    height: auto;
-    margin: 0 0 1rem 0;
-    filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.46));
-}
 .hikari-landing-compact .hikari-hero {
     min-height: calc(100svh - 9rem);
 }
 .hikari-eyebrow {
-    color: var(--hikari-primary);
+    color: var(--hikari-text-muted);
     font-family: var(--hikari-font-display);
     font-size: var(--hikari-size-xs);
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0;
-    margin-bottom: 1.1rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 1.4rem;
 }
 .hikari-wordmark {
     font-family: var(--hikari-font-display);
-    font-size: clamp(4.8rem, 11vw, 8.8rem);
-    font-weight: 700;
-    letter-spacing: 0;
-    margin: 0 0 1rem 0;
+    font-size: clamp(3.2rem, 6.6vw, 5.4rem);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin: 0 0 1.2rem 0;
     color: var(--hikari-text);
-    line-height: 0.86;
-    text-shadow: 0 18px 60px rgba(0, 0, 0, 0.42);
+    line-height: 1;
 }
 .hikari-strapline {
     color: var(--hikari-accent);
     font-family: var(--hikari-font-display);
     font-size: clamp(0.92rem, 1.05vw, 1.04rem);
-    font-weight: 600;
+    font-weight: 500;
     text-transform: none;
-    letter-spacing: 0;
+    letter-spacing: 0.01em;
     margin: 0 0 1.5rem 0;
 }
 .hikari-tagline {
     /* Tom intermediário deliberado: o subtítulo da capa precisa ceder ao
        logotipo acima sem cair para o cinza de texto secundário, que o tornaria
        difícil de ler no primeiro contato com a plataforma. */
-    color: #d6dee8;
+    color: var(--hikari-text-soft);
     font-size: clamp(1rem, 1.2vw, 1.14rem);
     line-height: 1.62;
     max-width: 535px;
@@ -1476,13 +1492,13 @@ select option {
     color: var(--hikari-on-primary);
 }
 .hikari-action-secondary {
-    background-color: rgba(12, 18, 27, 0.74);
-    border-color: rgba(154, 167, 183, 0.32);
+    background-color: rgba(var(--hikari-surface-rgb), 0.74);
+    border-color: rgba(var(--hikari-muted-rgb), 0.32);
     color: var(--hikari-text);
 }
 .hikari-action-secondary:hover {
     background-color: var(--hikari-primary-soft);
-    border-color: rgba(40, 224, 170, 0.58);
+    border-color: rgba(var(--hikari-primary-rgb), 0.58);
     color: var(--hikari-primary-strong);
 }
 .hikari-support {
@@ -1494,11 +1510,11 @@ select option {
     display: grid;
     max-width: min(40rem, 50%);
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid rgba(154, 167, 183, 0.26);
+    border-top: 1px solid rgba(var(--hikari-muted-rgb), 0.26);
 }
 .hikari-support-item {
     padding: 1rem 1.5rem 0 0;
-    border-right: 1px solid rgba(154, 167, 183, 0.16);
+    border-right: 1px solid rgba(var(--hikari-muted-rgb), 0.16);
 }
 .hikari-support-item:last-child {
     border-right: 0;
@@ -1523,21 +1539,15 @@ select option {
         min-height: auto;
         width: 100%;
     }
-    .hikari-landing::before {
-        background:
-            radial-gradient(560px 360px at 66% 35%, rgba(16, 185, 129, 0.16), transparent 64%),
-            linear-gradient(180deg, rgba(5, 8, 13, 0.96) 0%, rgba(5, 8, 13, 0.9) 42%, rgba(5, 8, 13, 1) 100%);
-    }
     .hikari-landing::after {
-        right: -7.5rem;
-        top: 9.5rem;
-        width: 19rem;
-        opacity: 0.3;
+        right: -6rem;
+        top: 8rem;
+        width: 17rem;
+        opacity: 0.12;
         transform: none;
-        border-radius: 1rem;
     }
     .hikari-wordmark {
-        font-size: clamp(3.8rem, 20vw, 5.2rem);
+        font-size: clamp(2.4rem, 12vw, 3.4rem);
     }
     .hikari-hero {
         width: 100%;
@@ -1560,7 +1570,7 @@ select option {
     .hikari-support-item {
         padding: 0.9rem 0;
         border-right: 0;
-        border-bottom: 1px solid rgba(154, 167, 183, 0.16);
+        border-bottom: 1px solid rgba(var(--hikari-muted-rgb), 0.16);
     }
     .hikari-support-item:last-child {
         border-bottom: 0;
@@ -1826,8 +1836,8 @@ select option {
    through border + shadow rather than inverting to a light background. */
 .login-container {
     overflow: hidden;
-    background-color: rgba(12, 18, 27, 0.96) !important;
-    border: 1px solid rgba(154, 167, 183, 0.18);
+    background-color: rgba(var(--hikari-surface-rgb), 0.96) !important;
+    border: 1px solid rgba(var(--hikari-muted-rgb), 0.18);
     border-radius: var(--hikari-radius) !important;
     box-shadow: 0 24px 80px -44px rgba(0, 0, 0, 0.76);
     color: var(--hikari-text);
@@ -1840,17 +1850,29 @@ select option {
     justify-content: center;
     padding: 1.35rem;
     background:
-        radial-gradient(380px 280px at 48% 56%, rgba(16, 185, 129, 0.18), transparent 72%),
-        linear-gradient(180deg, rgba(5, 8, 13, 0.86), rgba(5, 8, 13, 0.98));
+        radial-gradient(360px 300px at 50% 50%, rgba(var(--hikari-primary-rgb), 0.08), transparent 72%),
+        linear-gradient(rgba(var(--hikari-muted-rgb), 0.05) 1px, transparent 1px) 0 0 / 48px 48px,
+        linear-gradient(90deg, rgba(var(--hikari-muted-rgb), 0.05) 1px, transparent 1px) 0 0 / 48px 48px,
+        var(--hikari-bg);
+    border-right: 1px solid var(--hikari-border-soft);
+}
+.login-container .jimg.hikari-auth-marca {
+    width: min(58%, 15rem);
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    filter: none;
+    object-fit: contain;
 }
 .login-container .jimg {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
-    border: 1px solid rgba(16, 185, 129, 0.5);
+    border: 1px solid rgba(var(--hikari-primary-rgb), 0.5);
     border-radius: 1.1rem;
-    box-shadow: 0 24px 74px -42px rgba(16, 185, 129, 0.7);
+    box-shadow: 0 24px 74px -42px rgba(var(--hikari-primary-rgb), 0.7);
     filter: saturate(1.08) contrast(1.04) brightness(0.9);
 }
 .login-container .login-box {
@@ -2133,10 +2155,18 @@ select option {
  * resposta. Mas pedir dica custa pontos: não é a ação que a tela deve sugerir.
  * Passa a ser uma superfície discreta, e o dourado — que já marca a pontuação
  * em todo o produto — assinala que ali há um preço. */
+.jchallenge-hints {
+    margin: 0 !important;
+}
 .jchallenge-hint {
-    background-color: var(--hikari-surface-2);
-    border: 1px solid var(--hikari-border-soft);
-    border-radius: var(--hikari-radius);
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+.jchallenge-hint + .jchallenge-hint {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--hikari-border-soft);
 }
 .jchallenge-hint details > summary {
     color: var(--hikari-accent);
@@ -2164,16 +2194,18 @@ textarea,
    o competidor precisa lê-la, não ser atraído por ela. */
 .jchallenge-lesson {
     margin-top: 1rem;
-    border: 1px solid var(--hikari-border);
+    border: 1px solid rgba(var(--hikari-muted-rgb), 0.16);
     border-radius: var(--hikari-radius);
-    background: var(--hikari-surface-2);
+    background-color: rgba(var(--hikari-surface-rgb), 0.58);
 }
+/* Na coluna estreita da direita, texto e botão empilham: lado a lado, o texto
+   virava uma tira de duas palavras por linha. */
 .jlesson-offer {
     display: flex;
-    gap: 1rem;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 1.15rem;
+    flex-direction: column;
+    gap: 0.85rem;
+    align-items: flex-start;
+    padding: 0.85rem;
 }
 .jlesson-offer strong {
     display: block;
@@ -2243,4 +2275,685 @@ textarea,
 }
 .hikari-mensagens .alert {
     margin-bottom: 0.5rem;
+}
+
+/* Rodapé de todas as telas, em base.html. */
+/* Rodapé institucional: a marca de um lado; privacidade, contato, versão e a
+   base de software do outro. Em telas estreitas, uma coluna centralizada. */
+.hikari-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 2rem;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 1.4rem clamp(1rem, 4vw, 2.5rem);
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-xs);
+    border-top: 1px solid var(--hikari-border);
+}
+.hikari-footer p { margin: 0; }
+.hikari-footer-marca strong {
+    color: var(--hikari-text);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+.hikari-footer-marca span::before {
+    content: "·";
+    margin: 0 0.5rem;
+}
+.hikari-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.4rem;
+}
+.hikari-footer a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--hikari-border);
+    text-underline-offset: 0.2em;
+}
+.hikari-footer a:hover,
+.hikari-footer a:focus-visible {
+    color: var(--hikari-text);
+    text-decoration-color: currentColor;
+}
+@media (max-width: 760px) {
+    .hikari-footer { justify-content: center; text-align: center; }
+    .hikari-footer-links { justify-content: center; }
+}
+
+/* O seletor de idioma é um botão de formulário com a aparência dos links do menu. */
+.hikari-idioma {
+    background: none;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Perfis: prêmios em lista e estado vazio, sem a grade do Bootstrap. */
+.hikari-premios {
+    margin: 0 0 2rem;
+}
+.hikari-premios ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.hikari-premios li {
+    display: grid;
+    grid-template-columns: minmax(10rem, max-content) 1fr auto;
+    align-items: baseline;
+    gap: 0.25rem 1.25rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--hikari-border-soft);
+}
+.hikari-premios li span {
+    color: var(--hikari-text-muted);
+}
+.hikari-premios li em {
+    color: var(--hikari-accent);
+    font-style: normal;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.hikari-action-perigo {
+    background-color: transparent;
+    border-color: rgba(var(--hikari-danger-rgb), 0.45);
+    color: var(--hikari-danger);
+}
+.hikari-action-perigo:hover {
+    background-color: var(--hikari-danger);
+    border-color: var(--hikari-danger);
+    color: var(--hikari-bg);
+}
+
+/* Modais do CTFd (equipe, capitão, convite): o tema não traz o CSS de modal do
+   Bootstrap, então a camada, o diálogo e o botão de fechar vêm daqui. */
+.modal.show {
+    position: fixed;
+    inset: 0;
+    z-index: var(--hikari-camada-modal);
+    overflow-y: auto;
+}
+.modal-backdrop.show {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--hikari-camada-modal) - 1);
+    background: rgba(var(--hikari-bg-rgb), 0.82);
+    backdrop-filter: blur(4px);
+}
+.modal .modal-dialog {
+    max-width: min(34rem, calc(100vw - 2rem));
+    margin: clamp(2rem, 12vh, 7rem) auto;
+}
+.modal .modal-dialog.modal-lg {
+    max-width: min(46rem, calc(100vw - 2rem));
+}
+.modal .modal-content {
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.modal-header,
+.modal-body,
+.modal-footer {
+    padding: 1.25rem 1.5rem;
+}
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--hikari-border-soft);
+}
+.modal-header .modal-action {
+    margin: 0;
+    font-size: var(--hikari-size-lg);
+    text-align: start !important;
+}
+.btn-close {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: var(--hikari-radius);
+    background: transparent;
+    color: var(--hikari-text-muted);
+    filter: none !important;
+}
+.btn-close::before {
+    content: "\00d7";
+    font-size: 1.5rem;
+    line-height: 1;
+}
+.btn-close:hover {
+    background: var(--hikari-surface-2);
+    color: var(--hikari-text);
+}
+
+/* Campo com ação ao lado (link de convite, token de API). */
+.input-group {
+    display: flex;
+    gap: 0.5rem;
+    align-items: stretch;
+}
+.input-group > .form-control {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.delete-token {
+    color: var(--hikari-danger);
+    font-weight: 600;
+}
+
+@media (max-width: 760px) {
+    .hikari-team-captain-actions .hikari-action {
+        width: auto;
+        flex: 1 1 auto;
+    }
+    .hikari-premios li {
+        grid-template-columns: 1fr auto;
+    }
+    .hikari-premios li span {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
+
+/* Fechar a janela do desafio. O tema não carrega o .btn-close do Bootstrap, e
+   sem ele a única saída era o Esc ou um clique fora da janela. */
+.jchallenge-fechar {
+    flex: 0 0 auto;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--hikari-text-muted);
+    background: transparent;
+    border: 1px solid var(--hikari-border-soft);
+    border-radius: var(--hikari-radius-sm);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.jchallenge-fechar:hover,
+.jchallenge-fechar:focus-visible {
+    color: var(--hikari-text);
+    border-color: var(--hikari-border);
+}
+
+/* Indicador de carregamento. Substitui o spinner do Font Awesome, que o tema
+   não carrega e por isso não aparecia. */
+.hikari-carregando {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid rgba(var(--hikari-muted-rgb), 0.25);
+    border-top-color: var(--hikari-primary);
+    border-radius: 50%;
+    animation: hikari-girar 0.8s linear infinite;
+}
+@keyframes hikari-girar {
+    to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hikari-carregando { animation-duration: 2.4s; }
+}
+
+/* Link para o site do competidor ou da equipe. */
+.hikari-site {
+    display: inline-flex;
+    align-items: center;
+    color: var(--hikari-text-muted);
+}
+a:hover > .hikari-site,
+a:focus-visible > .hikari-site {
+    color: var(--hikari-primary-strong);
+}
+.jchallenge-files .hikari-icone {
+    width: 1rem;
+    height: 1rem;
+    vertical-align: -0.15em;
+}
+
+/* Capa: a promessa como título, uma ação principal conforme a sessão e, ao
+   lado, uma caçada real do cenário de demonstração no lugar do monograma. */
+.hikari-capa::after {
+    display: none;
+}
+.hikari-capa-grade {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 4.5vw, 4.5rem);
+    max-width: 80rem;
+    min-height: calc(100svh - 4.5rem);
+    margin: 0 auto;
+    padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 4.5vw, 4rem);
+}
+.hikari-capa .hikari-hero {
+    width: auto;
+    min-height: 0;
+    padding: 0;
+}
+.hikari-capa-marca {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0 0 1.6rem 0;
+}
+.hikari-capa-marca .hikari-wordmark {
+    margin: 0;
+    font-size: var(--hikari-size-sm);
+    font-weight: 600;
+    letter-spacing: 0.32em;
+}
+.hikari-capa-slogan {
+    padding-left: 0.8rem;
+    border-left: 1px solid rgba(var(--hikari-muted-rgb), 0.4);
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-xs);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+.hikari-capa-titulo {
+    max-width: 19ch;
+    margin: 0 0 1.3rem 0;
+    color: var(--hikari-text);
+    font-family: var(--hikari-font-display);
+    font-size: clamp(2.2rem, 3.7vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+.hikari-capa .hikari-tagline {
+    max-width: 34rem;
+    margin-bottom: 1.9rem;
+}
+.hikari-capa .hikari-actions {
+    align-items: center;
+}
+.hikari-capa-link {
+    margin-left: 0.4rem;
+    color: var(--hikari-text-soft);
+    font-weight: 600;
+    text-decoration: none;
+}
+.hikari-capa-link:hover,
+.hikari-capa-link:focus-visible {
+    color: var(--hikari-primary-strong);
+}
+.hikari-capa-edicao {
+    display: grid;
+    gap: 0.2rem;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 2rem;
+    padding: 0.2rem 0 0.2rem 1rem;
+    border-left: 2px solid rgba(var(--hikari-muted-rgb), 0.4);
+}
+.hikari-capa-edicao--running {
+    border-left-color: var(--hikari-primary);
+}
+.hikari-capa-edicao strong {
+    color: var(--hikari-text);
+    font-size: var(--hikari-size-base);
+}
+.hikari-capa-edicao small {
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-sm);
+}
+.hikari-capa-estado {
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-2xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.hikari-capa-edicao--running .hikari-capa-estado {
+    color: var(--hikari-primary-strong);
+}
+
+/* Painel da caçada de demonstração. */
+.hikari-demo {
+    margin: 0;
+    overflow: hidden;
+    background-color: rgba(var(--hikari-surface-rgb), 0.86);
+    border: 1px solid rgba(var(--hikari-muted-rgb), 0.24);
+    border-radius: var(--hikari-radius);
+    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.45);
+}
+.hikari-demo-cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.3rem 1rem;
+    padding: 0.75rem 1.1rem;
+    border-bottom: 1px solid rgba(var(--hikari-muted-rgb), 0.18);
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-2xs);
+}
+.hikari-demo-titulo {
+    color: var(--hikari-text-soft);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.hikari-demo-corpo {
+    display: grid;
+    gap: 1.1rem;
+    padding: 1.1rem 1.1rem 1.2rem;
+}
+.hikari-demo code {
+    color: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.92em;
+}
+.hikari-demo-consulta {
+    margin: 0;
+    padding: 0.6rem 0.75rem;
+    background-color: var(--hikari-bg);
+    border: 1px solid rgba(var(--hikari-muted-rgb), 0.18);
+    border-radius: var(--hikari-radius-sm);
+    color: var(--hikari-text);
+    font-size: var(--hikari-size-sm);
+}
+.hikari-demo-consulta span {
+    margin: 0 0.35rem;
+    color: var(--hikari-text-muted);
+}
+.hikari-demo-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--hikari-size-sm);
+}
+.hikari-demo-tabela th {
+    padding: 0 0.6rem 0.45rem;
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-2xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-align: right;
+    text-transform: uppercase;
+}
+.hikari-demo-tabela td {
+    padding: 0.55rem 0.6rem;
+    border-top: 1px solid rgba(var(--hikari-muted-rgb), 0.14);
+    color: var(--hikari-text-soft);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+.hikari-demo-tabela th:not(:first-child),
+.hikari-demo-tabela td:not(:first-child) {
+    width: 1%;
+    white-space: nowrap;
+}
+/* A coluna do domínio cede espaço quebrando linha, sem depender do tamanho dos
+   textos: o rótulo desce para baixo do domínio e, no limite, o domínio se
+   parte. As colunas numéricas nunca se partem. */
+.hikari-demo-tabela th:first-child,
+.hikari-demo-tabela td:first-child {
+    padding-left: 0.75rem;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.hikari-demo-rotulo {
+    display: inline-block;
+    margin-left: 0.55rem;
+    padding: 0.05rem 0.45rem;
+    border: 1px solid rgba(var(--hikari-muted-rgb), 0.3);
+    border-radius: var(--hikari-radius-pill);
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-2xs);
+    vertical-align: 0.1em;
+}
+.hikari-demo-achado td {
+    background-color: var(--hikari-primary-soft);
+    color: var(--hikari-text);
+}
+.hikari-demo-achado td:first-child {
+    box-shadow: inset 2px 0 0 var(--hikari-primary);
+}
+.hikari-demo-achado .hikari-demo-rotulo {
+    border-color: rgba(var(--hikari-primary-rgb), 0.55);
+    color: var(--hikari-primary-strong);
+}
+.hikari-demo-ritmo p {
+    margin: 0 0 0.4rem;
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-xs);
+}
+.hikari-demo-ritmo svg {
+    display: block;
+    width: 100%;
+    height: 2.6rem;
+}
+.hikari-demo-ritmo line {
+    stroke: rgba(var(--hikari-muted-rgb), 0.45);
+    stroke-dasharray: 3 4;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+.hikari-demo-ritmo circle {
+    fill: var(--hikari-primary);
+}
+.hikari-demo-ritmo .hikari-demo-ritmo-escala {
+    margin: 0.4rem 0 0;
+}
+.hikari-demo-resposta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    padding-top: 0.95rem;
+    border-top: 1px solid rgba(var(--hikari-muted-rgb), 0.18);
+    color: var(--hikari-primary-strong);
+    font-size: var(--hikari-size-sm);
+    font-weight: 600;
+}
+.hikari-demo-resposta::before {
+    content: "";
+    flex: none;
+    width: 0.45rem;
+    height: 0.8rem;
+    margin: 0 0.25rem 0.2rem 0.3rem;
+    border: solid var(--hikari-primary);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.hikari-capa .hikari-support-inner {
+    max-width: 80rem;
+    margin: 0 auto;
+}
+@media (max-width: 980px) {
+    .hikari-capa-grade {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+        padding-top: 3rem;
+    }
+    .hikari-demo {
+        max-width: 36rem;
+    }
+}
+@media (max-width: 760px) {
+    .hikari-capa-titulo {
+        font-size: clamp(2rem, 9vw, 2.6rem);
+    }
+    .hikari-capa-link {
+        margin: 0.4rem 0 0;
+    }
+    .hikari-demo-cabecalho span:last-child {
+        flex-basis: 100%;
+    }
+    .hikari-demo-rotulo {
+        display: none;
+    }
+    .hikari-demo-corpo {
+        padding: 0.9rem 0.8rem 1rem;
+    }
+    .hikari-demo-tabela {
+        font-size: var(--hikari-size-xs);
+    }
+    .hikari-demo-tabela th,
+    .hikari-demo-tabela td {
+        padding-right: 0.4rem;
+        padding-left: 0.4rem;
+    }
+    .hikari-demo-tabela th:first-child,
+    .hikari-demo-tabela td:first-child {
+        padding-left: 0.55rem;
+    }
+    .hikari-capa .hikari-support-inner {
+        max-width: none;
+    }
+}
+
+/* ===== Realização e apoio da edição =====================================
+   Uma linha de texto, sem caixa: o rótulo em cinza, as instituições no tom
+   do texto, separadas por um ponto fino. Repete-se na capa, no telão e no
+   pódio, e some quando a edição não tem nomes cadastrados. */
+.hikari-creditos {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.3rem 0.9rem;
+    margin: 0.9rem 0 0;
+    font-size: var(--hikari-size-sm);
+    line-height: 1.5;
+}
+.hikari-creditos > div { display: contents; }
+.hikari-creditos dt {
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-2xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+}
+.hikari-creditos dd {
+    margin: 0;
+    color: var(--hikari-text);
+    font-weight: 500;
+}
+/* Cada nome inteiro numa linha; o ponto fica no fim do nome anterior, para que
+   nenhuma linha comece por ele. */
+.hikari-creditos dd span { display: inline-block; }
+.hikari-creditos dd span:not(:last-child)::after {
+    content: "·";
+    margin: 0 0.55rem;
+    color: var(--hikari-text-dim);
+}
+.hikari-capa-creditos {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--hikari-border-soft);
+}
+.podio-creditos {
+    width: fit-content;
+    margin: 1.1rem auto 0;
+    text-align: left;
+}
+
+/* Aviso de privacidade: um documento para ler, não um painel. As seções
+   seguem em coluna estreita, separadas por um fio, sem caixa nem barra. */
+.hikari-privacidade { max-width: 46rem; }
+.hikari-privacidade .hikari-guide-rules {
+    margin: 0;
+    padding: 1.4rem 0 0.2rem;
+    background: none;
+    border-left: 0;
+    border-top: 1px solid var(--hikari-border-soft);
+}
+.hikari-privacidade .hikari-guide-rules p { color: var(--hikari-text-soft); }
+.hikari-privacidade .hikari-guide-rules strong { color: var(--hikari-text); font-weight: 600; }
+
+/* O nome da estação é um identificador, em monoespaçada como os domínios do
+   painel: nunca se parte no hífen. */
+.hikari-demo-estacao {
+    color: inherit;
+    white-space: nowrap;
+}
+.hikari-privacidade .hikari-section-heading + .hikari-guide-rules { border-top: 0; padding-top: 0.6rem; }
+/* Na tela estreita, o rótulo vai acima dos nomes: duas colunas espremiam as
+   instituições em fatias de uma palavra. */
+@media (max-width: 760px) {
+    .hikari-creditos { grid-template-columns: minmax(0, 1fr); row-gap: 0.1rem; }
+    .hikari-creditos > div + div dt { margin-top: 0.45rem; }
+}
+
+/* Aviso de privacidade no cadastro: letra pequena, mas com contraste de texto. */
+.hikari-auth-aviso {
+    margin: 1.1rem 0 0;
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-xs);
+    line-height: 1.5;
+    text-align: center;
+}
+.hikari-capa-aviso {
+    max-width: 34rem;
+    margin: 0.9rem 0 0;
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-xs);
+    line-height: 1.5;
+}
+.hikari-capa-aviso a,
+.hikari-auth-aviso a { color: var(--hikari-primary); text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* Termo de consentimento para pesquisa: a caixa no cadastro e a página de
+ * aceite. A caixa é parte do formulário, não letra miúda: mesmo corpo do texto
+ * dos campos, com o link na cor de link. */
+.hikari-termo-caixa {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: start;
+    margin: 0.4rem 0 1.1rem;
+    color: var(--hikari-text-soft);
+    font-size: var(--hikari-size-sm);
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+}
+.hikari-termo-caixa input {
+    width: 1.05rem;
+    height: 1.05rem;
+    margin-top: 0.15rem;
+    accent-color: var(--hikari-primary);
+}
+.hikari-termo-caixa a {
+    color: var(--hikari-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+.hikari-termo-aceite {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hikari-border);
+}
+.hikari-termo-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    align-items: center;
+}
+.hikari-termo-acoes a { color: var(--hikari-text-muted); }
+.hikari-termo-erro {
+    margin: 0 0 1rem;
+    color: var(--hikari-danger-text);
+    font-size: var(--hikari-size-sm);
+}
+.hikari-termo-versao {
+    color: var(--hikari-text-muted);
+    font-size: var(--hikari-size-xs);
 }

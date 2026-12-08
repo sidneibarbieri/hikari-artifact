@@ -9,6 +9,7 @@ Two read-only endpoints behind admin auth:
 from typing import Optional
 
 from flask import Response, render_template, request, stream_with_context
+from flask_babel import gettext
 from werkzeug.exceptions import BadRequest
 
 from CTFd.utils.decorators import admins_only
@@ -22,7 +23,7 @@ def _optional_int(value: str, field_name: str) -> Optional[int]:
     if value == "":
         return None
     if not value.isdecimal():
-        raise BadRequest(f"{field_name} deve ser inteiro")
+        raise BadRequest(gettext("%(campo)s must be an integer", campo=field_name))
     return int(value)
 
 

@@ -9,6 +9,7 @@ instrument it implements, not in the storage layer. Optional fields keep
 
 from typing import Iterable, List, Tuple
 
+from flask_babel import lazy_gettext
 from flask_wtf import FlaskForm
 from wtforms import HiddenField, SelectField, SelectMultipleField, SubmitField, TextAreaField, widgets
 from wtforms.validators import DataRequired, Optional as OptionalValidator
@@ -18,62 +19,62 @@ from CTFd.forms import CTFdCSRF
 
 YEARS_BANDS = [
     ("", "—"),
-    ("none", "Sem experiência prévia"),
-    ("lt_1", "Menos de 1 ano"),
-    ("1_2", "1 a 2 anos"),
-    ("3_5", "3 a 5 anos"),
-    ("6_10", "6 a 10 anos"),
-    ("gt_10", "Mais de 10 anos"),
+    ("none", lazy_gettext("No prior experience")),
+    ("lt_1", lazy_gettext("Less than 1 year")),
+    ("1_2", lazy_gettext("1 to 2 years")),
+    ("3_5", lazy_gettext("3 to 5 years")),
+    ("6_10", lazy_gettext("6 to 10 years")),
+    ("gt_10", lazy_gettext("More than 10 years")),
 ]
 
 PRIMARY_ROLES = [
     ("", "—"),
-    ("student", "Estudante"),
-    ("soc_analyst_t1", "Analista SOC, nível 1"),
-    ("soc_analyst_t2", "Analista SOC, nível 2 ou superior"),
-    ("incident_responder", "Analista de resposta a incidentes"),
-    ("threat_hunter", "Caçador de ameaças (threat hunter)"),
-    ("forensics_analyst", "Analista forense"),
-    ("educator", "Educador ou instrutor"),
-    ("researcher", "Pesquisador"),
-    ("other", "Outro"),
+    ("student", lazy_gettext("Student")),
+    ("soc_analyst_t1", lazy_gettext("SOC analyst, tier 1")),
+    ("soc_analyst_t2", lazy_gettext("SOC analyst, tier 2 or above")),
+    ("incident_responder", lazy_gettext("Incident response analyst")),
+    ("threat_hunter", lazy_gettext("Threat hunting analyst")),
+    ("forensics_analyst", lazy_gettext("Forensics analyst")),
+    ("educator", lazy_gettext("Educator or instructor")),
+    ("researcher", lazy_gettext("Researcher")),
+    ("other", lazy_gettext("Other")),
 ]
 
 PRIOR_CTF_BANDS = [
     ("", "—"),
-    ("0", "Nenhum"),
-    ("1_3", "1 a 3 eventos"),
-    ("4_10", "4 a 10 eventos"),
-    ("gt_10", "Mais de 10 eventos"),
+    ("0", lazy_gettext("None")),
+    ("1_3", lazy_gettext("1 to 3 events")),
+    ("4_10", lazy_gettext("4 to 10 events")),
+    ("gt_10", lazy_gettext("More than 10 events")),
 ]
 
 FORMAL_EDUCATION = [
     ("", "—"),
-    ("none", "Sem formação formal em computação ou segurança"),
-    ("on_the_job", "Aprendizado prático predominante"),
-    ("vendor_certification", "Certificação profissional em tecnologia ou segurança"),
-    ("undergraduate_computing", "Graduação em computação ou área próxima"),
-    ("undergraduate_cyber", "Graduação com foco em segurança cibernética"),
-    ("postgraduate_computing", "Pós-graduação em computação ou área próxima"),
-    ("postgraduate_cyber", "Pós-graduação com foco em segurança cibernética"),
-    ("other", "Outra formação relevante"),
+    ("none", lazy_gettext("No formal education in computing or security")),
+    ("on_the_job", lazy_gettext("Mostly hands-on learning")),
+    ("vendor_certification", lazy_gettext("Professional certification in technology or security")),
+    ("undergraduate_computing", lazy_gettext("Bachelor's degree in computing or a related field")),
+    ("undergraduate_cyber", lazy_gettext("Bachelor's degree focused on cybersecurity")),
+    ("postgraduate_computing", lazy_gettext("Graduate degree in computing or a related field")),
+    ("postgraduate_cyber", lazy_gettext("Graduate degree focused on cybersecurity")),
+    ("other", lazy_gettext("Other relevant education")),
 ]
 
 MITRE_TACTICS = [
-    ("reconnaissance", "Reconhecimento"),
-    ("resource_development", "Preparação de recursos para o ataque"),
-    ("initial_access", "Acesso inicial"),
-    ("execution", "Execução"),
-    ("persistence", "Persistência"),
-    ("privilege_escalation", "Escalação de privilégios"),
-    ("defense_evasion", "Evasão de defesa"),
-    ("credential_access", "Acesso a credenciais"),
-    ("discovery", "Descoberta"),
-    ("lateral_movement", "Movimento lateral"),
-    ("collection", "Coleta"),
-    ("command_and_control", "Comando e controle"),
-    ("exfiltration", "Exfiltração"),
-    ("impact", "Impacto"),
+    ("reconnaissance", lazy_gettext("Reconnaissance")),
+    ("resource_development", lazy_gettext("Resource development")),
+    ("initial_access", lazy_gettext("Initial access")),
+    ("execution", lazy_gettext("Execution")),
+    ("persistence", lazy_gettext("Persistence")),
+    ("privilege_escalation", lazy_gettext("Privilege escalation")),
+    ("defense_evasion", lazy_gettext("Defense evasion")),
+    ("credential_access", lazy_gettext("Credential access")),
+    ("discovery", lazy_gettext("Discovery")),
+    ("lateral_movement", lazy_gettext("Lateral movement")),
+    ("collection", lazy_gettext("Collection")),
+    ("command_and_control", lazy_gettext("Command and control")),
+    ("exfiltration", lazy_gettext("Exfiltration")),
+    ("impact", lazy_gettext("Impact")),
 ]
 
 
@@ -82,7 +83,7 @@ class _MultiCheckbox(SelectMultipleField):
     option_widget = widgets.CheckboxInput()
 
 
-def _score_choices(start: int, end: int, baixo: str = "", alto: str = ""):
+def _score_choices(start: int, end: int, baixo=None, alto=None):
     """Opções numéricas com o significado dos extremos escrito na própria opção.
 
     A legenda da escala fica no cabeçalho do grupo, mas quem responde rola a
@@ -90,18 +91,18 @@ def _score_choices(start: int, end: int, baixo: str = "", alto: str = ""):
     dispensa memória, e é o que separa uma escala respondida com atenção de uma
     escala respondida no chute.
     """
-    opcoes = [("", "— Selecione —")]
+    opcoes = [("", lazy_gettext("— Select —"))]
     for valor in range(start, end + 1):
         rotulo = str(valor)
-        if valor == start and baixo:
-            rotulo = f"{valor} — {baixo}"
-        elif valor == end and alto:
-            rotulo = f"{valor} — {alto}"
+        if valor == start and baixo is not None:
+            rotulo = lazy_gettext("%(valor)s — %(ancora)s", valor=valor, ancora=baixo)
+        elif valor == end and alto is not None:
+            rotulo = lazy_gettext("%(valor)s — %(ancora)s", valor=valor, ancora=alto)
         opcoes.append((str(valor), rotulo))
     return opcoes
 
 
-def _score5(label, baixo="", alto=""):
+def _score5(label, baixo=None, alto=None):
     return SelectField(
         label,
         choices=_score_choices(1, 5, baixo, alto),
@@ -109,7 +110,7 @@ def _score5(label, baixo="", alto=""):
     )
 
 
-def _score7(label, baixo="", alto=""):
+def _score7(label, baixo=None, alto=None):
     return SelectField(
         label,
         choices=_score_choices(1, 7, baixo, alto),
@@ -117,7 +118,7 @@ def _score7(label, baixo="", alto=""):
     )
 
 
-def _score10(label, baixo="", alto=""):
+def _score10(label, baixo=None, alto=None):
     return SelectField(
         label,
         choices=_score_choices(0, 10, baixo, alto),
@@ -137,25 +138,49 @@ class FeedbackForm(FlaskForm):
 
     phase = HiddenField(default="post", validators=[DataRequired()])
 
-    years_cyber_experience = _optional_select("Tempo de experiência em segurança cibernética", YEARS_BANDS)
-    primary_role = _optional_select("Função principal", PRIMARY_ROLES)
-    prior_ctf_count = _optional_select("Participações anteriores em CTF", PRIOR_CTF_BANDS)
-    years_soc_experience = _optional_select("Tempo em SOC ou função equivalente", YEARS_BANDS)
-    formal_education = _optional_select("Maior formação concluída ou em andamento", FORMAL_EDUCATION)
+    years_cyber_experience = _optional_select(
+        lazy_gettext("Time of experience in cybersecurity"),
+        YEARS_BANDS)
+    primary_role = _optional_select(lazy_gettext("Main role"), PRIMARY_ROLES)
+    prior_ctf_count = _optional_select(lazy_gettext("Previous CTF participations"), PRIOR_CTF_BANDS)
+    years_soc_experience = _optional_select(
+        lazy_gettext("Time in a SOC or equivalent role"),
+        YEARS_BANDS)
+    formal_education = _optional_select(
+        lazy_gettext("Highest education completed or in progress"),
+        FORMAL_EDUCATION)
 
-    self_cyber_defense_analyst = _score5("Investigar alertas, logs e evidências de defesa cibernética", baixo="não consigo fazer", alto="consigo fazer sozinho")
-    self_incident_responder = _score5("Conduzir resposta técnica a incidentes", baixo="não consigo fazer", alto="consigo fazer sozinho")
-    self_threat_warning_analyst = _score5("Interpretar indícios de ameaça e priorizar alertas", baixo="não consigo fazer", alto="consigo fazer sozinho")
-    self_forensics_analyst = _score5("Analisar evidências forenses de sistemas e redes", baixo="não consigo fazer", alto="consigo fazer sozinho")
-    self_vuln_assessment_analyst = _score5("Avaliar vulnerabilidades e impacto operacional", baixo="não consigo fazer", alto="consigo fazer sozinho")
+    self_cyber_defense_analyst = _score5(
+        lazy_gettext("Investigate alerts, logs and cyber defense evidence"),
+        baixo=lazy_gettext("I cannot do it"), alto=lazy_gettext("I can do it on my own"))
+    self_incident_responder = _score5(
+        lazy_gettext("Lead the technical response to incidents"),
+        baixo=lazy_gettext("I cannot do it"), alto=lazy_gettext("I can do it on my own"))
+    self_threat_warning_analyst = _score5(
+        lazy_gettext("Interpret threat indicators and prioritize alerts"),
+        baixo=lazy_gettext("I cannot do it"), alto=lazy_gettext("I can do it on my own"))
+    self_forensics_analyst = _score5(
+        lazy_gettext("Analyze forensic evidence from systems and networks"),
+        baixo=lazy_gettext("I cannot do it"), alto=lazy_gettext("I can do it on my own"))
+    self_vuln_assessment_analyst = _score5(
+        lazy_gettext("Assess vulnerabilities and operational impact"),
+        baixo=lazy_gettext("I cannot do it"), alto=lazy_gettext("I can do it on my own"))
 
-    tool_kibana = _score5("Kibana / Elastic", baixo="nunca usei", alto="consigo ensinar")
-    tool_kql = _score5("Escrita de consultas KQL", baixo="nunca usei", alto="consigo ensinar")
-    tool_attack_framework = _score5("Reconhecimento de etapas de uma cadeia de ataque", baixo="nunca usei", alto="consigo ensinar")
-    tool_other_siem = _score5("Uso de outro SIEM, como Splunk ou Sentinel", baixo="nunca usei", alto="consigo ensinar")
+    tool_kibana = _score5(
+        lazy_gettext("Kibana / Elastic"),
+        baixo=lazy_gettext("never used it"), alto=lazy_gettext("I can teach it"))
+    tool_kql = _score5(
+        lazy_gettext("Writing KQL queries"),
+        baixo=lazy_gettext("never used it"), alto=lazy_gettext("I can teach it"))
+    tool_attack_framework = _score5(
+        lazy_gettext("Recognizing the stages of an attack chain"),
+        baixo=lazy_gettext("never used it"), alto=lazy_gettext("I can teach it"))
+    tool_other_siem = _score5(
+        lazy_gettext("Using another SIEM, such as Splunk or Sentinel"),
+        baixo=lazy_gettext("never used it"), alto=lazy_gettext("I can teach it"))
 
     mitre_tactics_practised = _MultiCheckbox(
-        "Etapas da cadeia de ataque investigadas durante a competição",
+        lazy_gettext("Attack chain stages investigated during the competition"),
         choices=MITRE_TACTICS,
         validators=[OptionalValidator()],
     )
@@ -163,61 +188,101 @@ class FeedbackForm(FlaskForm):
     # As âncoras agora aparecem na própria opção, então o rótulo dispensa a
     # legenda entre parênteses que o competidor teria de reler a cada item.
     tlx_mental_demand = _score7(
-        "Esforço mental exigido pelos desafios",
-        baixo="esforço baixo", alto="esforço alto")
+        lazy_gettext("Mental effort the challenges required"),
+        baixo=lazy_gettext("low effort"), alto=lazy_gettext("high effort"))
     tlx_temporal_demand = _score7(
-        "Pressão de tempo durante a competição",
-        baixo="pressão baixa", alto="pressão alta")
+        lazy_gettext("Time pressure during the competition"),
+        baixo=lazy_gettext("low pressure"), alto=lazy_gettext("high pressure"))
     tlx_performance = _score7(
-        "Quanto você conseguiu fazer do que pretendia nos desafios",
-        baixo="consegui muito pouco", alto="consegui tudo")
+        lazy_gettext("How much of what you intended in the challenges you managed to do"),
+        baixo=lazy_gettext("very little"), alto=lazy_gettext("all of it"))
     tlx_effort = _score7(
-        "Esforço geral para concluir os desafios",
-        baixo="esforço baixo", alto="esforço alto")
+        lazy_gettext("Overall effort to complete the challenges"),
+        baixo=lazy_gettext("low effort"), alto=lazy_gettext("high effort"))
     tlx_frustration = _score7(
-        "Frustração sentida durante a competição",
-        baixo="nenhuma frustração", alto="muita frustração")
+        lazy_gettext("Frustration felt during the competition"),
+        baixo=lazy_gettext("no frustration"), alto=lazy_gettext("a lot of frustration"))
 
-    sus_would_use_frequently = _score5("Eu usaria o Hikari em outros treinamentos", baixo="discordo totalmente", alto="concordo totalmente")
-    sus_unnecessarily_complex = _score5("Achei o Hikari mais complexo do que precisava ser", baixo="discordo totalmente", alto="concordo totalmente")
-    sus_easy_to_use = _score5("Achei o Hikari fácil de usar", baixo="discordo totalmente", alto="concordo totalmente")
-    sus_needed_support = _score5("Eu precisaria de suporte técnico para usar o Hikari", baixo="discordo totalmente", alto="concordo totalmente")
-    sus_functions_well_integrated = _score5("As partes do Hikari funcionam de forma integrada", baixo="discordo totalmente", alto="concordo totalmente")
-    sus_too_much_inconsistency = _score5("Percebi inconsistências na experiência de uso", baixo="discordo totalmente", alto="concordo totalmente")
-    sus_quick_to_learn = _score5("A maioria das pessoas aprenderia a usar o Hikari rapidamente", baixo="discordo totalmente", alto="concordo totalmente")
-    sus_cumbersome = _score5("Achei o Hikari trabalhoso de usar", baixo="discordo totalmente", alto="concordo totalmente")
-    sus_felt_confident = _score5("Senti confiança ao usar o Hikari", baixo="discordo totalmente", alto="concordo totalmente")
-    sus_needed_to_learn_a_lot = _score5("Precisei aprender muitas coisas antes de conseguir usar o Hikari", baixo="discordo totalmente", alto="concordo totalmente")
+    sus_would_use_frequently = _score5(
+        lazy_gettext("I would use Hikari in other trainings"),
+        baixo=lazy_gettext("strongly disagree"), alto=lazy_gettext("strongly agree"))
+    sus_unnecessarily_complex = _score5(
+        lazy_gettext("I found Hikari more complex than it needed to be"),
+        baixo=lazy_gettext("strongly disagree"), alto=lazy_gettext("strongly agree"))
+    sus_easy_to_use = _score5(
+        lazy_gettext("I found Hikari easy to use"),
+        baixo=lazy_gettext("strongly disagree"), alto=lazy_gettext("strongly agree"))
+    sus_needed_support = _score5(
+        lazy_gettext("I would need technical support to use Hikari"),
+        baixo=lazy_gettext("strongly disagree"), alto=lazy_gettext("strongly agree"))
+    sus_functions_well_integrated = _score5(
+        lazy_gettext("The parts of Hikari work together well"),
+        baixo=lazy_gettext("strongly disagree"), alto=lazy_gettext("strongly agree"))
+    sus_too_much_inconsistency = _score5(
+        lazy_gettext("I noticed inconsistencies in the experience of using it"),
+        baixo=lazy_gettext("strongly disagree"), alto=lazy_gettext("strongly agree"))
+    sus_quick_to_learn = _score5(
+        lazy_gettext("Most people would learn to use Hikari quickly"),
+        baixo=lazy_gettext("strongly disagree"), alto=lazy_gettext("strongly agree"))
+    sus_cumbersome = _score5(
+        lazy_gettext("I found Hikari cumbersome to use"),
+        baixo=lazy_gettext("strongly disagree"), alto=lazy_gettext("strongly agree"))
+    sus_felt_confident = _score5(
+        lazy_gettext("I felt confident using Hikari"),
+        baixo=lazy_gettext("strongly disagree"), alto=lazy_gettext("strongly agree"))
+    sus_needed_to_learn_a_lot = _score5(
+        lazy_gettext("I needed to learn a lot of things before I could use Hikari"),
+        baixo=lazy_gettext("strongly disagree"), alto=lazy_gettext("strongly agree"))
 
-    learning_log_analysis = _score5("Análise de logs", baixo="não melhorei", alto="melhorei muito")
-    learning_pattern_correlation = _score5("Correlação entre fontes de dados", baixo="não melhorei", alto="melhorei muito")
-    learning_hypothesis_generation = _score5("Geração de hipóteses", baixo="não melhorei", alto="melhorei muito")
-    learning_tool_fluency = _score5("Uso do Kibana e da linguagem KQL", baixo="não melhorei", alto="melhorei muito")
-    learning_time_to_detect = _score5("Rapidez para detectar um ataque", baixo="não melhorei", alto="melhorei muito")
-    learning_documentation = _score5("Registro do que foi investigado", baixo="não melhorei", alto="melhorei muito")
+    learning_log_analysis = _score5(
+        lazy_gettext("Log analysis"),
+        baixo=lazy_gettext("did not improve"), alto=lazy_gettext("improved a lot"))
+    learning_pattern_correlation = _score5(
+        lazy_gettext("Correlation across data sources"),
+        baixo=lazy_gettext("did not improve"), alto=lazy_gettext("improved a lot"))
+    learning_hypothesis_generation = _score5(
+        lazy_gettext("Hypothesis generation"),
+        baixo=lazy_gettext("did not improve"), alto=lazy_gettext("improved a lot"))
+    learning_tool_fluency = _score5(
+        lazy_gettext("Using Kibana and the KQL language"),
+        baixo=lazy_gettext("did not improve"), alto=lazy_gettext("improved a lot"))
+    learning_time_to_detect = _score5(
+        lazy_gettext("Speed in detecting an attack"),
+        baixo=lazy_gettext("did not improve"), alto=lazy_gettext("improved a lot"))
+    learning_documentation = _score5(
+        lazy_gettext("Recording what was investigated"),
+        baixo=lazy_gettext("did not improve"), alto=lazy_gettext("improved a lot"))
 
-    realism_attack_chain = _score5("Realismo da cadeia de ataque", baixo="pouco parecido", alto="muito parecido")
-    realism_telemetry = _score5("Realismo dos logs e eventos disponíveis no SIEM", baixo="pouco parecido", alto="muito parecido")
-    realism_pace = _score5("Realismo do ritmo e da pressão", baixo="pouco parecido", alto="muito parecido")
+    realism_attack_chain = _score5(
+        lazy_gettext("Realism of the attack chain"),
+        baixo=lazy_gettext("not much alike"), alto=lazy_gettext("very much alike"))
+    realism_telemetry = _score5(
+        lazy_gettext("Realism of the logs and events available in the SIEM"),
+        baixo=lazy_gettext("not much alike"), alto=lazy_gettext("very much alike"))
+    realism_pace = _score5(
+        lazy_gettext("Realism of the pace and pressure"),
+        baixo=lazy_gettext("not much alike"), alto=lazy_gettext("very much alike"))
 
     nps_recommend = _score10(
-        "Qual é a probabilidade de recomendar o Hikari em treinamentos de defesa cibernética?",
-        baixo="não recomendaria", alto="recomendaria com certeza")
+        lazy_gettext("How likely are you to recommend Hikari for cyber defense trainings?"),
+        baixo=lazy_gettext("would not recommend"), alto=lazy_gettext("would certainly recommend"))
 
     most_valuable_technique = TextAreaField(
-        "Qual técnica ou procedimento mais contribuiu para resolver os desafios? Cite um exemplo.",
+        lazy_gettext("Which technique or procedure helped most in solving the challenges? "
+                     "Give an example."),
         validators=[OptionalValidator()],
     )
     biggest_learning_blocker = TextAreaField(
-        "Qual foi o principal obstáculo durante a competição e como ele poderia ser reduzido?",
+        lazy_gettext("What was the main obstacle during the competition, and how could it "
+                     "be reduced?"),
         validators=[OptionalValidator()],
     )
     other_comments = TextAreaField(
-        "Quer contar mais alguma coisa? (opcional)",
+        lazy_gettext("Anything else you want to tell us? (optional)"),
         validators=[OptionalValidator()],
     )
 
-    submit = SubmitField("Enviar respostas")
+    submit = SubmitField(lazy_gettext("Submit answers"))
 
 
 # Visual grouping for the template. Each tuple is (section_id, title,
@@ -226,8 +291,9 @@ class FeedbackForm(FlaskForm):
 FIELD_GROUPS: Tuple[Tuple[str, str, str, Tuple[str, ...]], ...] = (
     (
         "background",
-        "Perfil e exposição prévia",
-        "Conte sua experiência anterior. Isso ajuda a comparar respostas de pessoas com trajetórias diferentes.",
+        lazy_gettext("Profile and prior exposure"),
+        lazy_gettext("Tell us about your previous experience. It helps compare answers from "
+                     "people with different backgrounds."),
         (
             "years_cyber_experience",
             "primary_role",
@@ -238,8 +304,9 @@ FIELD_GROUPS: Tuple[Tuple[str, str, str, Tuple[str, ...]], ...] = (
     ),
     (
         "nice_self",
-        "Autoavaliação de competência",
-        "Avalie o quanto você consegue fazer cada tarefa. Escala: 1 = não consigo fazer; 5 = consigo fazer sozinho.",
+        lazy_gettext("Competence self-assessment"),
+        lazy_gettext("Rate how well you can do each task. Scale: 1 = I cannot do it; 5 = I "
+                     "can do it on my own."),
         (
             "self_cyber_defense_analyst",
             "self_incident_responder",
@@ -250,8 +317,9 @@ FIELD_GROUPS: Tuple[Tuple[str, str, str, Tuple[str, ...]], ...] = (
     ),
     (
         "tool_fluency",
-        "Fluência em ferramentas",
-        "Diga o quanto você conhece cada ferramenta. Escala: 1 = nunca usei; 5 = consigo ensinar outra pessoa.",
+        lazy_gettext("Tool fluency"),
+        lazy_gettext("Say how well you know each tool. Scale: 1 = never used it; 5 = I can "
+                     "teach someone else."),
         (
             "tool_kibana",
             "tool_kql",
@@ -261,14 +329,15 @@ FIELD_GROUPS: Tuple[Tuple[str, str, str, Tuple[str, ...]], ...] = (
     ),
     (
         "tactics",
-        "Táticas de ataque praticadas",
-        "Marque as etapas que você reconheceu ou investigou durante a competição.",
+        lazy_gettext("Attack tactics practiced"),
+        lazy_gettext("Mark the stages you recognized or investigated during the competition."),
         ("mitre_tactics_practised",),
     ),
     (
         "tlx",
-        "Carga de trabalho percebida",
-        "Responda sobre o esforço que a competição exigiu de você. Cada item mostra o que significam o 1 e o 7.",
+        lazy_gettext("Perceived workload"),
+        lazy_gettext("Answer about the effort the competition demanded from you. Each item "
+                     "shows what 1 and 7 mean."),
         (
             "tlx_mental_demand",
             "tlx_temporal_demand",
@@ -279,8 +348,9 @@ FIELD_GROUPS: Tuple[Tuple[str, str, str, Tuple[str, ...]], ...] = (
     ),
     (
         "sus",
-        "Usabilidade percebida",
-        "Responda sobre a experiência de uso do Hikari. Escala: 1 = discordo totalmente; 5 = concordo totalmente.",
+        lazy_gettext("Perceived usability"),
+        lazy_gettext("Answer about your experience using Hikari. Scale: 1 = strongly "
+                     "disagree; 5 = strongly agree."),
         (
             "sus_would_use_frequently",
             "sus_unnecessarily_complex",
@@ -296,8 +366,9 @@ FIELD_GROUPS: Tuple[Tuple[str, str, str, Tuple[str, ...]], ...] = (
     ),
     (
         "learning",
-        "Melhoria percebida de habilidades",
-        "Compare o quanto você sabia antes e depois da competição. Escala: 1 = não melhorei; 5 = melhorei muito.",
+        lazy_gettext("Perceived skill improvement"),
+        lazy_gettext("Compare how much you knew before and after the competition. Scale: 1 "
+                     "= did not improve; 5 = improved a lot."),
         (
             "learning_log_analysis",
             "learning_pattern_correlation",
@@ -309,8 +380,9 @@ FIELD_GROUPS: Tuple[Tuple[str, str, str, Tuple[str, ...]], ...] = (
     ),
     (
         "realism",
-        "Realismo",
-        "Avalie o quanto o exercício se parece com o trabalho real. Escala: 1 = pouco parecido; 5 = muito parecido.",
+        lazy_gettext("Realism"),
+        lazy_gettext("Rate how much the exercise resembles real work. Scale: 1 = not much "
+                     "alike; 5 = very much alike."),
         (
             "realism_attack_chain",
             "realism_telemetry",
@@ -319,14 +391,15 @@ FIELD_GROUPS: Tuple[Tuple[str, str, str, Tuple[str, ...]], ...] = (
     ),
     (
         "advocacy",
-        "Recomendação",
-        "Use 0 se você não recomendaria e 10 se recomendaria com certeza.",
+        lazy_gettext("Recommendation"),
+        lazy_gettext("Use 0 if you would not recommend it and 10 if you would certainly "
+                     "recommend it."),
         ("nps_recommend",),
     ),
     (
         "reflections",
-        "Observações opcionais",
-        "Registre apenas fatos ou exemplos que as escalas anteriores não capturam.",
+        lazy_gettext("Optional remarks"),
+        lazy_gettext("Record only facts or examples the previous scales do not capture."),
         (
             "most_valuable_technique",
             "biggest_learning_blocker",

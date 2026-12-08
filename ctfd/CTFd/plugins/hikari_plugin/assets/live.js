@@ -26,6 +26,7 @@
   // O relógio da prova fica sempre à vista. Nos últimos dez minutos ele muda de
   // tom, e no último minuto pulsa: é quando a plateia precisa sentir o fim.
   const RETA_FINAL_SECONDS = 600;
+  const UM_DIA_SECONDS = 24 * 60 * 60;
   const ULTIMO_MINUTO_SECONDS = 60;
   const AUTENTICADO = root.dataset.liveAutenticado === "true";
   const ACERTOS_VISIVEIS = 8;
@@ -38,11 +39,19 @@
   let firstRender = true;
   let deadline = null;
 
-  const timelineColors = ["#34d399", "#d4a35a", "#5ddeff", "#a7f3d0", "#fbbf24"];
-  const milhar = new Intl.NumberFormat("pt-BR");
+  const estiloDaRaiz = getComputedStyle(document.documentElement);
+  const timelineColors = ["--hikari-primary", "--hikari-accent", "--hikari-info", "--hikari-text", "--hikari-text-muted"]
+    .map(token => estiloDaRaiz.getPropertyValue(token).trim());
+  const IDIOMA = document.documentElement.lang;
+  const milhar = new Intl.NumberFormat(IDIOMA);
+  const traduzir = window.hikariTexto;
 
   function pontos(valor) {
-    return `${milhar.format(valor)} pts`;
+    return traduzir("points_short", { pontos: milhar.format(valor) });
+  }
+
+  function desafios(quantidade) {
+    return traduzir(quantidade === 1 ? "challenge_count_one" : "challenge_count_many", { n: quantidade });
   }
 
   // Cada número vai com a frase que diz o que ele conta: sem ela, a plateia lê
@@ -74,7 +83,7 @@
     caixa.className = "live-niveis";
     const texto = document.createElement("p");
     texto.className = "live-niveis-legenda";
-    texto.textContent = `Por nível, ${legenda}`;
+    texto.textContent = traduzir("by_level", { legenda });
     caixa.append(texto);
     contagens.forEach(function (nivel) {
       const linha = document.createElement("div");
@@ -84,8 +93,8 @@
       const preenchimento = document.createElement("span");
       preenchimento.style.setProperty("--live-width", `${nivel.total ? Math.round((nivel.solved * 100) / nivel.total) : 0}%`);
       trilha.append(preenchimento);
-      linha.append(textSpan(nivel.level, "live-nivel-nome"), trilha,
-                   textSpan(`${nivel.solved} de ${nivel.total}`, "live-nivel-conta"));
+      linha.append(textSpan(nivel.name, "live-nivel-nome"), trilha,
+                   textSpan(traduzir("x_of_y", { x: nivel.solved, y: nivel.total }), "live-nivel-conta"));
       caixa.append(linha);
     });
     return caixa;
@@ -94,33 +103,24 @@
   function renderLider(board) {
     if (!selectors.lider) return;
     const lider = board.leader;
-    // Antes do primeiro ponto o lugar do líder fica reservado, como os degraus
-    // do pódio: vazio e anunciado, e não escondido.
-    selectors.lider.closest(".live-bloco").classList.toggle("live-bloco--vago", !lider);
-    if (!lider) {
-      const vago = document.createElement("p");
-      vago.className = "live-lider-nome live-lider-nome--vago";
-      vago.textContent = "Em aberto";
-      const nota = document.createElement("p");
-      nota.className = "live-bloco-nota";
-      nota.textContent = "A liderança aparece com o primeiro ponto da competição.";
-      selectors.lider.replaceChildren(vago, nota);
-      return;
-    }
+    // Antes do primeiro ponto o pódio já anuncia os lugares vagos; o cartão
+    // do líder sai e o panorama da competição ocupa a linha inteira.
+    selectors.lider.closest(".live-bloco").hidden = !lider;
+    if (!lider) return;
     const nome = document.createElement("p");
     nome.className = "live-lider-nome";
     nome.textContent = lider.name;
     const vantagem = lider.advantage === null
-      ? numero("sem perseguidor ainda", "—")
-      : numero(`à frente de ${lider.second_name}`, `+${milhar.format(lider.advantage)}`, " pts");
+      ? numero(traduzir("no_chaser"), "—")
+      : numero(traduzir("ahead_of", { equipe: lider.second_name }), `+${milhar.format(lider.advantage)}`, ` ${traduzir("points_unit")}`);
     selectors.lider.replaceChildren(
       nome,
       numeros([
-        numero("pontos", milhar.format(lider.score)),
-        numero("desafios resolvidos", lider.solved_challenges, ` de ${board.published_challenges}`),
+        numero(traduzir("points"), milhar.format(lider.score)),
+        numero(traduzir("challenges_solved"), lider.solved_challenges, ` ${traduzir("of_total", { total: board.published_challenges })}`),
         vantagem,
       ]),
-      niveis(lider.levels, "resolvidos pelo líder"),
+      niveis(lider.levels, traduzir("solved_by_leader")),
       ultimoAcerto(lider)
     );
   }
@@ -129,7 +129,7 @@
     const linha = document.createElement("p");
     linha.className = "live-lider-ultimo";
     if (!lider.last_solve) return linha;
-    linha.append("Último acerto: ", textStrong(lider.last_solve), ` · ${horario(lider.last_solve_at)}`);
+    linha.append(`${traduzir("last_solve")} `, textStrong(lider.last_solve), ` · ${horario(lider.last_solve_at)}`);
     return linha;
   }
 
@@ -142,8 +142,8 @@
     const legenda = document.createElement("p");
     legenda.className = "live-niveis-legenda";
     legenda.textContent = ondas.released.length
-      ? `Fases da investigação abertas: ${ondas.released.length} de ${ondas.total}, com ${milhar.format(eventos)} eventos no SIEM`
-      : `Fases da investigação: ${ondas.total}, abertas a partir da largada`;
+      ? traduzir("phases_open", { abertas: ondas.released.length, total: ondas.total, eventos: milhar.format(eventos) })
+      : traduzir("phases_closed", { total: ondas.total });
     const trilha = document.createElement("ol");
     trilha.className = "live-fases-trilha";
     for (let fase = 1; fase <= ondas.total; fase += 1) {
@@ -151,8 +151,9 @@
       const aberta = ondas.released[fase - 1];
       passo.className = aberta ? "live-fase live-fase--aberta" : "live-fase";
       passo.title = aberta
-        ? `Fase ${fase}: ${milhar.format(aberta.event_count)} eventos${aberta.team_name ? `, aberta por ${aberta.team_name}` : ", aberta na largada"}`
-        : `Fase ${fase}: ainda fechada`;
+        ? traduzir(aberta.team_name ? "phase_opened_by" : "phase_opened_at_start",
+                { fase, eventos: milhar.format(aberta.event_count), equipe: aberta.team_name })
+        : traduzir("phase_closed", { fase });
       trilha.append(passo);
     }
     caixa.append(legenda, trilha);
@@ -165,10 +166,10 @@
     caixa.className = "live-pulso";
     const rotulo = document.createElement("p");
     rotulo.className = "live-pulso-rotulo";
-    rotulo.textContent = "Pulso da investigação";
+    rotulo.textContent = traduzir("pulse");
     const lista = numeros([
-      numero("pessoas investigando agora", milhar.format(dados.investigating_now)),
-      numero("buscas no SIEM na última hora", milhar.format(dados.siem_queries_last_hour)),
+      numero(traduzir("investigating_now"), milhar.format(dados.investigating_now)),
+      numero(traduzir("siem_queries_last_hour"), milhar.format(dados.siem_queries_last_hour)),
     ]);
     caixa.append(rotulo, lista);
     return caixa;
@@ -178,13 +179,13 @@
     if (!selectors.geral) return;
     selectors.geral.replaceChildren(
       numeros([
-        numero("equipes", milhar.format(board.active_teams)),
-        numero("competidores", milhar.format(board.active_users)),
-        numero("desafios já resolvidos por alguma equipe", board.solved_challenges, ` de ${board.published_challenges}`),
+        numero(traduzir(board.active_teams === 1 ? "team" : "teams"), milhar.format(board.active_teams)),
+        numero(traduzir(board.active_users === 1 ? "competitor" : "competitors"), milhar.format(board.active_users)),
+        numero(traduzir("challenges_solved_by_any"), board.solved_challenges, ` ${traduzir("of_total", { total: board.published_challenges })}`),
       ]),
       pulso(board.pulse),
       fases(board.waves),
-      niveis(board.levels, "resolvidos por ao menos uma equipe")
+      niveis(board.levels, traduzir("solved_by_any"))
     );
   }
 
@@ -201,9 +202,9 @@
     renderGeral(board);
     publicados = board.published_challenges;
     renderStandings(selectors.teams, board.team_standings,
-                    "Nenhuma equipe pontuou ainda.");
+                    traduzir("no_team_scored"));
     renderStandings(selectors.users, board.individual_standings,
-                    "Nenhum competidor pontuou ainda.");
+                    traduzir("no_competitor_scored"));
     renderSolves(selectors.solves, board.recent_solves);
     renderPodio(board.podio);
     rememberPositions(board.team_standings);
@@ -212,7 +213,7 @@
       selectors.timeline,
       selectors.timelineLegend,
       board.timeline,
-      board.team_standings.slice(0, 5)
+      board.team_standings.filter((equipe) => equipe.solves > 0).slice(0, 5)
     );
     // Os momentos da prova (fase nova, primeiro acerto, troca de líder) vivem em
     // outro módulo, que só precisa saber que o placar mudou.
@@ -234,17 +235,44 @@
     if (!container) {
       return;
     }
-    // Posição só existe para quem pontuou: "#1 com 0 pts" no telão anuncia um
-    // líder que não há.
-    standings = standings.filter((item) => item.score > 0);
+    // Posição só existe para quem acertou: "#1 com 0 pts", ou com o saldo de
+    // pontos iniciais do treino, anuncia no telão um líder que não há.
+    standings = standings.filter((item) => item.solves > 0);
     if (!standings.length) {
       container.replaceChildren(aviso(vazio));
       return;
     }
     const maxScore = Math.max(1, ...standings.map((item) => item.score));
+    const antes = alturasDasLinhas(container);
     container.replaceChildren(
       ...standings.map((item, indice) => standingRow(item, maxScore, empateCom(standings, indice)))
     );
+    deslizar(container, antes);
+  }
+
+  // Ultrapassagem: cada linha sai de onde estava e desliza até a posição nova
+  // (técnica FLIP). Quem pediu menos movimento ao sistema vê só a troca.
+  const MENOS_MOVIMENTO = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function alturasDasLinhas(container) {
+    const alturas = new Map();
+    container.querySelectorAll("[data-conta]").forEach((linha) => {
+      alturas.set(linha.dataset.conta, linha.getBoundingClientRect().top);
+    });
+    return alturas;
+  }
+
+  function deslizar(container, antes) {
+    if (MENOS_MOVIMENTO.matches || !antes.size) return;
+    container.querySelectorAll("[data-conta]").forEach((linha) => {
+      const topo = antes.get(linha.dataset.conta);
+      const distancia = topo === undefined ? 0 : topo - linha.getBoundingClientRect().top;
+      if (Math.abs(distancia) < 1) return;
+      linha.animate(
+        [{ transform: `translateY(${distancia}px)` }, { transform: "none" }],
+        { duration: 700, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" }
+      );
+    });
   }
 
   // O empate é dito na própria linha, com o horário que o decide.
@@ -256,20 +284,25 @@
   }
 
   function horario(valor) {
-    return new Date(valor).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    return new Date(valor).toLocaleTimeString(IDIOMA, { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   }
 
   function standingRow(item, maxScore, empatado) {
     const row = document.createElement("div");
     row.className = "live-rank-row";
-    // Only a climb is marked. On a projector, pointing at the team that fell
-    // would be the one thing a scoreboard should never do.
-    if (climbed(item)) {
-      row.classList.add("live-rank-row--subiu");
-    }
+    row.dataset.conta = String(item.account_id);
 
     const position = document.createElement("span");
     position.textContent = `#${item.position}`;
+    // Only a climb is marked. On a projector, pointing at the team that fell
+    // would be the one thing a scoreboard should never do.
+    const subida = posicoesGanhas(item);
+    if (subida > 0) {
+      row.classList.add("live-rank-row--subiu");
+      const seta = textSpan(`▲${subida}`, "live-subida");
+      seta.setAttribute("aria-label", traduzir("climbed", { posicoes: subida }));
+      position.append(seta);
+    }
 
     const main = document.createElement("div");
     main.className = "live-rank-main";
@@ -291,13 +324,14 @@
     const meta = document.createElement("span");
     meta.className = "live-rank-meta";
     // "Desafios", como no bloco do líder: a mesma palavra para o mesmo número.
-    meta.textContent = `${item.solves} ${item.solves === 1 ? "desafio" : "desafios"}`;
+    meta.textContent = desafios(item.solves);
     if (publicados && item.solves >= publicados) {
-      meta.prepend(textSpan("Concluiu tudo", "live-selo-concluiu"), " ");
+      meta.prepend(textSpan(traduzir("completed_all"), "live-selo-concluiu"), " ");
     }
     if (empatado && item.score_reached_at) {
-      const empate = textSpan(`empate · ${horario(item.score_reached_at)}`, "live-empate");
-      empate.title = `Empatada em pontos; chegou a essa pontuação às ${horario(item.score_reached_at)}. Fica à frente quem chegou antes.`;
+      const chegada = horario(item.score_reached_at);
+      const empate = textSpan(traduzir("tie_short", { hora: chegada }), "live-empate");
+      empate.title = traduzir("tie_long", { hora: chegada });
       meta.append(empate);
     }
 
@@ -310,7 +344,7 @@
       return;
     }
     if (!solves.length) {
-      container.replaceChildren(aviso("Nenhum acerto registrado."));
+      container.replaceChildren(aviso(traduzir("no_solves")));
       return;
     }
     const rows = solves.slice(0, ACERTOS_VISIVEIS).map((solve) => {
@@ -335,7 +369,7 @@
     if (solve.first_blood) {
       const badge = document.createElement("span");
       badge.className = "live-first-blood";
-      badge.textContent = "Primeira a resolver";
+      badge.textContent = traduzir("first_blood");
       title.append(" ", badge);
     }
     const detail = document.createElement("p");
@@ -371,17 +405,16 @@
     const cartao = document.createElement("article");
     cartao.className = `live-degrau live-degrau--${lugar}`;
     cartao.append(insignia(lugar === 1 ? "trofeu" : "medalha", "live-degrau-insignia"),
-                  textSpan(`${lugar}º`, "live-degrau-lugar"));
+                  textSpan(traduzir("place", { n: lugar }), "live-degrau-lugar"));
     if (!equipe) {
       cartao.classList.add("live-degrau--vago");
-      cartao.append(textStrong("Em aberto", "live-degrau-nome"),
-                    textSpan("aguardando pontuação", "live-degrau-pontos"));
+      cartao.append(textSpan(traduzir("awaiting_score"), "live-degrau-pontos"));
       return cartao;
     }
     if (!firstRender && donosDosDegraus[lugar - 1] !== equipe.account_id) {
       cartao.classList.add("live-degrau--chegou");
     }
-    const acertos = `${equipe.solves} ${equipe.solves === 1 ? "desafio" : "desafios"}`;
+    const acertos = desafios(equipe.solves);
     cartao.append(textStrong(equipe.name, "live-degrau-nome"),
                   textSpan(`${pontos(equipe.score)} · ${acertos}`, "live-degrau-pontos"));
     return cartao;
@@ -403,8 +436,8 @@
 
   // Antes da largada não há classificação, nem provisória.
   function tituloDoPodio(anuncio) {
-    if (anuncio.final) return "Pódio final";
-    return anuncio.mostra_classificacao ? "Pódio provisório" : "Pódio";
+    if (anuncio.final) return traduzir("podium_final");
+    return traduzir(anuncio.mostra_classificacao ? "podium_provisional" : "podium");
   }
 
   function renderPodio(podio) {
@@ -412,7 +445,7 @@
       return;
     }
     setText(selectors.podioTitulo, tituloDoPodio(podio.anuncio));
-    setText(selectors.podioDesfecho, podio.desfecho || "Sobe ao pódio quem pontuar primeiro.");
+    setText(selectors.podioDesfecho, podio.desfecho || traduzir("podium_pending"));
     selectors.degraus.replaceChildren(...LUGARES.map((lugar) => degrau(podio.degraus[lugar - 1], lugar)));
     selectors.destaques.replaceChildren(...podio.destaques.map(destaque));
     donosDosDegraus = podio.degraus.map((equipe) => equipe.account_id);
@@ -432,7 +465,7 @@
       // fica só com a grade, e a legenda é onde cabe dizer o porquê — dentro do
       // SVG um parágrafo não seria renderizado.
       if (legend) {
-        legend.replaceChildren(aviso("A evolução aparece após os primeiros acertos."));
+        legend.replaceChildren(aviso(traduzir("timeline_pending")));
       }
       return;
     }
@@ -469,7 +502,7 @@
       path.style.setProperty("--live-line", color);
       path.dataset.team = standing.name;
       const title = document.createElementNS(SVG_NS, "title");
-      title.textContent = `${standing.name}: ${pontos(standing.score)}, ${standing.solves} ${standing.solves === 1 ? "desafio" : "desafios"}`;
+      title.textContent = `${standing.name}: ${pontos(standing.score)}, ${desafios(standing.solves)}`;
       path.append(title);
       svg.append(path);
 
@@ -500,7 +533,7 @@
       label.setAttribute("x", (padding.left - 12).toFixed(1));
       label.setAttribute("y", (y + 4).toFixed(1));
       label.setAttribute("text-anchor", "end");
-      label.textContent = score.toLocaleString("pt-BR");
+      label.textContent = score.toLocaleString(IDIOMA);
       svg.append(label);
     }
   }
@@ -514,7 +547,7 @@
       label.setAttribute("x", (padding.left + ratio * (width - padding.left - padding.right)).toFixed(1));
       label.setAttribute("y", (height - 12).toFixed(1));
       label.setAttribute("text-anchor", ["start", "middle", "end"][ratio * 2]);
-      label.textContent = new Date(instante).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      label.textContent = new Date(instante).toLocaleTimeString(IDIOMA, { hour: "2-digit", minute: "2-digit" });
       svg.append(label);
     });
   }
@@ -532,7 +565,7 @@
     const name = document.createElement("strong");
     name.textContent = `#${standing.position} ${standing.name}`;
     const solves = document.createElement("span");
-    solves.textContent = `${standing.solves} ${standing.solves === 1 ? "desafio" : "desafios"}`;
+    solves.textContent = desafios(standing.solves);
     main.append(name, solves);
 
     const score = document.createElement("span");
@@ -581,7 +614,7 @@
     if (!value) {
       return "-";
     }
-    return new Date(value).toLocaleString("pt-BR", {
+    return new Date(value).toLocaleString(IDIOMA, {
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
@@ -618,6 +651,15 @@
   }
 
   function relogio(segundos) {
+    // Acima de um dia, "285:27:46" obriga a fazer conta; dias, horas e minutos
+    // se leem de relance. O segundo volta a importar quando falta menos de um dia.
+    if (segundos >= UM_DIA_SECONDS) {
+      return traduzir("countdown_days", {
+        dias: Math.floor(segundos / UM_DIA_SECONDS),
+        horas: Math.floor((segundos % UM_DIA_SECONDS) / 3600),
+        minutos: Math.floor((segundos % 3600) / 60),
+      });
+    }
     const horas = Math.floor(segundos / 3600);
     const minutos = Math.floor((segundos % 3600) / 60);
     const resto = String(segundos % 60).padStart(2, "0");
@@ -632,8 +674,8 @@
     const item = document.createElement("span");
     item.className = "live-minha-vizinho";
     item.append(textSpan(rotulo, "live-minha-rotulo"),
-                textStrong(`${linha.position}º ${linha.name}`),
-                textSpan(`${sinal}${milhar.format(linha.gap)} pts`, "live-minha-gap"));
+                textStrong(`${traduzir("place", { n: linha.position })} ${linha.name}`),
+                textSpan(`${sinal}${pontos(linha.gap)}`, "live-minha-gap"));
     return item;
   }
 
@@ -644,17 +686,17 @@
     const principal = document.createElement("div");
     principal.className = "live-minha-principal";
     principal.append(
-      textSpan("Sua equipe", "live-minha-rotulo"),
+      textSpan(traduzir("your_team"), "live-minha-rotulo"),
       textStrong(posicao.name, "live-minha-nome"),
-      textSpan(`${posicao.position}º de ${milhar.format(posicao.total)}`, "live-minha-posicao"),
-      textSpan(`${milhar.format(posicao.score)} pts`, "live-minha-pontos")
+      textSpan(traduzir("place_of_total", { n: posicao.position, total: milhar.format(posicao.total) }), "live-minha-posicao"),
+      textSpan(pontos(posicao.score), "live-minha-pontos")
     );
     const disputa = document.createElement("div");
     disputa.className = "live-minha-disputa";
-    if (posicao.above) disputa.append(vizinho("para alcançar", posicao.above, "+"));
-    if (posicao.below) disputa.append(vizinho("logo atrás", posicao.below, "−"));
+    if (posicao.above) disputa.append(vizinho(traduzir("to_catch"), posicao.above, "+"));
+    if (posicao.below) disputa.append(vizinho(traduzir("right_behind"), posicao.below, "−"));
     if (posicao.gap_to_leader) {
-      disputa.append(textSpan(`a ${milhar.format(posicao.gap_to_leader)} pts do líder`, "live-minha-lider"));
+      disputa.append(textSpan(traduzir("behind_leader", { pontos: pontos(posicao.gap_to_leader) }), "live-minha-lider"));
     }
     selectors.minha.replaceChildren(principal, disputa);
   }
@@ -671,9 +713,9 @@
     );
   }
 
-  function climbed(item) {
+  function posicoesGanhas(item) {
     const before = previousPositions.get(item.account_id);
-    return !firstRender && before !== undefined && item.position < before;
+    return !firstRender && before !== undefined ? Math.max(0, before - item.position) : 0;
   }
 
   function solveKey(solve) {

@@ -1,0 +1,4 @@
+{# Ícones de traço da interface: símbolos de static/img/icones.svg, coloridos pelo CSS. #}
+{% macro icone(nome) -%}
+<svg class="hikari-icone" aria-hidden="true"><use href="/themes/hikari-theme/static/img/icones.svg#{{ nome }}"/></svg>
+{%- endmacro %}

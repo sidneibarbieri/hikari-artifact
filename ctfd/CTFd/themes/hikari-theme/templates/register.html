@@ -4,15 +4,15 @@
   <div class="container login-container">
     <div class="box">
       <div class="imgbox">
-        <img src="/themes/hikari-theme/static/img/hikari-sword.png" alt="" class="jimg">
+        <img src="/themes/hikari-theme/static/img/hikari-marca.svg?v={{ versao }}" alt="" class="jimg hikari-auth-marca">
       </div>
     </div>
 
     <div class="box login-box">
 
         <div>
-          <h2>Crie uma conta</h2>
-          <p>Já tem uma conta? <a href="{{url_for('auth.login')}}">Faça o login</a></p>
+          <h2>{% trans %}Create an account{% endtrans %}</h2>
+          <p>{% trans entrada=url_for('auth.login') %}Already have an account? <a href="{{ entrada }}">Log in</a>{% endtrans %}</p>
 	</div>
 
         {% with form = Forms.auth.RegistrationForm() %}
@@ -26,25 +26,29 @@
                 class="",
                 value=name,
                 autocomplete="username",
-                aria_label="Nome de usuário",
-                placeholder="Nome de usuário"
+                aria_label=_('Username'),
+                placeholder=_('Username')
               ) }}
             </div>
 
             <div class="jform-control mb-3">
-              {{ form.email(class="", value=email, autocomplete="email", aria_label="E-mail", placeholder="E-mail") }}
+              {{ form.email(class="", value=email, autocomplete="email", aria_label=_('Email'), placeholder=_('Email')) }}
             </div>
 
             <div class="jform-control mb-3">
-              {{ form.password(class="", value=password, autocomplete="new-password", aria_label="Senha", placeholder="Senha") }}
+              {{ form.password(class="", value=password, autocomplete="new-password", aria_label=_('Password'), placeholder=_('Password')) }}
             </div>
 
             {{ form.nonce() }}
 
             {{ render_extra_fields(form.extra) }}
 
+            {% if termo_de_pesquisa_exigido() %}
+            {% include "hikari-termo-caixa.html" %}
+            {% endif %}
+
             <div class="">
-                <button type="submit" class="jbtn">Criar conta</button>
+                <button type="submit" class="jbtn">{% trans %}Create account{% endtrans %}</button>
             </div>
 
             {% if Configs.tos_or_privacy %}
@@ -52,9 +56,9 @@
                 <div class="col-md-12 text-center">
                   <small class="text-muted text-center">
                     {% trans trimmed privacy_link=Configs.privacy_link, tos_link=Configs.tos_link %}
-                    Ao se registrar, você concorda com a
-                    <a href="{{ privacy_link }}" target="_blank">política de privacidade</a>
-                    e os <a href="{{ tos_link }}" target="_blank">termos de uso</a>
+                    By registering, you agree to the
+                    <a href="{{ privacy_link }}" target="_blank">privacy policy</a>
+                    and the <a href="{{ tos_link }}" target="_blank">terms of service</a>
                     {% endtrans %}
                   </small>
                 </div>
@@ -64,7 +68,7 @@
         {% endwith %}
 
         {% if hikari_google_enabled %}
-          <div class="hikari-auth-divider" role="presentation"><span>ou</span></div>
+          <div class="hikari-auth-divider" role="presentation"><span>{% trans %}or{% endtrans %}</span></div>
           <a class="jbtn jbtn-secondary hikari-auth-google" href="{{ url_for('hikariplugin.auth_google_login') }}">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
               <path fill="#FFC107" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.79 2.72v2.26h2.9c1.7-1.56 2.69-3.86 2.69-6.62z"/>
@@ -72,8 +76,14 @@
               <path fill="#4CAF50" d="M3.95 10.7A5.41 5.41 0 0 1 3.66 9c0-.59.1-1.17.29-1.7V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.04l2.99-2.34z"/>
               <path fill="#1976D2" d="M9 3.58c1.32 0 2.5.46 3.44 1.35l2.58-2.58A9 9 0 0 0 9 0 9 9 0 0 0 .96 4.96l2.99 2.34C4.66 5.17 6.65 3.58 9 3.58z"/>
             </svg>
-            <span>Cadastrar com Google</span>
+            <span>{% trans %}Register with Google{% endtrans %}</span>
           </a>
+        {% endif %}
+
+        {# Vale para o formulário e para o Google: a conta nasce aqui, e o que a
+           plataforma registra de quem compete está dito antes, não depois. #}
+        {% if not Configs.tos_or_privacy and not termo_de_pesquisa_exigido() %}
+        <p class="hikari-auth-aviso">{% trans %}By creating an account, you confirm you have read the <a href="/privacidade">privacy notice</a>: what the platform records while you compete and how that data is used in research.{% endtrans %}</p>
         {% endif %}
 
         {% include "components/errors.html" %}

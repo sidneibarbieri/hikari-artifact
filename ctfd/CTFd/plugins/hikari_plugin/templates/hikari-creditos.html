@@ -1,0 +1,12 @@
+{# Quem realiza e quem apoia a edição em curso. Aparece na capa, no telão e
+   no pódio; sem nomes cadastrados, não ocupa espaço. #}
+{% if hikari_window and (hikari_window.organizers or hikari_window.supporters) %}
+<dl class="hikari-creditos{% if creditos_classe %} {{ creditos_classe }}{% endif %}">
+  {% if hikari_window.organizers %}
+  <div><dt>{% trans %}Organized by{% endtrans %}</dt><dd>{% for nome in hikari_window.organizers %}<span>{{ nome }}</span>{% endfor %}</dd></div>
+  {% endif %}
+  {% if hikari_window.supporters %}
+  <div><dt>{% trans %}Supported by{% endtrans %}</dt><dd>{% for nome in hikari_window.supporters %}<span>{{ nome }}</span>{% endfor %}</dd></div>
+  {% endif %}
+</dl>
+{% endif %}

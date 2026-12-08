@@ -1,0 +1,28 @@
+{# Texto do termo de consentimento para pesquisa, versão 1. Mudar o sentido
+   deste texto exige subir VERSAO_DO_TERMO em hikari_consentimento/servico.py:
+   quem aceitou a versão anterior aceita de novo. #}
+<section class="hikari-guide-rules" aria-labelledby="termo-quem">
+  <h2 id="termo-quem">{% trans %}Who collects and who uses{% endtrans %}</h2>
+  <p>{% trans %}The organization running this competition collects the data and answers for it. Its research team uses the data for teaching and scientific studies.{% endtrans %}</p>
+</section>
+<section class="hikari-guide-rules" aria-labelledby="termo-plataforma">
+  <h2 id="termo-plataforma">{% trans %}On the platform, with your name{% endtrans %}</h2>
+  <p>{% trans %}Your username and team appear on the scoreboard, and your name goes on the participation certificate. Email and the other account details are used to run the competition and to contact you about it.{% endtrans %}</p>
+</section>
+<section class="hikari-guide-rules" aria-labelledby="termo-pesquisa">
+  <h2 id="termo-pesquisa">{% trans %}In research, without your name{% endtrans %}</h2>
+  <ul>
+    <li>{% trans %}What is used: the records listed in the privacy notice, that is, team, submissions, hints and solutions opened, SIEM searches, sign-ins and, if you answer it, the questionnaire.{% endtrans %}</li>
+    <li>{% trans %}How it leaves the platform: each person and each team becomes a code. Name, email, organization and network address are removed before the data reaches researchers.{% endtrans %}</li>
+    <li>{% trans %}How it is published: in papers, theses and reports about competitions and learning, with aggregated results or codes. No publication names you. Text you typed is reviewed before any excerpt is quoted.{% endtrans %}</li>
+  </ul>
+</section>
+<section class="hikari-guide-rules" aria-labelledby="termo-seguranca">
+  <h2 id="termo-seguranca">{% trans %}Security and incidents{% endtrans %}</h2>
+  <p>{% trans %}The organizers protect the data with the measures described in the privacy notice. No system is free of risk: if an incident exposes personal data, the organizers notify the people affected and the national data protection authority (ANPD), as the LGPD requires.{% endtrans %}</p>
+</section>
+<section class="hikari-guide-rules" aria-labelledby="termo-escolha">
+  <h2 id="termo-escolha">{% trans %}Your choice{% endtrans %}</h2>
+  <p>{% trans %}Taking part in this competition requires accepting this term. If you do not agree, do not create the account. You may withdraw consent at any time through the organizers: your data then stops entering new analyses. Results already published, which do not identify you, stay as they are.{% endtrans %}</p>
+  <p class="hikari-termo-versao">{% trans versao=versao_do_termo %}Term version {{ versao }}. The platform records the version you accepted and when.{% endtrans %}</p>
+</section>

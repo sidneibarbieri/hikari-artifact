@@ -1,6 +1,7 @@
 import secrets
 
 from flask import Blueprint, abort, redirect, render_template, request, url_for
+from flask_babel import gettext
 
 from CTFd.cache import clear_team_session, clear_user_session
 from CTFd.exceptions import TeamTokenExpiredException, TeamTokenInvalidException
@@ -68,14 +69,14 @@ def invite():
 
     user = get_current_user_attrs()
     if user.team_id:
-        errors.append("Você já está em uma equipe e não pode entrar em outra.")
+        errors.append(gettext("You are already in a team and cannot join another."))
 
     try:
         team = Teams.load_invite_code(code)
     except TeamTokenExpiredException:
         abort(403, description="Este convite expirou.")
     except TeamTokenInvalidException:
-        abort(403, description="Este convite não é válido.")
+        abort(403, description=gettext("This invitation is invalid."))
 
     team_size_limit = get_config("team_size", default=0)
 
@@ -141,7 +142,7 @@ def new():
     if bool(get_config("team_creation", default=True)) is False:
         abort(
             403,
-            description="A criação de equipes está desativada. Entre em uma equipe existente.",
+            description=gettext("Team creation is disabled. Join an existing team."),
         )
 
     num_teams_limit = int(get_config("num_teams", default=0))
@@ -149,12 +150,12 @@ def new():
     if num_teams_limit and num_teams >= num_teams_limit:
         abort(
             403,
-            description=f"O limite de {num_teams_limit} equipes foi atingido. Entre em uma equipe existente.",
+            description=gettext("The limit of %(limite)s teams has been reached. Join an existing team.", limite=num_teams_limit),
         )
 
     user = get_current_user_attrs()
     if user.team_id:
-        errors.append("Você já está em uma equipe e não pode entrar em outra.")
+        errors.append(gettext("You are already in a team and cannot join another."))
 
     if request.method == "GET":
         team_size_limit = get_config("team_size", default=0)
@@ -184,9 +185,9 @@ def new():
 
         existing_team = Teams.query.filter_by(name=teamname).first()
         if existing_team:
-            errors.append("Esse nome de equipe já está em uso.")
+            errors.append(gettext("This team name is already taken."))
         if not teamname:
-            errors.append("Esse nome de equipe não é válido.")
+            errors.append(gettext("This team name is invalid."))
 
         # Process additional user fields
         fields = {}
@@ -197,7 +198,7 @@ def new():
         for field_id, field in fields.items():
             value = request.form.get(f"fields[{field_id}]", "").strip()
             if field.required is True and (value is None or value == ""):
-                errors.append("Preencha todos os campos obrigatórios.")
+                errors.append(gettext("Fill in all required fields."))
                 break
 
             if field.field_type == "boolean":
@@ -235,13 +236,13 @@ def new():
             valid_country = True
 
         if valid_website is False:
-            errors.append("O site precisa ser um endereço começando com http ou https.")
+            errors.append(gettext("The website must be an address starting with http or https."))
         if valid_affiliation is False:
-            errors.append("Informe uma afiliação mais curta.")
+            errors.append(gettext("Enter a shorter affiliation."))
         if valid_country is False:
-            errors.append("País inválido.")
+            errors.append(gettext("Invalid country."))
         if valid_bracket is False:
-            errors.append("Escolha uma chave válida.")
+            errors.append(gettext("Choose a valid bracket."))
 
         if errors:
             return render_template("teams/new_team.html", errors=errors), 403

@@ -2,7 +2,7 @@
 
 {% block stylesheets %}
 {{ super() }}
-<link rel="stylesheet" href="/plugins/hikari_plugin/assets/theme.css">
+<link rel="stylesheet" href="{{ ativo('theme.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -14,11 +14,16 @@
   "finished": "Encerrada",
   "cancelled": "Cancelada"
 } %}
+{% set politicas_de_aula = {
+  "after_end": _("After the end (competition)"),
+  "during": _("During the run, at the cost of the points (training)"),
+  "never": _("Never")
+} %}
 <main class="hikari-competition-admin">
   <header class="hikari-admin-header">
     <div>
-      <h1>Execuções de competição</h1>
-      <p>Controle o prazo e a modalidade da execução instalada neste ambiente. Horários em {{ operator_time_zone }}.</p>
+      <h1>{% trans %}Competition runs{% endtrans %}</h1>
+      <p>{% trans fuso=operator_time_zone %}Control the deadline and the mode of the run installed in this environment. Times in {{ fuso }}.{% endtrans %}</p>
     </div>
     <div class="hikari-admin-actions">
       {% if active_run %}
@@ -26,49 +31,57 @@
         {{ status_labels.get(active_run.status, active_run.status) }} · {{ active_run.key }}
       </div>
       {% endif %}
-      <a class="btn btn-outline-secondary" href="{{ url_for('hikariplugin.hikari_live') }}" target="_blank" rel="noopener">Abrir placar</a>
-      <a class="btn btn-outline-secondary" href="{{ url_for('hikariplugin.hikari_live_podium') }}" target="_blank" rel="noopener">Abrir pódio</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('hikariplugin.hikari_live') }}" target="_blank" rel="noopener">{% trans %}Open scoreboard{% endtrans %}</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('hikariplugin.hikari_live_podium') }}" target="_blank" rel="noopener">{% trans %}Open podium{% endtrans %}</a>
     </div>
   </header>
 
+  {% if google_invalido %}
+  <div class="alert alert-warning hikari-admin-alerta" role="alert">
+    {% trans %}Google sign-in is off: <code>HIKARI_GOOGLE_CLIENT_ID</code> is not in the format Google issues (<code>number-code.apps.googleusercontent.com</code>). Copy the client ID from the Google Cloud console and restart the platform; until then competitors only see e-mail and password.{% endtrans %}
+  </div>
+  {% elif retorno_google %}
+  <p class="hikari-admin-help hikari-admin-alerta">{% trans %}Google sign-in is on. The OAuth client in the Google Cloud console must list this authorized redirect URI, character for character:{% endtrans %} <code>{{ retorno_google }}</code>. {% trans %}If competitors see "redirect_uri_mismatch", this line is missing there.{% endtrans %}</p>
+  {% endif %}
+
   <section class="hikari-admin-card">
-    <h2>Nova execução</h2>
-    <p class="hikari-admin-help">Uma instalação executa uma competição por vez. Para realizar outra em paralelo, use uma instalação com banco, volumes e portas próprios.</p>
+    <h2>{% trans %}New run{% endtrans %}</h2>
+    <p class="hikari-admin-help">{% trans %}An installation runs one competition at a time. To hold another in parallel, use an installation with its own database, volumes and ports.{% endtrans %}</p>
     <form class="hikari-admin-form" method="post">
       <input name="nonce" type="hidden" value="{{ csrf_nonce }}">
-      <label>Chave da execução
-        <input class="form-control" name="key" required pattern="[a-z0-9][a-z0-9-]{2,63}" placeholder="edicao-2026">
+      <label>{% trans %}Run key{% endtrans %}
+        <input class="form-control" name="key" required pattern="[a-z0-9][a-z0-9-]{2,63}" placeholder="{{ _('edition-2026') }}">
       </label>
-      <label>Nome exibido
-        <input class="form-control" name="name" required maxlength="128" placeholder="Competição de defesa cibernética">
+      <label>{% trans %}Displayed name{% endtrans %}
+        <input class="form-control" name="name" required maxlength="128" placeholder="{{ _('Cyber defense competition') }}">
       </label>
-      <label>Modalidade de pontuação
+      <label>{% trans %}Scoring mode{% endtrans %}
         <select class="form-control" name="scoring_mode" required>
-          <option value="teams">Por equipe (pode ter uma pessoa só)</option>
-          <option value="users">Competidores individuais</option>
+          <option value="teams">{% trans %}By team (a team can have one person){% endtrans %}</option>
+          <option value="users">{% trans %}Individual competitors{% endtrans %}</option>
         </select>
       </label>
       <fieldset class="hikari-duration-field">
-        <legend>Duração inicial</legend>
+        <legend>{% trans %}Initial duration{% endtrans %}</legend>
         <div class="hikari-inline-control">
-          <label for="duration-hours">Horas
+          <label for="duration-hours">{% trans %}Hours{% endtrans %}
             <input class="form-control" id="duration-hours" name="duration_hours"
                    type="number" min="0" max="168" step="1" value="4" required>
           </label>
-          <label for="duration-minutes">Minutos
+          <label for="duration-minutes">{% trans %}Minutes{% endtrans %}
             <input class="form-control" id="duration-minutes" name="duration_minutes"
                    type="number" min="0" max="59" step="1" value="0" required>
           </label>
         </div>
-        <p class="hikari-field-hint">Exemplo: 5h30. De 15 minutos a 7 dias.</p>
+        <p class="hikari-field-hint">{% trans %}Example: 5h30. From 15 minutes to 7 days.{% endtrans %}</p>
       </fieldset>
-      <label>Integrantes por equipe
+      <label>{% trans %}Members per team{% endtrans %}
         <input class="form-control" name="team_size_limit" type="number" min="1" max="100" step="1"
-               placeholder="Sem limite">
-        <span class="hikari-field-hint">Deixe em branco para não limitar.</span>
+               placeholder="{{ _('No limit') }}">
+        <span class="hikari-field-hint">{% trans %}Leave blank for no limit.{% endtrans %}</span>
       </label>
       <div class="hikari-form-submit">
-        <button class="btn btn-primary" type="submit">Criar execução</button>
+        <button class="btn btn-primary" type="submit">{% trans %}Create run{% endtrans %}</button>
       </div>
     </form>
   </section>
@@ -76,8 +89,8 @@
   {% set em_curso = runs | selectattr("status", "in", ["draft", "scheduled", "running", "paused"]) | list %}
   {% if em_curso %}
   <section class="hikari-admin-card">
-    <h2>Controle</h2>
-    <p class="hikari-admin-help">Execuções que ainda podem ser alteradas. Cada ação irreversível pede confirmação.</p>
+    <h2>{% trans %}Control{% endtrans %}</h2>
+    <p class="hikari-admin-help">{% trans %}Runs that can still change. Every irreversible action asks for confirmation.{% endtrans %}</p>
     {% for run in em_curso %}
     <article class="hikari-run">
       <header class="hikari-run-header">
@@ -88,108 +101,143 @@
         <span class="hikari-status-chip hikari-status-chip--{{ run.status }}">{{ status_labels.get(run.status, run.status) }}</span>
       </header>
       <dl class="hikari-run-facts">
-        <div><dt>Modalidade</dt><dd>{{ "Equipes" if run.scoring_mode == "teams" else "Individual" }}</dd></div>
-        <div><dt>Duração</dt><dd>{{ describe_duration(run.duration_minutes) }}</dd></div>
+        <div><dt>{% trans %}Format{% endtrans %}</dt><dd>{{ _("Teams") if run.scoring_mode == "teams" else _("Individual") }}</dd></div>
+        <div><dt>{% trans %}Duration{% endtrans %}</dt><dd>{{ describe_duration(run.duration_minutes) }}</dd></div>
         {% if run.scoring_mode == "teams" %}
-        <div><dt>Integrantes por equipe</dt><dd>{{ "até %d" % run.team_size_limit if run.team_size_limit else "Sem limite" }}</dd></div>
+        <div><dt>{% trans %}Members per team{% endtrans %}</dt><dd>{{ _("up to %(limite)s", limite=run.team_size_limit) if run.team_size_limit else _("No limit") }}</dd></div>
         {% endif %}
-        <div><dt>Início</dt><dd>{{ format_schedule_time(run.starts_at) or "—" }}</dd></div>
-        <div><dt>Término</dt><dd>{{ format_schedule_time(run.ends_at) or "—" }}</dd></div>
+        <div><dt>{% trans %}Commented solutions{% endtrans %}</dt><dd>{{ politicas_de_aula.get(run.lesson_policy or "after_end") }}</dd></div>
+        <div><dt>{% trans %}Start{% endtrans %}</dt><dd>{{ run.starts_at | hora_local or "—" }}</dd></div>
+        <div><dt>{% trans %}End{% endtrans %}</dt><dd>{{ run.ends_at | hora_local or "—" }}</dd></div>
       </dl>
 
       <div class="hikari-run-actions">
         {% if run.status in ["draft", "scheduled"] %}
         <form class="hikari-run-action" method="post" action="/admin/hikari/competitions/{{ run.id }}/duration">
           <input name="nonce" type="hidden" value="{{ csrf_nonce }}">
-          <span class="hikari-run-action-title">Duração</span>
+          <span class="hikari-run-action-title">{% trans %}Duration{% endtrans %}</span>
           <div class="hikari-inline-control">
-            <label class="visually-hidden" for="edit-hours-{{ run.id }}">Horas</label>
+            <label class="visually-hidden" for="edit-hours-{{ run.id }}">{% trans %}Hours{% endtrans %}</label>
             <input class="form-control" id="edit-hours-{{ run.id }}" name="duration_hours" type="number"
                    min="0" max="168" step="1" value="{{ run.duration_minutes // 60 }}" required>
-            <label class="visually-hidden" for="edit-minutes-{{ run.id }}">Minutos</label>
+            <label class="visually-hidden" for="edit-minutes-{{ run.id }}">{% trans %}Minutes{% endtrans %}</label>
             <input class="form-control" id="edit-minutes-{{ run.id }}" name="duration_minutes" type="number"
                    min="0" max="59" step="1" value="{{ run.duration_minutes % 60 }}" required>
-            <button class="btn btn-outline-primary" type="submit">Salvar</button>
+            <button class="btn btn-outline-primary" type="submit">{% trans %}Save{% endtrans %}</button>
           </div>
-          <p class="hikari-field-hint">Horas e minutos. Só antes do início.</p>
+          <p class="hikari-field-hint">{% trans %}Hours and minutes. Only before the start.{% endtrans %}</p>
         </form>
         {% endif %}
 
         {% if run.status in ["draft", "scheduled"] and run.scoring_mode == "teams" %}
         <form class="hikari-run-action" method="post" action="/admin/hikari/competitions/{{ run.id }}/team-size">
           <input name="nonce" type="hidden" value="{{ csrf_nonce }}">
-          <span class="hikari-run-action-title">Integrantes por equipe</span>
+          <span class="hikari-run-action-title">{% trans %}Members per team{% endtrans %}</span>
           <div class="hikari-inline-control">
-            <label class="visually-hidden" for="team-size-{{ run.id }}">Integrantes por equipe</label>
+            <label class="visually-hidden" for="team-size-{{ run.id }}">{% trans %}Members per team{% endtrans %}</label>
             <input class="form-control" id="team-size-{{ run.id }}" name="team_size_limit" type="number"
-                   min="1" max="100" step="1" value="{{ run.team_size_limit or '' }}" placeholder="Sem limite">
-            <button class="btn btn-outline-primary" type="submit">Salvar</button>
+                   min="1" max="100" step="1" value="{{ run.team_size_limit or '' }}" placeholder="{{ _('No limit') }}">
+            <button class="btn btn-outline-primary" type="submit">{% trans %}Save{% endtrans %}</button>
           </div>
-          <p class="hikari-field-hint">Em branco, sem limite. Vale para convites, pedidos e aprovações.</p>
+          <p class="hikari-field-hint">{% trans %}Blank means no limit. Applies to invites, requests and approvals.{% endtrans %}</p>
+        </form>
+        {% endif %}
+
+        {% if run.status in ["draft", "scheduled"] %}
+        <form class="hikari-run-action" method="post" action="/admin/hikari/competitions/{{ run.id }}/lesson-policy">
+          <input name="nonce" type="hidden" value="{{ csrf_nonce }}">
+          <span class="hikari-run-action-title">{% trans %}Commented solutions{% endtrans %}</span>
+          <div class="hikari-inline-control">
+            <label class="visually-hidden" for="lesson-policy-{{ run.id }}">{% trans %}Commented solutions{% endtrans %}</label>
+            <select class="form-control" id="lesson-policy-{{ run.id }}" name="lesson_policy">
+              {% for valor, rotulo in politicas_de_aula.items() %}
+              <option value="{{ valor }}"{% if (run.lesson_policy or "after_end") == valor %} selected{% endif %}>{{ rotulo }}</option>
+              {% endfor %}
+            </select>
+            <button class="btn btn-outline-primary" type="submit">{% trans %}Save{% endtrans %}</button>
+          </div>
+          <p class="hikari-field-hint">{% trans %}Competitions keep the answers closed until the end. During the run suits training only: a team can pass the answer on, and each opening is recorded for the research data.{% endtrans %}</p>
+        </form>
+        {% endif %}
+
+        {% if run.status != "cancelled" %}
+        <form class="hikari-run-action hikari-run-action--wide" method="post" action="/admin/hikari/competitions/{{ run.id }}/credits">
+          <input name="nonce" type="hidden" value="{{ csrf_nonce }}">
+          <span class="hikari-run-action-title">{% trans %}Organizers and supporters{% endtrans %}</span>
+          <div class="hikari-inline-control">
+            <label class="visually-hidden" for="organizers-{{ run.id }}">{% trans %}Organized by{% endtrans %}</label>
+            <input class="form-control" id="organizers-{{ run.id }}" name="organizers" type="text" maxlength="512"
+                   value="{{ run.organizers or '' }}" placeholder="{{ _('Organized by') }}">
+            <label class="visually-hidden" for="supporters-{{ run.id }}">{% trans %}Supported by{% endtrans %}</label>
+            <input class="form-control" id="supporters-{{ run.id }}" name="supporters" type="text" maxlength="512"
+                   value="{{ run.supporters or '' }}" placeholder="{{ _('Supported by') }}">
+            <button class="btn btn-outline-primary" type="submit">{% trans %}Save{% endtrans %}</button>
+          </div>
+          <p class="hikari-field-hint">{% trans %}Separate institutions with a semicolon. Shown on the home page, the live scoreboard and the podium; can change at any time.{% endtrans %}</p>
         </form>
         {% endif %}
 
         {% if run.status == "draft" %}
         <form class="hikari-run-action" method="post" action="/admin/hikari/competitions/{{ run.id }}/schedule">
           <input name="nonce" type="hidden" value="{{ csrf_nonce }}">
-          <span class="hikari-run-action-title">Agendar início</span>
+          <span class="hikari-run-action-title">{% trans %}Schedule start{% endtrans %}</span>
           <div class="hikari-inline-control">
-            <label class="visually-hidden" for="starts-at-{{ run.id }}">Início</label>
+            <label class="visually-hidden" for="starts-at-{{ run.id }}">{% trans %}Start{% endtrans %}</label>
             <input class="form-control" id="starts-at-{{ run.id }}" name="starts_at" type="datetime-local" required>
-            <button class="btn btn-outline-primary" type="submit">Agendar</button>
+            <button class="btn btn-outline-primary" type="submit">{% trans %}Schedule{% endtrans %}</button>
           </div>
-          <p class="hikari-field-hint">Cadastros seguem abertos até o início.</p>
+          <p class="hikari-field-hint">{% trans %}Registration stays open until the start.{% endtrans %}</p>
         </form>
         {% endif %}
 
         {% if run.status == "scheduled" %}
         <form class="hikari-run-action" method="post" action="/admin/hikari/competitions/{{ run.id }}/reschedule">
           <input name="nonce" type="hidden" value="{{ csrf_nonce }}">
-          <span class="hikari-run-action-title">Mover o início</span>
+          <span class="hikari-run-action-title">{% trans %}Move the start{% endtrans %}</span>
           <div class="hikari-inline-control">
-            <label class="visually-hidden" for="reschedule-minutes-{{ run.id }}">Deslocamento do início em minutos</label>
+            <label class="visually-hidden" for="reschedule-minutes-{{ run.id }}">{% trans %}Start shift in minutes{% endtrans %}</label>
             <input class="form-control" id="reschedule-minutes-{{ run.id }}" name="reschedule_minutes" type="number"
                    min="-480" max="480" step="5" value="30" required>
-            <button class="btn btn-outline-primary" type="submit">Aplicar</button>
+            <button class="btn btn-outline-primary" type="submit">{% trans %}Apply{% endtrans %}</button>
           </div>
-          <p class="hikari-field-hint">Minutos, múltiplos de cinco. Positivo adia, negativo antecipa. A duração acompanha, e o término se move junto.</p>
+          <p class="hikari-field-hint">{% trans %}Minutes, in multiples of five. Positive postpones, negative brings forward. The duration stays the same, and the end moves with it.{% endtrans %}</p>
         </form>
         {% endif %}
 
         {% if run.status == "running" %}
         <form class="hikari-run-action" method="post" action="/admin/hikari/competitions/{{ run.id }}/adjust">
           <input name="nonce" type="hidden" value="{{ csrf_nonce }}">
-          <span class="hikari-run-action-title">Ajustar prazo</span>
+          <span class="hikari-run-action-title">{% trans %}Adjust deadline{% endtrans %}</span>
           <div class="hikari-inline-control">
-            <label class="visually-hidden" for="adjust-minutes-{{ run.id }}">Ajuste de prazo em minutos</label>
+            <label class="visually-hidden" for="adjust-minutes-{{ run.id }}">{% trans %}Deadline adjustment in minutes{% endtrans %}</label>
             <input class="form-control" id="adjust-minutes-{{ run.id }}" name="adjust_minutes" type="number"
                    min="-480" max="480" step="5" value="60" required>
-            <button class="btn btn-outline-primary" type="submit">Aplicar</button>
+            <button class="btn btn-outline-primary" type="submit">{% trans %}Apply{% endtrans %}</button>
           </div>
-          <p class="hikari-field-hint">Minutos, múltiplos de cinco. Positivo estende, negativo encurta. Precisa deixar ao menos 5 minutos.</p>
+          <p class="hikari-field-hint">{% trans %}Minutes, in multiples of five. Positive extends, negative shortens. At least 5 minutes must remain.{% endtrans %}</p>
         </form>
         {% endif %}
 
         <div class="hikari-run-action hikari-run-buttons">
-          <span class="hikari-run-action-title">Estado</span>
+          <span class="hikari-run-action-title">{% trans %}Status{% endtrans %}</span>
           <div class="hikari-admin-actions">
             {% if run.status in ["draft", "scheduled"] %}
-            <form method="post" action="/admin/hikari/competitions/{{ run.id }}/start"><input name="nonce" type="hidden" value="{{ csrf_nonce }}"><button class="btn btn-primary" type="submit">Iniciar agora</button></form>
+            <form method="post" action="/admin/hikari/competitions/{{ run.id }}/start"><input name="nonce" type="hidden" value="{{ csrf_nonce }}"><button class="btn btn-primary" type="submit">{% trans %}Start now{% endtrans %}</button></form>
             {% endif %}
             {% if run.status == "paused" %}
-            <form method="post" action="/admin/hikari/competitions/{{ run.id }}/resume"><input name="nonce" type="hidden" value="{{ csrf_nonce }}"><button class="btn btn-primary" type="submit">Retomar</button></form>
+            <form method="post" action="/admin/hikari/competitions/{{ run.id }}/resume"><input name="nonce" type="hidden" value="{{ csrf_nonce }}"><button class="btn btn-primary" type="submit">{% trans %}Resume{% endtrans %}</button></form>
             {% endif %}
             {% if run.status == "running" %}
-            <form method="post" action="/admin/hikari/competitions/{{ run.id }}/pause"><input name="nonce" type="hidden" value="{{ csrf_nonce }}"><button class="btn btn-secondary" type="submit">Pausar</button></form>
+            <form method="post" action="/admin/hikari/competitions/{{ run.id }}/pause"><input name="nonce" type="hidden" value="{{ csrf_nonce }}"><button class="btn btn-secondary" type="submit">{% trans %}Pause{% endtrans %}</button></form>
             {% endif %}
             {% if run.status in ["running", "paused"] %}
-            <form method="post" action="/admin/hikari/competitions/{{ run.id }}/finish" onsubmit="return confirm('Encerrar a competição agora? Os competidores param de submeter imediatamente e esta ação não pode ser desfeita.')"><input name="nonce" type="hidden" value="{{ csrf_nonce }}"><button class="btn btn-danger" type="submit">Encerrar</button></form>
+            <form method="post" action="/admin/hikari/competitions/{{ run.id }}/finish" data-confirmar="{{ _("Finish the competition now? Competitors stop submitting at once, and this action cannot be undone.") }}" onsubmit="return confirm(this.dataset.confirmar)"><input name="nonce" type="hidden" value="{{ csrf_nonce }}"><button class="btn btn-danger" type="submit">{% trans %}Finish{% endtrans %}</button></form>
             {% endif %}
             {% if run.status == "scheduled" %}
-            <form method="post" action="/admin/hikari/competitions/{{ run.id }}/cancel" onsubmit="return confirm('Cancelar o agendamento? A execução não poderá mais ser iniciada.')"><input name="nonce" type="hidden" value="{{ csrf_nonce }}"><button class="btn btn-danger" type="submit">Cancelar</button></form>
+            <form method="post" action="/admin/hikari/competitions/{{ run.id }}/cancel" data-confirmar="{{ _("Cancel the schedule? The run can no longer be started.") }}" onsubmit="return confirm(this.dataset.confirmar)"><input name="nonce" type="hidden" value="{{ csrf_nonce }}"><button class="btn btn-danger" type="submit">{% trans %}Cancel{% endtrans %}</button></form>
             {% endif %}
             {% if run.status in ["scheduled", "running", "paused"] %}
-            <form method="post" action="/admin/hikari/competitions/{{ run.id }}/revert" onsubmit="return confirm('Voltar esta execução para rascunho fecha o jogo imediatamente. Só é possível enquanto ninguém pontuou. Confirmar?')"><input name="nonce" type="hidden" value="{{ csrf_nonce }}"><button class="btn btn-outline-danger" type="submit">Voltar para rascunho</button></form>
+            <form method="post" action="/admin/hikari/competitions/{{ run.id }}/revert" data-confirmar="{{ _("Moving this run back to draft closes the game at once. Possible only while nobody has scored. Confirm?") }}" onsubmit="return confirm(this.dataset.confirmar)"><input name="nonce" type="hidden" value="{{ csrf_nonce }}"><button class="btn btn-outline-danger" type="submit">{% trans %}Back to draft{% endtrans %}</button></form>
             {% endif %}
           </div>
         </div>
@@ -200,16 +248,16 @@
   {% endif %}
 
   <section class="hikari-admin-card">
-    <h2>Sequência do jogo</h2>
-    <p class="hikari-admin-help">
-      O que os competidores encontram quando a competição abre. Esta leitura vem
-      dos desafios, não da tela: navegando pela grade, um administrador vê tudo
-      liberado, porque o CTFd o deixa passar pelos pré-requisitos.
-    </p>
+    <h2>{% trans %}Game sequence{% endtrans %}</h2>
+    <p class="hikari-admin-help">{% trans trimmed %}
+      What competitors find when the competition opens. This reading comes from
+      the challenges, and the screen would mislead: browsing the grid, an administrator
+      sees everything unlocked, because CTFd lets them past the prerequisites.
+    {% endtrans %}</p>
 
     {% if sequence.unreachable %}
     <div class="hikari-sequence-alert">
-      <strong>{{ sequence.unreachable | length }} desafio(s) nunca abrirão</strong>
+      <strong>{% trans count=sequence.unreachable | length %}{{ count }} challenge will never open{% pluralize %}{{ count }} challenges will never open{% endtrans %}</strong>
       <ul>
         {% for item in sequence.unreachable %}
         <li>{{ item.name }} <span>({{ item.category }}): {{ item.reason }}</span></li>
@@ -220,13 +268,15 @@
 
     {% if sequence.total %}
     <p class="hikari-sequence-resumo">
-      <strong>{{ sequence.total }}</strong> desafios ao todo ·
-      <strong>{{ sequence.open_at_start }}</strong> abrem no início ·
-      <strong>{{ sequence.total - sequence.open_at_start }}</strong> liberam conforme as equipes resolvem
-      {%- if sequence.hidden %} · <strong>{{ sequence.hidden }}</strong> ocultos, que ninguém verá{% endif %}
+      {% trans trimmed total=sequence.total, abertos=sequence.open_at_start, depois=sequence.total - sequence.open_at_start %}
+      <strong>{{ total }}</strong> challenges in all ·
+      <strong>{{ abertos }}</strong> open at the start ·
+      <strong>{{ depois }}</strong> unlock as teams solve
+      {% endtrans %}
+      {%- if sequence.hidden %} · {% trans ocultos=sequence.hidden %}<strong>{{ ocultos }}</strong> hidden, which nobody will see{% endtrans %}{% endif %}
     </p>
     <div class="table-responsive"><table class="table">
-      <thead><tr><th>Categoria</th><th>Desafios</th><th>Abrem no início</th><th>Liberam depois</th></tr></thead>
+      <thead><tr><th>{% trans %}Category{% endtrans %}</th><th>{% trans %}Challenges{% endtrans %}</th><th>{% trans %}Open at start{% endtrans %}</th><th>{% trans %}Unlock later{% endtrans %}</th></tr></thead>
       <tbody>
       {% for stage in sequence.stages %}
       <tr>
@@ -239,36 +289,36 @@
       </tbody>
     </table></div>
     {% else %}
-    <p class="hikari-admin-help">Nenhum desafio cadastrado ainda.</p>
+    <p class="hikari-admin-help">{% trans %}No challenges registered yet.{% endtrans %}</p>
     {% endif %}
   </section>
 
   <section class="hikari-admin-card">
-    <h2>Histórico</h2>
+    <h2>{% trans %}History{% endtrans %}</h2>
     {% if runs %}
     <div class="table-responsive"><table class="table">
-      <thead><tr><th>Execução</th><th>Modalidade</th><th>Estado</th><th>Duração</th><th>Início</th><th>Término</th></tr></thead>
+      <thead><tr><th>{% trans %}Run{% endtrans %}</th><th>{% trans %}Format{% endtrans %}</th><th>{% trans %}Status{% endtrans %}</th><th>{% trans %}Duration{% endtrans %}</th><th>{% trans %}Start{% endtrans %}</th><th>{% trans %}End{% endtrans %}</th></tr></thead>
       <tbody>
       {% for run in runs %}
       <tr>
         <td><strong>{{ run.name }}</strong><br><code>{{ run.key }}</code></td>
-        <td>{{ "Equipes" if run.scoring_mode == "teams" else "Individual" }}</td>
+        <td>{{ _("Teams") if run.scoring_mode == "teams" else _("Individual") }}</td>
         <td><span class="hikari-status-chip hikari-status-chip--{{ run.status }}">{{ status_labels.get(run.status, run.status) }}</span></td>
         <td>{{ describe_duration(run.duration_minutes) }}</td>
-        <td>{{ format_schedule_time(run.starts_at) or "—" }}</td>
-        <td>{{ format_schedule_time(run.ends_at) or "—" }}</td>
+        <td>{{ run.starts_at | hora_local or "—" }}</td>
+        <td>{{ run.ends_at | hora_local or "—" }}</td>
       </tr>
       {% endfor %}
       </tbody>
     </table></div>
     {% else %}
-    <p class="hikari-admin-help">Ainda não há execução registrada.</p>
+    <p class="hikari-admin-help">{% trans %}No run recorded yet.{% endtrans %}</p>
     {% endif %}
   </section>
 
   <section class="hikari-admin-note">
-    <h2>Preservação e retomada</h2>
-    <p>Agendar aplica a janela futura ao CTFd: contas e equipes podem ser preparadas antes do início, enquanto desafios e submissões permanecem bloqueados. Pausar preserva o tempo restante. Retomar restaura esse tempo. Durante a execução, informe de 5 a 480 minutos adicionais, em múltiplos de cinco. Ao encerrar, gere um checkpoint pelo procedimento de operações. Restaurar um checkpoint substitui os dados desta instalação; para manter uma edição disponível enquanto outra ocorre, inicie outra instalação isolada.</p>
+    <h2>{% trans %}Preservation and resumption{% endtrans %}</h2>
+    <p>{% trans %}Scheduling applies the future window to CTFd: accounts and teams can be prepared before the start, while challenges and submissions stay locked. Pausing keeps the remaining time. Resuming restores that time. During the run, enter 5 to 480 additional minutes, in multiples of five. When finishing, create a checkpoint through the operations procedure. Restoring a checkpoint replaces this installation's data; to keep one edition available while another takes place, start another isolated installation.{% endtrans %}</p>
   </section>
 </main>
 {% endblock %}

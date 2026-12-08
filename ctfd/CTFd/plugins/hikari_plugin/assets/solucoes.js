@@ -21,11 +21,12 @@
   }
 
   alternar.addEventListener("click", function () {
-    var abrir = alternar.textContent === "Abrir todas";
+    var abrir = alternar.getAttribute("aria-expanded") !== "true";
     document.querySelectorAll(".hikari-solucao").forEach(function (solucao) {
       solucao.open = abrir;
     });
-    alternar.textContent = abrir ? "Fechar todas" : "Abrir todas";
+    alternar.setAttribute("aria-expanded", String(abrir));
+    alternar.textContent = window.hikariTexto(abrir ? "solutions_close_all" : "solutions_open_all");
   });
   busca.addEventListener("input", filtrar);
   categoria.addEventListener("change", filtrar);

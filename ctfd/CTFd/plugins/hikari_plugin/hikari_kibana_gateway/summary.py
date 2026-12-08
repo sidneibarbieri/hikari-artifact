@@ -15,10 +15,11 @@ juntas, sem nome.
 """
 
 import re
-from typing import Any, Dict, Iterator, List, Optional
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 from urllib.parse import quote
 
 import requests
+from flask_babel import gettext
 from pydantic import BaseModel
 
 from CTFd.plugins.hikari_plugin.settings import settings
@@ -59,39 +60,43 @@ class AtalhoDeCaca(BaseModel):
 
 
 # Operadores em maiúsculas: o KQL aceita, e a mesma busca vale como Lucene na
-# conferência automática de que todo atalho encontra eventos.
-ATALHOS_DE_CACA = (
-    AtalhoDeCaca(
-        titulo="Severidade alta ou crítica",
-        descricao="As linhas que o pipeline marcou como prioritárias.",
-        kql='event.severity_label:("Alta" OR "Crítico")',
-    ),
-    AtalhoDeCaca(
-        titulo="Eventos negados",
-        descricao="Ações que as fontes de segurança registraram como negadas. Refine por fonte e horário.",
-        kql="event.outcome:denied",
-    ),
-    AtalhoDeCaca(
-        titulo="Eventos do WAF",
-        descricao="Requisições e bloqueios observados na proteção da aplicação.",
-        kql="event.dataset:waf",
-    ),
-    AtalhoDeCaca(
-        titulo="Tráfego do firewall",
-        descricao="Conexões permitidas e barradas na borda da rede.",
-        kql="event.dataset:firewall",
-    ),
-    AtalhoDeCaca(
-        titulo="Consultas de DNS",
-        descricao="Nomes resolvidos. Útil para achar domínios usados por um atacante.",
-        kql="event.dataset:dns",
-    ),
-    AtalhoDeCaca(
-        titulo="Correio eletrônico",
-        descricao="Remetentes, anexos e links que chegaram às caixas da empresa.",
-        kql="event.dataset:email",
-    ),
-)
+# conferência automática de que todo atalho encontra eventos. Os textos saem no
+# idioma de quem abre a página, por isso a lista é montada a cada chamada.
+def atalhos_de_caca() -> Tuple[AtalhoDeCaca, ...]:
+    return (
+        AtalhoDeCaca(
+            titulo=gettext("High or critical severity"),
+            descricao=gettext("The lines the pipeline marked as priority."),
+            # i18n: fora da tela — valores gravados nos eventos
+            kql='event.severity_label:("Alta" OR "Crítico")',
+        ),
+        AtalhoDeCaca(
+            titulo=gettext("Denied events"),
+            descricao=gettext("Actions the security sources recorded as denied. "
+                              "Narrow by source and time."),
+            kql="event.outcome:denied",
+        ),
+        AtalhoDeCaca(
+            titulo=gettext("WAF events"),
+            descricao=gettext("Requests and blocks seen by the application protection."),
+            kql="event.dataset:waf",
+        ),
+        AtalhoDeCaca(
+            titulo=gettext("Firewall traffic"),
+            descricao=gettext("Connections allowed and blocked at the network edge."),
+            kql="event.dataset:firewall",
+        ),
+        AtalhoDeCaca(
+            titulo=gettext("DNS queries"),
+            descricao=gettext("Resolved names. Useful for finding domains an attacker used."),
+            kql="event.dataset:dns",
+        ),
+        AtalhoDeCaca(
+            titulo=gettext("Mail"),
+            descricao=gettext("Senders, attachments and links that reached the company mailboxes."),
+            kql="event.dataset:email",
+        ),
+    )
 
 
 class MapaDaEvidencia(BaseModel):
@@ -186,8 +191,8 @@ def fonte_nomeada(campos: List[str], balde: Dict[str, Any]) -> FonteDeEvidencia:
 
 def demais_registros(campos: List[str], baldes: List[Dict[str, Any]], nomeadas: List[str]) -> FonteDeEvidencia:
     return FonteDeEvidencia(
-        nome="demais registros",
-        formato="vários formatos",
+        nome=gettext("other records"),
+        formato=gettext("several formats"),
         agrupada=True,
         eventos=sum(balde["doc_count"] for balde in baldes),
         campos=campos_presentes(campos, baldes),

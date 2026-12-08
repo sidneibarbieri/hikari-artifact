@@ -15,9 +15,20 @@
   const saida = document.createElement("button");
   saida.type = "button";
   saida.className = "tela-cheia-saida";
-  saida.textContent = "Sair da tela cheia (Esc)";
+  saida.setAttribute("aria-label", hikariTexto("fullscreen_leave_esc"));
+  saida.append(botao.querySelector(".tela-cheia-icone--sair").cloneNode(true), textoDaSaida());
   saida.hidden = true;
   document.body.append(saida);
+
+  function textoDaSaida() {
+    const rotulo = document.createElement("span");
+    rotulo.textContent = hikariTexto("fullscreen_leave");
+    const tecla = document.createElement("kbd");
+    tecla.textContent = "Esc";
+    const conjunto = document.createDocumentFragment();
+    conjunto.append(rotulo, tecla);
+    return conjunto;
+  }
 
   // Na projeção, o botão de saída não pode cobrir o placar: aparece quando o
   // mouse se mexe e some logo depois. Esc e o botão do cabeçalho seguem valendo.
@@ -34,7 +45,9 @@
   function aplicar(ativo) {
     document.body.classList.toggle("tela-cheia-ativa", ativo);
     botao.setAttribute("aria-pressed", String(ativo));
-    botao.textContent = ativo ? "Sair da tela cheia" : "Tela cheia";
+    const rotulo = hikariTexto(ativo ? "fullscreen_leave" : "fullscreen");
+    botao.setAttribute("aria-label", rotulo);
+    botao.title = rotulo;
     if (ativo) {
       mostrarSaida();
     } else {

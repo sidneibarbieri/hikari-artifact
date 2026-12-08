@@ -51,7 +51,8 @@
 .classificacao-posicao { width: 5rem; color: var(--hikari-text-muted); }
 .classificacao-nome { font-weight: 600; overflow-wrap: anywhere; }
 .classificacao-pontos { color: var(--hikari-primary-strong); font-family: var(--hikari-font-display); }
-.classificacao-tabela tr:nth-child(-n+3) .classificacao-posicao { color: var(--hikari-accent); font-weight: 700; }
+.classificacao-tabela tr:nth-child(-n+3) .classificacao-posicao { color: var(--hikari-text); font-weight: 700; }
+.classificacao-tabela tr:first-child .classificacao-posicao { color: var(--hikari-accent); }
 .classificacao-minha td { background: var(--hikari-primary-soft); }
 .classificacao-minha td:first-child { box-shadow: inset 3px 0 0 var(--hikari-primary-strong); }
 .classificacao-minha:target td { animation: classificacao-realce 1.8s ease-out; }

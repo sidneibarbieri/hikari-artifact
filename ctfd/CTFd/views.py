@@ -261,8 +261,8 @@ def setup():
             )
             set_config("user_creation_email_body", DEFAULT_USER_CREATION_EMAIL_BODY)
 
-            set_config("password_reset_subject", DEFAULT_PASSWORD_RESET_SUBJECT)
-            set_config("password_reset_body", DEFAULT_PASSWORD_RESET_BODY)
+            set_config("password_reset_subject", str(DEFAULT_PASSWORD_RESET_SUBJECT))
+            set_config("password_reset_body", str(DEFAULT_PASSWORD_RESET_BODY))
 
             set_config(
                 "password_change_alert_subject",

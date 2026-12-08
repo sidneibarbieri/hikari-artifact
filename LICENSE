@@ -4,14 +4,15 @@ Todos os direitos reservados.
 
 EM RESUMO: É VEDADO TODO USO COMERCIAL DESTA OBRA SEM NEGOCIAÇÃO PRÉVIA E
 CONTRATO ESCRITO DE LICENÇA ONEROSA COM O TITULAR. Ensino e pesquisa sem fins
-lucrativos dependem de autorização escrita, que pode ser gratuita. Sem licença
-escrita, nenhum uso é permitido.
+lucrativos são licenciados de graça e de imediato a quem registrar o uso,
+citar a obra e manter o crédito visível (item 4.1). Fora disso, nenhum uso é
+permitido.
 
 IN SHORT (English summary; the Portuguese text below governs): all rights
 reserved. Any commercial use requires prior negotiation and a written, paid
-license from the copyright holder. Non-profit teaching and research require a
-written authorization, which may be free of charge. Without a written license,
-no use is permitted.
+license from the copyright holder. Non-profit teaching and research are
+licensed free of charge and immediately to anyone who registers the use, cites
+the work and keeps the credit visible (item 4.1). No other use is permitted.
 
 A obra chama-se Hikari. O nome pode mudar, e mudar não transfere nem divide a
 titularidade sobre a obra.
@@ -49,14 +50,30 @@ titularidade. `NOTICE` registra a distinção e a medição que a sustenta.
 
 4. MODALIDADES DE LICENÇA
 
-Nenhum direito de uso existe sem licença concedida por escrito pelo titular. O
-acesso ao código, por qualquer meio, não constitui licença.
+Nenhum direito de uso existe fora das modalidades deste item. O acesso ao
+código, por qualquer meio, não constitui licença.
 
-4.1 Uso não comercial. O titular pode conceder licença gratuita para ensino,
-pesquisa acadêmica e avaliação técnica, sem finalidade de lucro, direta ou
-indireta. A licença identifica o licenciado, a finalidade e o prazo, e exige
-que a obra seja citada como "Hikari, de Sidnei Barbieri" em toda publicação ou
-divulgação que dela resulte.
+4.1 Uso não comercial. Fica concedida licença gratuita, não exclusiva e
+intransferível para ensino, pesquisa acadêmica e avaliação técnica sem
+finalidade de lucro, direta ou indireta, a quem cumprir as três condições
+abaixo. A licença vale a partir do registro e enquanto as condições forem
+cumpridas.
+
+  a) Registro. Antes do primeiro uso, o licenciado informa ao titular quem
+     usa (pessoa ou instituição), para quê, onde e por quanto tempo, pelo
+     formulário de registro indicado na página do projeto ou por mensagem ao
+     endereço de licenciamento abaixo. Um uso novo, com finalidade diferente,
+     pede registro novo. O licenciado declara na instalação o nome registrado,
+     conforme o item 6.
+  b) Citação. Toda publicação, aula ou divulgação que resulte do uso cita o
+     software como "Hikari, de Sidnei Barbieri", com a versão usada, e o
+     artigo indicado em `CITATION.cff`.
+  c) Crédito. A instalação mantém visíveis os avisos de autoria que a obra
+     exibe, inclusive o crédito no rodapé e nos certificados.
+
+O titular pode, a pedido, emitir autorização assinada para quem precisar de
+documento formal. Quem descumprir uma condição perde a licença deste item
+desde o descumprimento.
 
 4.2 Uso comercial. É vedado todo uso comercial sem negociação prévia com o
 titular e sem contrato escrito de licença onerosa, com remuneração ao titular
@@ -86,8 +103,9 @@ e de licença; e alterar, remover ou falsear a atestação descrita no item 6.
 6. ATESTAÇÃO
 
 Toda instância em execução declara o licenciado e a vigência, conforme
-`ctfd/CTFd/plugins/hikari_plugin/hikari_license`. Alterar, remover ou falsear
-essa declaração caracteriza uso não autorizado.
+`ctfd/CTFd/plugins/hikari_plugin/hikari_license`. No uso não comercial, o
+licenciado é o nome registrado conforme o item 4.1. Alterar, remover ou
+falsear essa declaração caracteriza uso não autorizado.
 
 7. VIOLAÇÃO
 

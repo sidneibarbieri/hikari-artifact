@@ -29,7 +29,7 @@ def attach_team_bracket_field(form_cls):
         ]
         select_field = SelectField(
             "Bracket",
-            description="Competition bracket for your team",
+            description=_l("Competition bracket for your team"),
             choices=choices,
             validators=[InputRequired()],
         )
@@ -198,10 +198,10 @@ class TeamSearchForm(BaseForm):
     field = SelectField(
         "Search Field",
         choices=[
-            ("name", "Nome"),
+            ("name", _l("Name")),
             ("id", "ID"),
-            ("affiliation", "Afiliação"),
-            ("website", "Site"),
+            ("affiliation", _l("Affiliation")),
+            ("website", _l("Website")),
         ],
         default="name",
         validators=[InputRequired()],

@@ -1,0 +1,2 @@
+# Templates, scripts e módulos ainda com texto em português fixo. A conferência reprova quem sair
+# desta lista sem ter migrado e quem já migrou e continua nela. Vazia na 1.4.0.

@@ -2,36 +2,37 @@
 
 {% block stylesheets %}
 {{ super() }}
-<link rel="stylesheet" href="/plugins/hikari_plugin/assets/theme.css">
-<link rel="stylesheet" href="/plugins/hikari_plugin/assets/certificado.css?v=20260918a">
+<link rel="stylesheet" href="{{ ativo('certificado.css') }}">
 {% endblock %}
 
 {% macro documento(certificado) %}
-<article class="certificado" aria-label="Certificado de participação">
+<article class="certificado" aria-label="{{ _('Certificate of participation') }}">
   <div class="certificado-moldura">
     <header class="certificado-topo">
-      <img src="/themes/hikari-theme/static/img/hikari-sword.png" alt="" class="certificado-marca">
+      <img src="/themes/hikari-theme/static/img/hikari-marca-clara.svg" alt="" class="certificado-marca">
       <p class="certificado-plataforma">Hikari</p>
-      <p class="certificado-tipo">Certificado de participação</p>
+      <p class="certificado-tipo">{% trans %}Certificate of participation{% endtrans %}</p>
     </header>
 
-    <p class="certificado-abertura">Certificamos que</p>
+    <p class="certificado-abertura">{% trans %}This certifies that{% endtrans %}</p>
     <h2 class="certificado-nome">{{ certificado.nome_completo }}</h2>
     <p class="certificado-texto">
-      participou do treinamento prático de caça a ameaças (<em>threat hunting</em>) em formato de competição
-      <strong>{{ certificado.evento }}</strong>, realizado em {{ certificado.data }} na plataforma Hikari,
-      com carga horária de {{ certificado.duracao }}, investigando incidentes de segurança em cenários
-      realistas como integrante da equipe <strong>{{ certificado.equipe }}</strong>.
+      {% trans trimmed evento=certificado.evento, data=certificado.data, duracao=certificado.duracao, equipe=certificado.equipe %}
+      took part in the hands-on <em>threat hunting</em> training run as the competition
+      <strong>{{ evento }}</strong>, held on {{ data }} on the Hikari platform,
+      with a workload of {{ duracao }}, investigating security incidents in realistic
+      scenarios as a member of the team <strong>{{ equipe }}</strong>.
+      {% endtrans %}
     </p>
 
     <footer class="certificado-rodape">
       <div class="certificado-assinatura">
         <span class="certificado-linha" aria-hidden="true"></span>
-        <p>Organização do evento</p>
+        <p>{% trans %}Event organizers{% endtrans %}</p>
       </div>
       <div class="certificado-autenticidade">
-        <p>Emitido em {{ certificado.emitido_em }}</p>
-        <p>Código <strong>{{ certificado.codigo }}</strong></p>
+        <p>{% trans quando=certificado.emitido_em %}Issued on {{ quando }}{% endtrans %}</p>
+        <p>{% trans codigo=certificado.codigo %}Code <strong>{{ codigo }}</strong>{% endtrans %}</p>
         <p>{{ url_for('hikariplugin.certificado_publico', codigo=certificado.codigo, _external=True) }}</p>
       </div>
     </footer>
@@ -42,7 +43,7 @@
 {% macro formulario(rotulo) %}
 <form method="post" class="certificado-formulario">
   <input name="nonce" type="hidden" value="{{ csrf_nonce }}">
-  <label for="nome_completo">Nome completo</label>
+  <label for="nome_completo">{% trans %}Full name{% endtrans %}</label>
   <input id="nome_completo" name="nome_completo" type="text" required minlength="5" maxlength="120"
          autocomplete="name" value="{{ nome_digitado or (certificado.nome_completo if certificado else '') }}"
          {% if erro %}aria-invalid="true" aria-describedby="nome_completo_erro"{% endif %}>
@@ -55,44 +56,44 @@
 <main class="certificado-pagina">
   {% if verificacao %}
     <header class="certificado-cabecalho">
-      <p class="hikari-eyebrow">Verificação de certificado</p>
-      <h1>Documento autêntico</h1>
-      <p>Este certificado foi emitido pela plataforma Hikari e corresponde ao código informado.</p>
+      <p class="hikari-eyebrow">{% trans %}Certificate verification{% endtrans %}</p>
+      <h1>{% trans %}Authentic document{% endtrans %}</h1>
+      <p>{% trans %}This certificate was issued by the Hikari platform and matches the code provided.{% endtrans %}</p>
     </header>
     {{ documento(certificado) }}
 
   {% elif certificado %}
     <header class="certificado-cabecalho">
       <p class="hikari-eyebrow">{{ evento }}</p>
-      <h1>Seu certificado está pronto</h1>
-      <p>O PDF sai com o nome completo informado e um código que qualquer pessoa confere nesta plataforma.</p>
+      <h1>{% trans %}Your certificate is ready{% endtrans %}</h1>
+      <p>{% trans %}The PDF carries the full name you entered and a code anyone can check on this platform.{% endtrans %}</p>
       <div class="certificado-acoes">
-        <a class="hikari-action hikari-action-primary" href="{{ url_for('hikariplugin.certificado_pdf') }}">Baixar o certificado em PDF</a>
+        <a class="hikari-action hikari-action-primary" href="{{ url_for('hikariplugin.certificado_pdf') }}">{% trans %}Download the certificate as PDF{% endtrans %}</a>
       </div>
     </header>
     {{ documento(certificado) }}
     <details class="certificado-correcao">
-      <summary>O nome saiu errado? Corrigir</summary>
+      <summary>{% trans %}Wrong name? Fix it{% endtrans %}</summary>
       {{ formulario("Corrigir o nome") }}
     </details>
 
   {% elif situacao.pode_emitir %}
     <header class="certificado-cabecalho">
       <p class="hikari-eyebrow">{{ evento }}</p>
-      <h1>Emita seu certificado de participação</h1>
-      <p>Escreva o nome completo, como em documento oficial: é ele que sai impresso, e não o apelido da conta. O nome fica visível a quem conferir o certificado pelo código.</p>
+      <h1>{% trans %}Issue your certificate of participation{% endtrans %}</h1>
+      <p>{% trans %}Write your full name as on an official document: that is what gets printed, in place of the account nickname. The name is visible to anyone who checks the certificate by its code.{% endtrans %}</p>
     </header>
     {{ formulario("Emitir certificado") }}
 
   {% else %}
     <header class="certificado-cabecalho">
-      <p class="hikari-eyebrow">Certificado de participação</p>
-      <h1>Ainda falta um passo</h1>
+      <p class="hikari-eyebrow">{% trans %}Certificate of participation{% endtrans %}</p>
+      <h1>{% trans %}One step left{% endtrans %}</h1>
     </header>
     <ul class="certificado-pendencias">
       {% for pendencia in situacao.pendencias %}<li>{{ pendencia }}</li>{% endfor %}
     </ul>
-    <a class="hikari-action hikari-action-secondary" href="{{ url_for('hikariplugin.feedback') }}">Abrir o questionário</a>
+    <a class="hikari-action hikari-action-secondary" href="{{ url_for('hikariplugin.feedback') }}">{% trans %}Open the questionnaire{% endtrans %}</a>
   {% endif %}
 </main>
 {% endblock %}

@@ -36,6 +36,7 @@ CABECALHOS = {
         "worker-src 'self' blob:",
         "frame-src 'self'",
         "frame-ancestors 'self'",
+        # i18n: fora da tela — diretiva de segurança
         "form-action 'self' https://accounts.google.com",
         "base-uri 'self'",
         "object-src 'none'",

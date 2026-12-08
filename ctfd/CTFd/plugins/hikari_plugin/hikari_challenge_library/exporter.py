@@ -14,6 +14,8 @@ import unicodedata
 from typing import Dict, List, Optional, Set, Tuple
 from zipfile import ZipFile, ZIP_DEFLATED
 
+from flask_babel import gettext
+
 from CTFd.models import Flags, Hints, Tags
 from CTFd.plugins.hikari_plugin import hikari_models
 from CTFd.plugins.hikari_plugin.hikari_lessons.models import ChallengeLesson
@@ -39,10 +41,10 @@ def validate_export_metadata(package_key: str, display_name: str) -> Tuple[str, 
     normalized_name = display_name.strip()
     if not _PACKAGE_KEY_PATTERN.fullmatch(normalized_key):
         raise ChallengeExportError(
-            "O identificador deve usar letras minúsculas, números e hífens."
+            gettext("The identifier must use lowercase letters, numbers and hyphens.")
         )
     if not 3 <= len(normalized_name) <= 128:
-        raise ChallengeExportError("O nome de exibição deve ter entre 3 e 128 caracteres.")
+        raise ChallengeExportError(gettext("The display name must have 3 to 128 characters."))
     return normalized_key, normalized_name
 
 
@@ -77,8 +79,8 @@ def export_library(
         challenges = _selected_and_closed(challenges, challenge_ids)
     if not challenges:
         raise ChallengeExportError(
-            "Nenhum desafio Hikari completo para exportar. "
-            "Um desafio precisa de flag estática para entrar no pacote."
+            gettext("No complete Hikari challenge to export. A challenge needs a static flag "
+                    "to go into the package.")
         )
 
     keys = _challenge_keys(challenges)
@@ -109,8 +111,8 @@ def _selected_and_closed(challenges: List[object], selection: Set[int]) -> List[
         missing = [pid for pid in _prerequisite_ids(challenge) if pid not in available]
         if missing:
             raise ChallengeExportError(
-                f"O desafio {challenge.name} depende de outro que ficou fora da seleção. "
-                "Um pacote precisa levar a cadeia inteira."
+                gettext("Challenge %(desafio)s depends on another one left out of the selection. "
+                        "A package must carry the whole chain.", desafio=challenge.name)
             )
     return chosen
 
@@ -139,11 +141,11 @@ def _export_plan() -> Tuple[List[object], List[dict]]:
                 continue
             for prerequisite_id in _prerequisite_ids(challenge):
                 if prerequisite_id not in challenges_by_id:
-                    excluded[challenge.id] = "dependência fora da biblioteca Hikari"
+                    excluded[challenge.id] = gettext("dependency outside the Hikari library")
                     changed = True
                     break
                 if prerequisite_id in excluded:
-                    excluded[challenge.id] = "dependência ausente no pacote"
+                    excluded[challenge.id] = gettext("dependency missing from the package")
                     changed = True
                     break
 
@@ -159,9 +161,9 @@ def _export_plan() -> Tuple[List[object], List[dict]]:
 def _blocking_reason(challenge: object) -> Optional[str]:
     """Say why a challenge cannot travel in a package, or None when it can."""
     if _static_flag(challenge.id) is None:
-        return "sem flag estática"
+        return gettext("no static flag")
     if challenge.log_filename and _stored_log(challenge.log_filename) is None:
-        return "arquivo de log ausente"
+        return gettext("log file missing")
     return None
 
 
@@ -217,7 +219,7 @@ def _challenge_entry(challenge: object, keys: Dict[int, str]) -> dict:
     return {
         "key": keys[challenge.id],
         "name": challenge.name,
-        "category": challenge.category or "Sem categoria",
+        "category": challenge.category or gettext("No category"),
         "description": challenge.description or "",
         "flag": _static_flag(challenge.id).content,
         "flags_alternativas": _flags_alternativas(challenge.id),
@@ -298,7 +300,8 @@ def _stored_log(log_filename: str) -> Optional[object]:
 def _read_log(log_filename: str) -> bytes:
     stored = _stored_log(log_filename)
     if stored is None:
-        raise ChallengeExportError(f"O arquivo de log {log_filename} não está disponível")
+        raise ChallengeExportError(gettext("Log file %(arquivo)s is not available",
+                                           arquivo=log_filename))
     with _uploader().open(stored.location) as handle:
         return handle.read()
 

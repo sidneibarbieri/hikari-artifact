@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "components/icone.html" import icone with context %}
 
 {% block content %}
   <div class="jumbotron hikari-page-hero">
@@ -63,12 +64,12 @@
       <div>
         <h2 class="text-center">
           {% if account.place %}
-            {{ account.place }} <small>º lugar</small>
+            {{ account.place | colocacao }} <small>{% trans %}place{% endtrans %}</small>
           {% endif %}
         </h2>
         <h2 class="text-center">
           {% if account.place %}
-            {{ account.score }} <small>pontos</small>
+            {{ account.score }} <small>{% trans %}points{% endtrans %}</small>
           {% endif %}
         </h2>
       </div>
@@ -76,10 +77,7 @@
       <div class="pt-3">
         {% if user.website %}
           <a href="{{ user.website }}" target="_blank" style="color: inherit;" rel="noopener">
-            <i
-                class="fas fa-external-link-alt fa-2x px-2" data-toggle="tooltip" data-placement="top"
-                title="{{ user.website }}"
-            ></i>
+            <span class="hikari-site" role="img" aria-label="{{ _('Website') }}" title="{{ user.website }}">{{ icone('externo') }}</span>
           </a>
         {% endif %}
       </div>
@@ -92,38 +90,21 @@
     {% set awards = user.awards %}
     {% if solves or awards %}
 
-      {% if awards %}
-        <div class="row">
-          <div class="col-md-12">
-            <h3>Prêmios</h3>
-          </div>
-          {% for award in awards %}
-            <div class="col-md-3 col-sm-6">
-              <p class="text-center">
-                <i class="award-icon award-{{ award.icon }} fa-2x"></i>
-                <br>
-                <strong>{{ award.name }}</strong>
-              </p>
-              <p class="text-center">{{ award.category or "" }}</p>
-              <p class="text-center">{{ award.description or "" }}</p>
-              <p class="text-center">{{ award.value }}</p>
-            </div>
-          {% endfor %}
-        </div>
-      {% endif %}
+      {% include "components/premios.html" %}
 
       <br>
 
       <div class="row">
         <div class="col-md-12">
-          <h3>Soluções</h3>
+          <h3>{% trans %}Solves{% endtrans %}</h3>
+          {% if solves %}
           <table class="table table-striped align-middle">
             <thead>
             <tr>
-              <th>Desafio</th>
-              <th class="d-none d-md-block d-lg-block">Categoria</th>
-              <th>Pontuação</th>
-              <th>Hora</th>
+              <th>{% trans %}Challenge{% endtrans %}</th>
+              <th class="d-none d-md-block d-lg-block">{% trans %}Category{% endtrans %}</th>
+              <th>{% trans %}Score{% endtrans %}</th>
+              <th>{% trans %}Time{% endtrans %}</th>
             </tr>
             </thead>
             <tbody>
@@ -143,38 +124,43 @@
             {% endfor %}
             </tbody>
           </table>
+          {% else %}
+          <p class="hikari-vazio">{% trans %}No challenges solved yet.{% endtrans %}</p>
+          {% endif %}
         </div>
       </div>
 
       <div class="clearfix"></div>
 
+      {# Sem acertos, os gráficos só mostrariam barras vazias e 0%. #}
+      {% if solves %}
       <div class="row" x-data="UserGraphs">
         <div class="col-md-6 d-none d-md-block d-lg-block py-4">
           <div class="progress">
             <div 
               class="progress-bar" 
               role="progressbar" 
-              :style="{ width: `${getSolvePercentage()}%`, 'background-color': 'rgb(0, 209, 64)' }" 
+              :style="{ width: `${getSolvePercentage()}%`, 'background-color': 'var(--hikari-primary)' }"
             >
             </div>
             <div 
               class="progress-bar" 
               role="progressbar" 
-              :style="{ width: `${getFailPercentage()}%`, 'background-color': 'rgb(207, 38, 0)' }"
+              :style="{ width: `${getFailPercentage()}%`, 'background-color': 'var(--hikari-danger)' }"
             >
             </div>
           </div>
           <div class="ps-2 float-start">
             <svg height="16" width="16">
-              <circle cx="8" cy="8" r="5" fill="rgb(0, 209, 64)" />
+              <circle cx="8" cy="8" r="5" style="fill: var(--hikari-primary)" />
             </svg>
-            <small x-text="`Acertos (${getSolvePercentage()}%)`"></small>
+            <small x-text="hikariTexto('solves_percent', {percent: `${getSolvePercentage()}%`})"></small>
           </div>
           <div class="ps-2 float-start">
             <svg height="16" width="16">
-              <circle cx="8" cy="8" r="5" fill="rgb(207, 38, 0)" />
+              <circle cx="8" cy="8" r="5" style="fill: var(--hikari-danger)" />
             </svg>
-            <small x-text="`Erros (${getFailPercentage()}%)`"></small>
+            <small x-text="hikariTexto('fails_percent', {percent: `${getFailPercentage()}%`})"></small>
           </div>
         </div>
         <div class="col-md-6 d-none d-md-block d-lg-block py-4">
@@ -203,13 +189,14 @@
         <div class="col-md-12 d-none d-md-block d-lg-block py-4">
           <div id="score-graph" x-ref="scoregraph" class="w-100 d-flex align-items-center">
             <div class="text-center w-100">
-              <i class="fas fa-circle-notch fa-spin fa-3x fa-fw spinner"></i>
+              <span class="hikari-carregando" role="status" aria-label="{{ _('Loading') }}"></span>
             </div>
           </div>
         </div>
       </div>
+      {% endif %}
     {% else %}
-      <p class="hikari-vazio">Nenhuma solução ainda. Os acertos aparecem aqui, com a pontuação ao longo da prova.</p>
+      <p class="hikari-vazio">{% trans %}No solves yet. Correct answers appear here, with the score over the course of the competition.{% endtrans %}</p>
     {% endif %}
   </div>
 {% endblock %}

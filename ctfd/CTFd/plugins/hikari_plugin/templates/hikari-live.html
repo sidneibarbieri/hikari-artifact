@@ -10,19 +10,19 @@
   <span>#{{ item.position }}</span>
   <div class="live-rank-main">
     <div class="live-rank-title">
-      <span>{{ item.name }}</span><span>{{ item.score | milhar }} pts</span>
+      <span>{{ item.name }}</span><span>{% trans pontos=item.score|milhar %}{{ pontos }} pts{% endtrans %}</span>
     </div>
     <div class="live-track">
       <div class="live-fill"
            style="--live-width: {{ (item.score * 100 // maior_pontuacao) if maior_pontuacao else 0 }}%"></div>
     </div>
   </div>
-  <span class="live-rank-meta">{{ item.solves }} desafio{{ "" if item.solves == 1 else "s" }}</span>
+  <span class="live-rank-meta">{% trans count=item.solves %}{{ count }} challenge{% pluralize %}{{ count }} challenges{% endtrans %}</span>
 </div>
 {% endmacro %}
 
 {% macro classificacao(itens, vazio) %}
-  {% set pontuaram = itens | selectattr("score", "gt", 0) | list %}
+  {% set pontuaram = itens | selectattr("solves", "gt", 0) | list %}
   {% if pontuaram %}
     {% set maior_pontuacao = pontuaram | map(attribute="score") | max %}
     {% for item in pontuaram %}{{ linha_da_classificacao(item, maior_pontuacao) }}{% endfor %}
@@ -34,19 +34,18 @@
 
 {% block stylesheets %}
 {{ super() }}
-<link rel="stylesheet" href="/plugins/hikari_plugin/assets/theme.css">
-<link rel="stylesheet" href="/plugins/hikari_plugin/assets/live.css?v=20260918a">
-<link rel="stylesheet" href="/plugins/hikari_plugin/assets/tela-cheia.css?v=20260916d">
+<link rel="stylesheet" href="{{ ativo('live.css') }}">
+<link rel="stylesheet" href="{{ ativo('tela-cheia.css') }}">
 {% endblock %}
 
 {% macro niveis(contagens, legenda) %}
 <div class="live-niveis">
-  <p class="live-niveis-legenda">Por nível, {{ legenda }}</p>
+  <p class="live-niveis-legenda">{% trans legenda=legenda %}By level, {{ legenda }}{% endtrans %}</p>
   {% for nivel in contagens %}
   <div class="live-nivel" data-nivel="{{ nivel.level }}">
-    <span class="live-nivel-nome">{{ nivel.level }}</span>
+    <span class="live-nivel-nome">{{ nivel.name }}</span>
     <span class="live-nivel-trilha"><span style="--live-width: {{ (nivel.solved * 100 // nivel.total) if nivel.total else 0 }}%"></span></span>
-    <span class="live-nivel-conta">{{ nivel.solved }} de {{ nivel.total }}</span>
+    <span class="live-nivel-conta">{% trans resolvidos=nivel.solved, total=nivel.total %}{{ resolvidos }} of {{ total }}{% endtrans %}</span>
   </div>
   {% endfor %}
 </div>
@@ -57,17 +56,17 @@
 {% endmacro %}
 
 {# Troféu para o campeão, medalha para o 2º e o 3º; o metal é a cor de cada lugar.
-   Um degrau sem dono continua desenhado: o pódio vazio é um convite, não uma falha. #}
+   Um degrau sem dono vira só a base, baixa e sem insígnia: o pódio mostra
+   quem chegou, e o vazio não domina o telão no começo da prova. #}
 {% macro degrau_do_podio(equipe, lugar) %}
 <article class="live-degrau live-degrau--{{ lugar }}{% if not equipe %} live-degrau--vago{% endif %}">
   {{ insignia("trofeu" if lugar == 1 else "medalha", "live-degrau-insignia") }}
-  <span class="live-degrau-lugar">{{ lugar }}º</span>
+  <span class="live-degrau-lugar">{% trans n=lugar %}#{{ n }}{% endtrans %}</span>
   {% if equipe %}
   <strong class="live-degrau-nome">{{ equipe.name }}</strong>
-  <span class="live-degrau-pontos">{{ equipe.score | milhar }} pts · {{ equipe.solves }} desafio{{ "" if equipe.solves == 1 else "s" }}</span>
+  <span class="live-degrau-pontos">{% trans pontos=equipe.score|milhar %}{{ pontos }} pts{% endtrans %} · {% trans count=equipe.solves %}{{ count }} challenge{% pluralize %}{{ count }} challenges{% endtrans %}</span>
   {% else %}
-  <strong class="live-degrau-nome">Em aberto</strong>
-  <span class="live-degrau-pontos">aguardando pontuação</span>
+  <span class="live-degrau-pontos">{% trans %}awaiting a score{% endtrans %}</span>
   {% endif %}
 </article>
 {% endmacro %}
@@ -85,34 +84,35 @@
 {% endmacro %}
 
 {% block content %}
-{% set nome = (hikari_window.name if hikari_window else "Competição").split(" — ", 1) %}
+{% set nome = (hikari_window.name if hikari_window else _("Competition")).split(" — ", 1) %}
 <main class="hikari-live" data-live-board data-live-autenticado="{{ 'true' if authed() else 'false' }}">
 {% include "hikari-insignias.html" %}
-  <div class="live-momentos" data-live-momentos aria-live="polite" aria-label="Momentos da competição"></div>
+  <div class="live-momentos" data-live-momentos aria-live="polite" aria-label="{{ _('Competition moments') }}"></div>
   <header class="live-header">
     <div>
-      <p class="hikari-eyebrow">Placar ao vivo · Competição em tempo real</p>
+      <p class="hikari-eyebrow">{% trans %}Live scoreboard · Real-time competition{% endtrans %}</p>
       <h1>{{ nome[0] }}</h1>
+      {% if nome | length > 1 %}<p class="live-edicao">{{ nome[1] }}</p>{% endif %}
       <p class="live-subtitle">
-        {% if nome | length > 1 %}<strong>{{ nome[1] }}.</strong> {% endif %}Pontuação das equipes, contribuição individual,
-        evolução da disputa e os acertos mais recentes.
+        {% trans trimmed %}Team scores, individual contribution,
+        how the contest evolves and the latest solves.{% endtrans %}
       </p>
+      {% set creditos_classe = "live-creditos" %}{% include "hikari-creditos.html" %}
       {% if hikari_window and hikari_window.status == "finished" %}
-      <a class="live-podio-link" href="{{ url_for('hikariplugin.hikari_live_podium') }}">Abrir a cerimônia do pódio</a>
+      <a class="live-podio-link" href="{{ url_for('hikariplugin.hikari_live_podium') }}">{% trans %}Open the podium ceremony{% endtrans %}</a>
       {% endif %}
     </div>
     <div class="live-header-side">
-      {# O projetor não precisa do menu; quem navega precisa. A tela cheia esconde
-         o menu sob pedido e sempre deixa a saída à vista. #}
-      <button type="button" class="tela-cheia-botao" data-tela-cheia aria-pressed="false">Tela cheia</button>
       <div class="live-countdown" data-live-countdown hidden aria-live="polite">
-        <span>Tempo restante</span>
+        <span>{% trans %}Time remaining{% endtrans %}</span>
         <strong data-live-countdown-value>--:--</strong>
       </div>
       <div class="live-clock">
-        <span>Atualizado</span>
+        <span>{% trans %}Updated{% endtrans %}</span>
         <strong data-live-generated>{{ board.generated_at }}</strong>
       </div>
+      {# O projetor não precisa do menu; a tela cheia o esconde sob pedido. #}
+      {% include "hikari-tela-cheia-botao.html" %}
     </div>
   </header>
 
@@ -120,28 +120,28 @@
   {% include "components/hikari-window.html" %}
   {% endif %}
 
-  <section class="live-minha" data-live-minha hidden aria-label="Sua equipe na classificação"></section>
+  <section class="live-minha" data-live-minha hidden aria-label="{{ _('Your team in the standings') }}"></section>
 
   {# Quem acompanha o placar no fim é exatamente quem acabou de competir. Pedir
      ali, enquanto a pessoa ainda está na tela, é a única chance real: depois
      que ela fecha o navegador, nenhum pedido em grupo a traz de volta. #}
   {% if hikari_window and hikari_window.status == "finished" %}
-  <section class="live-convite" aria-label="Questionário pós-competição">
+  <section class="live-convite" aria-label="{{ _('Post-competition questionnaire') }}">
     <div>
-      <strong>A competição terminou.</strong>
-      <span>Dedique cinco minutos ao questionário: ele melhora a próxima edição e
-        libera o seu certificado de participação.</span>
+      <strong>{% trans %}The competition is over.{% endtrans %}</strong>
+      <span>{% trans trimmed %}Spend five minutes on the questionnaire: it improves the next edition and
+        unlocks your certificate of participation.{% endtrans %}</span>
     </div>
     <a class="hikari-action hikari-action-primary"
-       href="{{ url_for('hikariplugin.feedback') }}">Responder agora</a>
+       href="{{ url_for('hikariplugin.feedback') }}">{% trans %}Answer now{% endtrans %}</a>
   </section>
   {% endif %}
 
   {# O pódio aparece desde o primeiro ponto, dito como provisório, e vira final
      no encerramento. A cerimônia em tela cheia continua sendo a página própria. #}
-  <section class="live-podio" aria-label="Pódio" data-live-podio>
+  <section class="live-podio" aria-label="{{ _('Podium') }}" data-live-podio>
     <header>
-      <h2 data-live-podio-titulo>{{ "Pódio final" if podio.anuncio.final else ("Pódio provisório" if podio.anuncio.mostra_classificacao else "Pódio") }}</h2>
+      <h2 data-live-podio-titulo>{{ _("Final podium") if podio.anuncio.final else (_("Provisional podium") if podio.anuncio.mostra_classificacao else _("Podium")) }}</h2>
       <span data-live-podio-desfecho>{{ podio.desfecho or "Sobe ao pódio quem pontuar primeiro." }}</span>
     </header>
     <div class="live-podio-corpo">
@@ -154,63 +154,60 @@
   <section class="live-grid">
     <article class="live-panel live-panel--primary">
       <header>
-        <h2>Equipes</h2>
-        <span>pontos; no empate, quem chegou antes</span>
+        <h2>{% trans %}Teams{% endtrans %}</h2>
+        <span>{% trans %}points; on a tie, whoever got there first{% endtrans %}</span>
       </header>
       <div class="live-bars" data-live-teams>{{ classificacao(board.team_standings, "Nenhuma equipe pontuou ainda.") }}</div>
-      <a class="live-ver-tudo" href="{{ url_for('hikariplugin.hikari_live_ranking') }}">Ver a classificação completa, com a posição de cada equipe</a>
+      <a class="live-ver-tudo" href="{{ url_for('hikariplugin.hikari_live_ranking') }}">{% trans %}See the full standings, with every team's position{% endtrans %}</a>
     </article>
 
     <article class="live-panel">
       <header>
-        <h2>Competidores</h2>
-        <span>contribuição individual</span>
+        <h2>{% trans %}Competitors{% endtrans %}</h2>
+        <span>{% trans %}individual contribution{% endtrans %}</span>
       </header>
       <div class="live-bars live-bars--compact" data-live-users>{{ classificacao(board.individual_standings, "Nenhum competidor pontuou ainda.") }}</div>
-      <a class="live-ver-tudo" href="{{ url_for('hikariplugin.hikari_live_ranking') }}#competidores">Ver todos os competidores</a>
+      <a class="live-ver-tudo" href="{{ url_for('hikariplugin.hikari_live_ranking') }}#competidores">{% trans %}See all competitors{% endtrans %}</a>
     </article>
   </section>
 
   {# Dois blocos, e cada número diz de quem é. Misturar o que é do líder com o
      que é da competição inteira fazia a plateia ler "130 acertos" como se
      fossem desafios, e "22 de 165" como o andamento da prova. #}
-  <section class="live-situacao" aria-label="Situação da competição">
-    <article class="live-bloco live-bloco--lider{% if not board.leader %} live-bloco--vago{% endif %}" aria-labelledby="live-lider-titulo">
-      <h2 id="live-lider-titulo">Quem lidera</h2>
+  <section class="live-situacao" aria-label="{{ _('Competition status') }}">
+    <article class="live-bloco live-bloco--lider" aria-labelledby="live-lider-titulo"{% if not board.leader %} hidden{% endif %}>
+      <h2 id="live-lider-titulo">{% trans %}Who leads{% endtrans %}</h2>
       <div data-live-lider>
         {% if board.leader %}
         <p class="live-lider-nome">{{ board.leader.name }}</p>
         <dl class="live-numeros">
-          <div><dt>pontos</dt><dd>{{ board.leader.score | milhar }}</dd></div>
-          <div><dt>desafios resolvidos</dt><dd>{{ board.leader.solved_challenges }}<small> de {{ board.published_challenges }}</small></dd></div>
-          <div><dt>{% if board.leader.second_name %}à frente de {{ board.leader.second_name }}{% else %}sem perseguidor ainda{% endif %}</dt>
-              <dd>{% if board.leader.advantage is not none %}+{{ board.leader.advantage | milhar }}<small> pts</small>{% else %}—{% endif %}</dd></div>
+          <div><dt>{% trans %}points{% endtrans %}</dt><dd>{{ board.leader.score | milhar }}</dd></div>
+          <div><dt>{% trans %}challenges solved{% endtrans %}</dt><dd>{{ board.leader.solved_challenges }}<small> {% trans total=board.published_challenges %}of {{ total }}{% endtrans %}</small></dd></div>
+          <div><dt>{% if board.leader.second_name %}{% trans equipe=board.leader.second_name %}ahead of {{ equipe }}{% endtrans %}{% else %}{% trans %}no chaser yet{% endtrans %}{% endif %}</dt>
+              <dd>{% if board.leader.advantage is not none %}+{{ board.leader.advantage | milhar }}<small> {% trans %}pts{% endtrans %}</small>{% else %}—{% endif %}</dd></div>
         </dl>
-        {{ niveis(board.leader.levels, "resolvidos pelo líder") }}
-        <p class="live-lider-ultimo">{% if board.leader.last_solve %}Último acerto: <strong>{{ board.leader.last_solve }}</strong>{% endif %}</p>
-        {% else %}
-        <p class="live-lider-nome live-lider-nome--vago">Em aberto</p>
-        <p class="live-bloco-nota">A liderança aparece com o primeiro ponto da competição.</p>
+        {{ niveis(board.leader.levels, _("solved by the leader")) }}
+        <p class="live-lider-ultimo">{% if board.leader.last_solve %}{% trans acerto=board.leader.last_solve %}Last solve: <strong>{{ acerto }}</strong>{% endtrans %}{% endif %}</p>
         {% endif %}
       </div>
     </article>
 
     <article class="live-bloco live-bloco--geral" aria-labelledby="live-geral-titulo">
-      <h2 id="live-geral-titulo">A competição como um todo</h2>
+      <h2 id="live-geral-titulo">{% trans %}The competition as a whole{% endtrans %}</h2>
       <div data-live-geral>
         <dl class="live-numeros">
-          <div><dt>equipes</dt><dd>{{ board.active_teams }}</dd></div>
-          <div><dt>competidores</dt><dd>{{ board.active_users }}</dd></div>
-          <div><dt>desafios já resolvidos por alguma equipe</dt><dd>{{ board.solved_challenges }}<small> de {{ board.published_challenges }}</small></dd></div>
+          <div><dt>{% if board.active_teams == 1 %}{% trans %}team{% endtrans %}{% else %}{% trans %}teams{% endtrans %}{% endif %}</dt><dd>{{ board.active_teams }}</dd></div>
+          <div><dt>{% if board.active_users == 1 %}{% trans %}competitor{% endtrans %}{% else %}{% trans %}competitors{% endtrans %}{% endif %}</dt><dd>{{ board.active_users }}</dd></div>
+          <div><dt>{% trans %}challenges already solved by some team{% endtrans %}</dt><dd>{{ board.solved_challenges }}<small> {% trans total=board.published_challenges %}of {{ total }}{% endtrans %}</small></dd></div>
         </dl>
         <div class="live-pulso">
-          <p class="live-pulso-rotulo">Pulso da investigação</p>
+          <p class="live-pulso-rotulo">{% trans %}Investigation pulse{% endtrans %}</p>
           <dl class="live-numeros">
-            <div><dt>pessoas investigando agora</dt><dd>{{ board.pulse.investigating_now }}</dd></div>
-            <div><dt>buscas no SIEM na última hora</dt><dd>{{ board.pulse.siem_queries_last_hour }}</dd></div>
+            <div><dt>{% trans %}people investigating now{% endtrans %}</dt><dd>{{ board.pulse.investigating_now }}</dd></div>
+            <div><dt>{% trans %}SIEM searches in the last hour{% endtrans %}</dt><dd>{{ board.pulse.siem_queries_last_hour }}</dd></div>
           </dl>
         </div>
-        {{ niveis(board.levels, "resolvidos por ao menos uma equipe") }}
+        {{ niveis(board.levels, _("solved by at least one team")) }}
       </div>
     </article>
   </section>
@@ -218,19 +215,19 @@
   <section class="live-grid live-grid--lower">
     <article class="live-panel live-panel--timeline">
       <header>
-        <h2>Evolução por equipe</h2>
-        <span>pontuação acumulada das líderes</span>
+        <h2>{% trans %}Progression by team{% endtrans %}</h2>
+        <span>{% trans %}cumulative score of the leading teams{% endtrans %}</span>
       </header>
       <div class="live-chart-shell">
-        <svg class="live-chart" data-live-timeline role="img" aria-label="Evolução da pontuação por equipe"></svg>
-        <div class="live-chart-legend" data-live-timeline-legend aria-label="Legenda da evolução"></div>
+        <svg class="live-chart" data-live-timeline role="img" aria-label="{{ _('Score progression by team') }}"></svg>
+        <div class="live-chart-legend" data-live-timeline-legend aria-label="{{ _('Progression legend') }}"></div>
       </div>
     </article>
 
     <article class="live-panel live-panel--ticker">
       <header>
-        <h2>Últimos acertos</h2>
-        <span>quem resolveu, e quando</span>
+        <h2>{% trans %}Latest solves{% endtrans %}</h2>
+        <span>{% trans %}who solved it, and when{% endtrans %}</span>
       </header>
       <div class="live-ticker" data-live-solves></div>
     </article>
@@ -238,7 +235,7 @@
   {# Os destaques são a parte lúdica do campeonato. Ficam depois do que a
      plateia procura primeiro: quem está no pódio e em que posição cada equipe está. #}
   <section class="live-destaques-secao" aria-labelledby="live-destaques-titulo">
-    <h2 id="live-destaques-titulo">Destaques da competição</h2>
+    <h2 id="live-destaques-titulo">{% trans %}Competition highlights{% endtrans %}</h2>
     <div class="live-destaques" data-live-destaques>
         {% for destaque in podio.destaques %}{{ cartao_de_destaque(destaque) }}{% endfor %}
       </div>
@@ -249,7 +246,66 @@
 
 {% block scripts %}
 {{ super() }}
-<script src="/plugins/hikari_plugin/assets/tela-cheia.js?v=20260916c"></script>
-<script src="/plugins/hikari_plugin/assets/momentos.js?v=20260916c"></script>
-<script src="/plugins/hikari_plugin/assets/live.js?v=20260918a"></script>
+<script>Object.assign(window.HIKARI_TEXTOS, {{ {
+  "points_short": _("{pontos} pts"),
+  "points_unit": _("pts"),
+  "countdown_days": _("{dias} d {horas} h {minutos} min"),
+  "challenge_count_one": _("{n} challenge"),
+  "challenge_count_many": _("{n} challenges"),
+  "by_level": _("By level, {legenda}"),
+  "x_of_y": _("{x} of {y}"),
+  "of_total": _("of {total}"),
+  "no_chaser": _("no chaser yet"),
+  "ahead_of": _("ahead of {equipe}"),
+  "points": _("points"),
+  "challenges_solved": _("challenges solved"),
+  "solved_by_leader": _("solved by the leader"),
+  "last_solve": _("Last solve:"),
+  "phases_open": _("Investigation phases open: {abertas} of {total}, with {eventos} events in the SIEM"),
+  "phases_closed": _("Investigation phases: {total}, opening from the start"),
+  "phase_opened_by": _("Phase {fase}: {eventos} events, opened by {equipe}"),
+  "phase_opened_at_start": _("Phase {fase}: {eventos} events, opened at the start"),
+  "phase_closed": _("Phase {fase}: still closed"),
+  "pulse": _("Investigation pulse"),
+  "investigating_now": _("people investigating now"),
+  "siem_queries_last_hour": _("SIEM searches in the last hour"),
+  "team": _("team"),
+  "teams": _("teams"),
+  "competitor": _("competitor"),
+  "competitors": _("competitors"),
+  "challenges_solved_by_any": _("challenges already solved by some team"),
+  "solved_by_any": _("solved by at least one team"),
+  "completed_all": _("Solved everything"),
+  "tie_short": _("tie · {hora}"),
+  "tie_long": _("Tied on points; reached this score at {hora}. Whoever got there first ranks ahead."),
+  "no_solves": _("No solves recorded."),
+  "first_blood": _("First to solve"),
+  "climbed": _("Positions gained: {posicoes}"),
+  "awaiting_score": _("awaiting a score"),
+  "podium_final": _("Final podium"),
+  "podium_provisional": _("Provisional podium"),
+  "podium": _("Podium"),
+  "podium_pending": _("The first to score steps onto the podium."),
+  "timeline_pending": _("The progression appears after the first solves."),
+  "your_team": _("Your team"),
+  "place_of_total": _("#{n} of {total}"),
+  "to_catch": _("to catch up"),
+  "right_behind": _("right behind"),
+  "behind_leader": _("{pontos} behind the leader"),
+  "moment_phase_label": _("Phase {fase} of {total} released"),
+  "moment_phase_opened_by": _("{equipe} opened a new investigation phase"),
+  "moment_phase_new": _("New investigation phase"),
+  "moment_phase_events": _("{eventos} events just entered the SIEM for every team"),
+  "moment_new_leader": _("New leader"),
+  "moment_first_point": _("First point of the competition"),
+  "moment_overtakes": _("passes {equipe} and takes the lead with {pontos} pts"),
+  "moment_opens_score": _("opens the scoring with {pontos} pts"),
+  "moment_completed": _("Investigation completed"),
+  "moment_completed_detail": _("solved all {total} challenges, in place #{lugar}"),
+  "no_team_scored": _("No team has scored yet."),
+  "no_competitor_scored": _("No competitor has scored yet."),
+}|tojson }});</script>
+<script src="{{ ativo('tela-cheia.js') }}"></script>
+<script src="{{ ativo('momentos.js') }}"></script>
+<script src="{{ ativo('live.js') }}"></script>
 {% endblock %}

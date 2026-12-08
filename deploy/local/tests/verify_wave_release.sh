@@ -102,6 +102,7 @@ registrar_jogador() {
   local jar=$1 nome=$2
   curl -sS -c "$jar" -b "$jar" -o "$page" "$CTFD_URL/register"
   curl -sS -c "$jar" -b "$jar" -o /dev/null -X POST "$CTFD_URL/register" \
+    --data-urlencode "hikari_termo_de_pesquisa=aceito" \
     --data-urlencode "name=$nome" --data-urlencode "email=$nome@hikari.local" \
     --data-urlencode "password=senha-$stamp" \
     --data-urlencode "nonce=$(nonce_do_formulario "$page")"

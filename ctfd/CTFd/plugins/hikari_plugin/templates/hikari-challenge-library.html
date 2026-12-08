@@ -2,57 +2,57 @@
 
 {% block stylesheets %}
 {{ super() }}
-<link rel="stylesheet" href="/plugins/hikari_plugin/assets/theme.css">
+<link rel="stylesheet" href="{{ ativo('theme.css') }}">
 {% endblock %}
 
 {% block content %}
 <main class="hikari-competition-admin">
   <header class="hikari-admin-header">
     <div>
-      <h1>Biblioteca de desafios</h1>
-      <p>Importe um pacote validado para reutilizar desafios, flags, dependências e logs.</p>
+      <h1>{% trans %}Challenge library{% endtrans %}</h1>
+      <p>{% trans %}Import a validated package to reuse challenges, flags, dependencies and logs.{% endtrans %}</p>
     </div>
   </header>
 
   <section class="hikari-admin-card">
-    <h2>Importar pacote</h2>
-    <p class="hikari-admin-help">O ZIP deve conter <code>manifest.json</code> e os arquivos JSON declarados em <code>logs/</code>. A validação é concluída antes de qualquer desafio ser criado.</p>
+    <h2>{% trans %}Import package{% endtrans %}</h2>
+    <p class="hikari-admin-help">{% trans %}The ZIP must contain <code>manifest.json</code> and the JSON files declared in <code>logs/</code>. Validation finishes before any challenge is created.{% endtrans %}</p>
     <form class="hikari-admin-form" method="post" enctype="multipart/form-data">
       <input name="nonce" type="hidden" value="{{ csrf_nonce }}">
-      <label>Biblioteca ZIP
+      <label>{% trans %}ZIP library{% endtrans %}
         <input class="form-control" name="library" type="file" accept=".zip,application/zip" required>
       </label>
-      <button class="btn btn-primary" type="submit">Validar e importar</button>
+      <button class="btn btn-primary" type="submit">{% trans %}Validate and import{% endtrans %}</button>
     </form>
   </section>
 
   <section class="hikari-admin-card">
-    <h2>Exportar desafios da instalação</h2>
-    <p class="hikari-admin-help">Gera um ZIP com todos os desafios desta instalação, suas flags, pré-requisitos e arquivos de log. Guarde o arquivo antes de iniciar uma instalação independente para reaproveitar o conteúdo em outra competição.</p>
-    <p class="hikari-admin-help"><strong>{{ preview.exportable | length }}</strong> desafio(s) entram no pacote.</p>
+    <h2>{% trans %}Export this installation's challenges{% endtrans %}</h2>
+    <p class="hikari-admin-help">{% trans %}Builds a ZIP with every challenge on this installation, their flags, prerequisites and log files. Keep the file before starting an independent installation to reuse the content in another competition.{% endtrans %}</p>
+    <p class="hikari-admin-help">{% trans count=preview.exportable | length %}<strong>{{ count }}</strong> challenge goes into the package.{% pluralize %}<strong>{{ count }}</strong> challenges go into the package.{% endtrans %}</p>
     {% if preview.skipped %}
       <p class="alert alert-warning">
-        {{ preview.skipped | length }} desafio(s) ficam de fora para que o pacote permaneça íntegro:
+        {% trans count=preview.skipped | length %}{{ count }} challenge stays out so the package remains whole:{% pluralize %}{{ count }} challenges stay out so the package remains whole:{% endtrans %}
         {% for item in preview.skipped %}<br><code>{{ item.name }}</code> — {{ item.reason }}{% endfor %}
       </p>
     {% endif %}
     <form class="hikari-admin-form" method="post" action="{{ url_for('hikariplugin.hikari_challenge_library_export') }}">
       <input name="nonce" type="hidden" value="{{ csrf_nonce }}">
-      <label>Identificador do pacote
-        <input class="form-control" name="package_key" type="text" placeholder="biblioteca-2026" pattern="[a-z0-9][a-z0-9-]{2,63}" title="Use letras minúsculas, números e hífens.">
+      <label>{% trans %}Package identifier{% endtrans %}
+        <input class="form-control" name="package_key" type="text" placeholder="{{ _('library-2026') }}" pattern="[a-z0-9][a-z0-9-]{2,63}" title="{{ _('Use lowercase letters, numbers and hyphens.') }}">
       </label>
-      <label>Nome de exibição
-        <input class="form-control" name="display_name" type="text" placeholder="Biblioteca 2026">
+      <label>{% trans %}Display name{% endtrans %}
+        <input class="form-control" name="display_name" type="text" placeholder="{{ _('Library 2026') }}">
       </label>
-      <button class="btn btn-secondary" type="submit">Exportar desafios</button>
+      <button class="btn btn-secondary" type="submit">{% trans %}Export challenges{% endtrans %}</button>
     </form>
   </section>
 
   <section class="hikari-admin-card">
-    <h2>Bibliotecas importadas</h2>
+    <h2>{% trans %}Imported libraries{% endtrans %}</h2>
     {% if libraries %}
     <div class="table-responsive"><table class="table">
-      <thead><tr><th>Biblioteca</th><th>Chave</th><th>Desafios</th><th>Importada em</th></tr></thead>
+      <thead><tr><th>{% trans %}Library{% endtrans %}</th><th>{% trans %}Key{% endtrans %}</th><th>{% trans %}Challenges{% endtrans %}</th><th>{% trans %}Imported on{% endtrans %}</th></tr></thead>
       <tbody>
       {% for library in libraries %}
       <tr><td>{{ library.display_name }}</td><td><code>{{ library.package_key }}</code></td><td>{{ library.entries|length }}</td><td>{{ library.imported_at }}</td></tr>
@@ -60,7 +60,7 @@
       </tbody>
     </table></div>
     {% else %}
-    <p class="hikari-admin-help">Nenhuma biblioteca foi importada nesta instalação.</p>
+    <p class="hikari-admin-help">{% trans %}No library has been imported on this installation.{% endtrans %}</p>
     {% endif %}
   </section>
 </main>

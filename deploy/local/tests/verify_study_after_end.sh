@@ -51,7 +51,8 @@ execucao=$(iniciar_execucao_de_teste "$admin_jar" "estudo-$stamp")
 echo "PASS: desafios visíveis depois do fim, como a política de solução pede"
 
 formulario /register --data-urlencode "name=estudo_$stamp" \
-  --data-urlencode "email=estudo_$stamp@hikari.local" --data-urlencode "password=senha-$stamp"
+  --data-urlencode "email=estudo_$stamp@hikari.local" --data-urlencode "password=senha-$stamp" \
+  --data-urlencode "hikari_termo_de_pesquisa=aceito"
 if [[ "$(consultar "SELECT value FROM config WHERE \`key\`='user_mode';")" == "teams" ]]; then
   formulario /teams/new --data-urlencode "name=estudo_equipe_$stamp"
 fi

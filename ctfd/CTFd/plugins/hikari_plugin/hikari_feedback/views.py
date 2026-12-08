@@ -3,11 +3,13 @@ import json
 from datetime import datetime
 
 from flask import Response, flash, redirect, render_template, request, stream_with_context, url_for
+from flask_babel import gettext
 
 from CTFd.models import db
 from CTFd.utils.decorators import admins_only, authed_only
 from CTFd.utils.user import get_current_user, get_ip
 
+from ..hikari_idioma import idioma_atual
 from .dto import FeedbackPayload
 from .forms import FeedbackForm, iter_groups
 from .models import FeedbackResponse
@@ -48,7 +50,7 @@ def feedback():
         response.user_agent = request.headers.get("User-Agent")
         response.submitted_at = datetime.utcnow()
         db.session.commit()
-        flash("Feedback registrado.", "success")
+        flash(gettext("Feedback saved."), "success")
         return redirect(url_for("hikariplugin.feedback"))
 
     return render_template(
@@ -124,7 +126,7 @@ _DTO_FIELDS = (
 def payload_from_form(form: object) -> FeedbackPayload:
     """Build the Pydantic payload from the WTForm, coercing empty strings to None."""
     raw = {name: _normalise(getattr(form, name).data) for name in _DTO_FIELDS}
-    return FeedbackPayload(**raw)
+    return FeedbackPayload(**raw, language=idioma_atual().codigo)
 
 
 def _normalise(value: object) -> object:

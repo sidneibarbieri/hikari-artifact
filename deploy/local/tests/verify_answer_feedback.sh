@@ -26,30 +26,48 @@ proibe() {
 
 base=ctfd/CTFd/plugins/challenges/__init__.py
 api=ctfd/CTFd/api/v1/challenges.py
+catalogo=ctfd/CTFd/plugins/hikari_plugin/translations/pt_BR/LC_MESSAGES/messages.po
 
-exige "$base" 'return True, "Correto"'   "a resposta certa não responde em português"
-exige "$base" 'return False, "Incorreto"' "a resposta errada não responde em português"
-proibe "$base" 'return True, "Correct"'   "a resposta certa ainda responde em inglês"
-proibe "$base" 'return False, "Incorrect"' "a resposta errada ainda responde em inglês"
+# O texto de origem é inglês e passa pelo catálogo; o português vive no catálogo.
+diz_em_portugues() {
+  local origem=$1 esperado=$2 motivo=$3 traduzido
+  traduzido=$(PYTHONPATH=deploy/local/tests/lib python3 -c \
+    'import sys; from pathlib import Path; from rotulo_na_tela import traducoes; print(traducoes(Path(sys.argv[1])).get(sys.argv[2], ""))' \
+    "$catalogo" "$origem")
+  [[ "$traduzido" == "$esperado" ]] || { echo "FAIL: $motivo (catálogo: '$traduzido')"; falhas=1; }
+}
 
-exige "$api" 'Resta 1 tentativa'          "o singular do aviso de tentativas não concorda"
-exige "$api" 'Restam {attempts_left} tentativas' "o plural do aviso de tentativas não está em português"
-exige "$api" 'Você não tem mais tentativas'      "o bloqueio por tentativas não está em português"
-exige "$api" 'Sua equipe já resolveu este desafio' "o aviso de desafio já resolvido não está em português"
-exige "$api" 'enviando flags rápido demais'      "o aviso de envio acelerado não está em português"
-exige "$api" 'está pausada.'                     "o aviso de competição pausada não está em português"
+exige "$base" 'return True, gettext("Correct")'    "a resposta certa não passa pelo catálogo"
+exige "$base" 'return False, gettext("Incorrect")' "a resposta errada não passa pelo catálogo"
+diz_em_portugues "Correct" "Correto"     "a resposta certa não responde em português"
+diz_em_portugues "Incorrect" "Incorreto" "a resposta errada não responde em português"
+
+exige "$api" '"%(num)d attempt left", "%(num)d attempts left", attempts_left' \
+  "o aviso de tentativas não concorda com o número"
+exige "$catalogo" 'msgstr[0] "Resta %(num)d tentativa"'   "o singular do aviso de tentativas não concorda"
+exige "$catalogo" 'msgstr[1] "Restam %(num)d tentativas"' "o plural do aviso de tentativas não está em português"
+diz_em_portugues "You have no attempts left on this challenge." "Você não tem mais tentativas neste desafio." \
+  "o bloqueio por tentativas não está em português"
+diz_em_portugues "Your team has already solved this challenge." "Sua equipe já resolveu este desafio." \
+  "o aviso de desafio já resolvido não está em português"
+diz_em_portugues "You are submitting flags too fast. Wait a moment." "Você está enviando flags rápido demais. Espere um instante." \
+  "o aviso de envio acelerado não está em português"
+diz_em_portugues "%(nome)s is paused." "%(nome)s está pausada." "o aviso de competição pausada não está em português"
 
 for ingles in "You have 0 tries remaining" "You already solved this" \
               "You're submitting flags too fast" "You have {} {} remaining"; do
-  proibe "$api" "$ingles" "mensagem em inglês ainda presente: $ingles"
+  proibe "$api" "$ingles" "mensagem do CTFd fora do catálogo ainda presente: $ingles"
 done
 
 # O guia não pode prometer um limite que a maioria dos desafios não tem.
 guia=ctfd/CTFd/plugins/hikari_plugin/templates/hikari-guide.html
-proibe "$guia" "Cada desafio tem um <strong>número limitado de tentativas</strong>" \
+guia_pt=$(mktemp)
+trap 'rm -f "$guia_pt"' EXIT
+python3 deploy/local/tests/lib/texto_em_portugues.py "$guia" "$catalogo" > "$guia_pt"
+proibe "$guia_pt" "Cada desafio tem um <strong>número limitado de tentativas</strong>" \
   "o guia afirma que todo desafio limita tentativas"
-exige "$guia" "não limitam as tentativas" \
+exige "$guia_pt" "não limitam as tentativas" \
   "o guia não explica que a maioria dos desafios não limita tentativas"
 
 [[ $falhas -eq 0 ]] || exit 1
-echo "PASS: o competidor lê o resultado da sua resposta em português, e o guia diz a verdade sobre tentativas"
+echo "PASS: o competidor lê o resultado da sua resposta no idioma da tela, e o guia diz a verdade sobre tentativas"

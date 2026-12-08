@@ -5,6 +5,7 @@ from typing import Optional
 
 from pydantic import BaseModel
 
+# i18n: fora da tela — código de situação lido pela API de versão
 SEM_LICENCA = "sem licença declarada"
 VIGENTE = "vigente"
 A_VENCER = "a vencer"

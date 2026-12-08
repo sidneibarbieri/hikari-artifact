@@ -2,8 +2,8 @@
 {% from "components/pagina-de-aviso.html" import pagina_de_aviso %}
 
 {% block content %}
-{% call pagina_de_aviso("Erro no servidor", "Algo falhou do nosso lado") %}
-  <p class="hikari-aviso-texto">A organização já pode ver o erro no registro da plataforma. Recarregue a página em alguns segundos.</p>
+{% call pagina_de_aviso(_('Server error'), _('Something failed on our side')) %}
+  <p class="hikari-aviso-texto">{% trans %}The organizers can already see the error in the platform log. Reload the page in a few seconds.{% endtrans %}</p>
   {% if error %}<p class="hikari-aviso-texto hikari-aviso-texto--secundario">{{ error }}</p>{% endif %}
 {% endcall %}
 {% endblock %}
