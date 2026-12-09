@@ -8,8 +8,13 @@ title: "Hikari: plataforma gamificada de caça a ameaças cibernéticas"
 authors:
   - family-names: Barbieri
     given-names: Sidnei
-version: 1.6.0
-date-released: 2026-12-08
+version: 1.6.1
+date-released: 2026-12-09
+doi: 10.5281/zenodo.25018879
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25018879
+    description: "Todas as versões arquivadas no Zenodo; cada versão tem também o próprio DOI."
 url: "https://sidneibarbieri.github.io/hikari/"
 repository-code: "https://github.com/sidneibarbieri/hikari-artifact"
 license-url: "https://github.com/sidneibarbieri/hikari-artifact/blob/main/LICENSE"

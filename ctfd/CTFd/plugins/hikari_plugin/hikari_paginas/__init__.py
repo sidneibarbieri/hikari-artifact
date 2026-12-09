@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """As páginas fixas do Hikari saem de template, no idioma de quem lê.
 
 O CTFd guarda a página inicial como conteúdo no banco, escrito num idioma só.

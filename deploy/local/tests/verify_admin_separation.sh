@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Proves an administrator runs the competition without entering it.
 #
 # An administrator has to review challenges before the event and may submit a

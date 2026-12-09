@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """O certificado guarda o que dizia no dia em que foi emitido.
 
 Equipe renomeada ou execução editada depois não podem mudar um documento que a

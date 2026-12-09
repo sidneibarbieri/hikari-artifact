@@ -1,4 +1,4 @@
-// Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+// Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 /* Os textos que os scripts mostram vêm do template, já no idioma de quem lê,
  * em `window.HIKARI_TEXTOS`. `hikariTexto("chave", {nome: valor})` troca cada
  * {nome} pelo valor. Chave ausente é defeito de tradução e estoura aqui.

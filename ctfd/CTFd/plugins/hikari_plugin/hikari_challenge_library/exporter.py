@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Write the challenges of an installation back into a portable package.
 
 The output is the same ZIP layout that ``service.import_library`` accepts, so

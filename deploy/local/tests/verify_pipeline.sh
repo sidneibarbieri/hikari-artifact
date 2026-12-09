@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Smoke test of the data plane: produce one JSON record into the Kafka
 # 'competition1' topic and assert that Elasticsearch indexes it through the
 # Logstash pipeline. This isolates the data plane from the CTFd plugin's

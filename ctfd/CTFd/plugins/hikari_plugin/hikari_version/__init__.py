@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Which build of this platform a deployment is running, and under what brand.
 
 Production runs from an image, not from a checkout, so a `git log` on the server
@@ -21,13 +21,17 @@ __all__ = ["Build", "register", "current"]
 # mudar a obra.
 PRODUTO = "Hikari"
 MARCA = "Hikari"
+AUTOR = "Sidnei Barbieri"
+# O processo do INPI viaja com o código: quem implanta uma cópia lê o registro
+# na própria instalação e não pode alegar que ignorava a titularidade.
+REGISTRO = "INPI BR 51 2026 012310-0"
 # A frase que acompanha a marca na interface. Vive ao lado dela porque troca
 # junto: uma nova identidade visual não deve carregar a frase da anterior.
 SLOGAN = lazy_gettext("follow the evidence")
 
 # Bumped by hand, deliberately: a release is a decision, not a side effect of a
 # commit. Keep it in step with the tag and with CHANGELOG.md.
-VERSAO = "1.6.0"
+VERSAO = "1.6.1"
 
 # A execução de referência desta linhagem. Serve de âncora para quem compara um
 # ambiente com o que rodou de verdade numa competição nacional.
@@ -42,6 +46,8 @@ def current() -> Build:
     return Build(
         product=PRODUTO,
         brand=MARCA,
+        author=AUTOR,
+        registration=REGISTRO,
         version=VERSAO,
         reference_run=EXECUCAO_DE_REFERENCIA,
         reference_version=VERSAO_DA_REFERENCIA,

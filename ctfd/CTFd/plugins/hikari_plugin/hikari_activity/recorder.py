@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Persist an activity record to the database and publish it to Kafka.
 
 Callers handle concrete boundary failures and log via ``logger.exception`` so

@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Regras do termo: quando ele é exigido e quem já o aceitou.
 
 Com HIKARI_RESEARCH_CONSENT=platform (o padrão), a plataforma pede o aceite a

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Asserts that the researcher surface is reachable to admins and returns
 # both the HTML dashboard and the JSONL export. Validates beyond HTTP 200
 # by checking that the rendered HTML contains the expected sections and

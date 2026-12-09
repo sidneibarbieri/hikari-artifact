@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Encerrada a prova, o competidor ainda alcança o desafio e a solução comentada.
 #
 # A solução mora dentro do desafio, e o CTFd fecha os desafios no encerramento

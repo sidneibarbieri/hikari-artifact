@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Procura a consulta mais simples que produz a resposta esperada.
 
 Escrever gabarito à mão para dezenas de desafios é lento e erra por detalhe de

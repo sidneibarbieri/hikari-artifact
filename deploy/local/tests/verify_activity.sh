@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Drives a real admin login and asserts an activity record reached both the
 # relational store (read via CTFd's own SQL container) and the Elasticsearch
 # index 'hikari-activity'. Proves the full path: HTTP -> after_request hook

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Verifies the accessibility floor of the screens a competitor meets before the
 # competition starts: the page declares its language, every field of the entry
 # forms has an accessible name, and no interface control announces itself in

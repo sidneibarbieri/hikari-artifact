@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Pacote científico de uma edição: os dados da prova, pseudonimizados, num formato estável.
 
 Toda edição conduzida no Hikari exporta o mesmo conjunto de tabelas, com o mesmo

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Prova as garantias da mecânica de ondas que o teste de destravamento não
 # alcança, porque lá um único jogador resolve toda a cadeia sozinho.
 #

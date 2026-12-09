@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Monta o cenário em dois índices descartáveis: a largada e o acervo inteiro.
 
 A verificação de solubilidade precisa ver o que o competidor verá na largada e

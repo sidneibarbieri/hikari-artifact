@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Deriva a resposta de um desafio a partir da telemetria, e só dela.
 
 Um gabarito declara a consulta que a dica do próprio desafio manda fazer. Se ela

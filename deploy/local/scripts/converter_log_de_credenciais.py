@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Rebuilds the credential export log into the schema the SIEM indexes.
 
 The file arrived as a JSON array whose objects carry fragments of a log line as

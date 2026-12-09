@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """O termo no cadastro e a porta para quem entrou sem aceitá-lo.
 
 O cadastro por formulário traz a caixa obrigatória; quem entra pelo Google,

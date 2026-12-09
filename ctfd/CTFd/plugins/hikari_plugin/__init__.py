@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 from flask import Blueprint, current_app, redirect, url_for
 from flask_babel import lazy_gettext
 from sqlalchemy import event, inspect

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Cross-actor authorization isolation: verifies that a regular competitor
 # (logged-in non-admin) cannot reach admin-only surfaces, that one team's
 # private data is not exposed in API responses meant for other teams, and

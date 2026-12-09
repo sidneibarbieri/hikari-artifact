@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Rótulos opacos para equipes e pessoas, os mesmos em todas as tabelas do pacote.
 
 Equipes são E01, E02… por tamanho decrescente; pessoas são C001, C002… na ordem

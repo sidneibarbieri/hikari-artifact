@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """De onde a conferência lê os eventos: do arquivo bruto ou do índice.
 
 Conferir contra o arquivo responde se a resposta existe nos dados de origem.

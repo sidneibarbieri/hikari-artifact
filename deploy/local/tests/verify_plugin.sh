@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Logs in as admin and verifies the Hikari plugin pieces:
 #  1. /admin/hikari/competitions renders (200) -> blueprint is wired, and the
 #     legacy page that released waves by GET is gone

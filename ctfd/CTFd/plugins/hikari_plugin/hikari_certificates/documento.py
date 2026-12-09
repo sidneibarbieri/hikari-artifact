@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """O certificado em PDF: A4 deitado, papel claro, tinta azul-noite e ouro de papel.
 
 O documento é desenhado no servidor, e não pela impressão do navegador, para que

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Two-competitor team scenario: one user creates a team, a second user
 # requests entry, and the captain accepts the request. The test verifies that
 # the membership is never granted before the captain approves it.

@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """As fases de um incidente, e a janela de tempo de cada uma.
 
 Os oito conjuntos de telemetria contam, na ordem certa, uma única história: o

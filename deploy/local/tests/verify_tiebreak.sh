@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Duas equipes empatadas em pontos não podem ter um campeão no telão e outro no
 # placar oficial. A regra é uma só: pontos; depois, quem chegou antes a essa
 # pontuação, contando a dica aberta, que também muda a pontuação; depois, a

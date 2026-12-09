@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Converte o acervo de uma instalação em entradas de biblioteca parametrizáveis.
 
 O acervo do RESEG 2026 nasceu vestido: quarenta e cinco dos cento e vinte e

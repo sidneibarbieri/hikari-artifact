@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Monta o retrato público do Hikari a partir de uma marcação do repositório privado.
 
 O retrato leva o programa inteiro, executável, e nada do que não pode ser

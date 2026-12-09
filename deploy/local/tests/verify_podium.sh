@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # A tela de premiação é fotografada. Um erro nela vira a foto do evento, então
 # o que ela anuncia é conferido aqui antes de chegar ao projetor: resultado só
 # depois do encerramento, pódio só com quem pontuou, e empate dito como empate.

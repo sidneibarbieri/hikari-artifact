@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Exercises the anti-hoarding mechanic that defines Hikari competitively:
 # when a hikari challenge is solved, the solve hook activates the log file
 # of any challenge whose prerequisites are now satisfied, pushing the new

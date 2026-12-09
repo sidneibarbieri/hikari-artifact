@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Dá aos administradores da prova a mesma conta de administrador no treino.
 
 Lê "nome<TAB>e-mail<TAB>hash da senha" de cada administrador da prova e cria

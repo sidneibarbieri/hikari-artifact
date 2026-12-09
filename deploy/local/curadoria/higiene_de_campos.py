@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Põe cada valor no campo em que ele é consultável e tem o nome certo.
 
 Um SIEM que mostra na tela um valor pelo qual não se pode filtrar é um SIEM que

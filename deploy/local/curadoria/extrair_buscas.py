@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Extrai de um pacote as buscas que as soluções comentadas mandam digitar.
 
 Cada lição mostra a busca de um de dois jeitos: numa linha recuada depois de

@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Confere o contraste da paleta do Hikari contra o mínimo do WCAG 2.1 AA.
 
 Lê os valores de tokens.css e mede cada par de texto sobre fundo que a

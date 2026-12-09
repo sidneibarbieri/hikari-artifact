@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Grava o Swagger da API do CTFd com o prefixo /api/v1 dentro de cada caminho.
 
 O CTFd publica Swagger 2 com basePath /api/v1, e o HawkScan monta as rotas sem

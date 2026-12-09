@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Quando cada desafio abre em relação às ondas, pela regra da própria plataforma.
 
 A onda cai quando todos os pré-requisitos dela estão resolvidos

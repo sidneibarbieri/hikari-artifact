@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Cadastro e edição de um desafio Hikari pelo painel da organização.
 
 O desafio Hikari leva, além dos campos do CTFd, o arquivo JSON com os registros

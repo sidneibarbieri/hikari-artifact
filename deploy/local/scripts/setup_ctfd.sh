@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Drives the CTFd setup wizard end-to-end via HTTP. Idempotent: if setup has
 # already been completed, the GET to /setup returns 302 and the script exits 0.
 # Reads admin credentials from environment with sane defaults for local use.

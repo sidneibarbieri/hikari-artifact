@@ -1,6 +1,6 @@
 # Hikari
 
-> **Retrato público da versão v1.6.0.** Contém o programa inteiro, executável
+> **Retrato público da versão v1.6.1.** Contém o programa inteiro, executável
 > e verificável com `make acceptance`. Ficam fora os dados das edições, o
 > conteúdo de desafios escrito por colaboradores e as ferramentas que só curam
 > essas edições. Todos os direitos reservados. Ensino e pesquisa sem fins
@@ -225,6 +225,10 @@ o software e o artigo indicados em `CITATION.cff` e manter visível o crédito d
 autoria. Os termos completos estão em `LICENSE`.
 
 Registro de programa de computador no INPI: processo BR 51 2026 012310-0.
+O número aparece no rodapé de toda página da plataforma, em `GET /hikari/versao`
+e no cabeçalho de cada arquivo-fonte.
+
+DOI de todas as versões no Zenodo: [10.5281/zenodo.25018879](https://doi.org/10.5281/zenodo.25018879).
 
 O Hikari estende o [CTFd](https://github.com/CTFd/CTFd), licenciado sob Apache
 2.0, cuja licença segue em `ctfd/LICENSE`; `NOTICE` separa o que é obra própria

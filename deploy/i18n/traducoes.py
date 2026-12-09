@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Extrai, atualiza, compila e confere o catálogo de tradução do Hikari.
 
 O texto de origem é inglês, marcado no código; o português vive no catálogo do
@@ -54,7 +54,7 @@ METODOS_DE_LOG = {"debug", "info", "warning", "error", "exception", "critical"}
 MARCA_FORA_DA_TELA = "# i18n: fora da tela"
 TITULAR = "Sidnei Barbieri"
 CABECALHO = (f"# Hikari: tradução para o português do Brasil.\n"
-             f"# Copyright (c) 2025-2026 {TITULAR}. Ver LICENSE.")
+             f"# Copyright (c) 2025-2026 {TITULAR}. Registro INPI BR 51 2026 012310-0. Ver LICENSE.")
 PLURAL_NO_BRASIL = "nplurals=2; plural=(n != 1);"
 DATA_DO_CATALOGO = datetime(2026, 12, 3, tzinfo=timezone.utc)
 VERSAO = re.compile(r'^VERSAO = "([^"]+)"', re.M)

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Exercises the competitor SIEM path through the authenticated Hikari gateway.
 # This proves that a player can reach Kibana through CTFd and that a query
 # request is attributed to the player's user_id in the activity log.

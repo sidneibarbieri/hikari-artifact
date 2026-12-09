@@ -4,6 +4,18 @@ O Hikari é numerado por linhagem de execução, não por sprint. Uma versão no
 sai quando o portão de conferência passa inteiro e alguma coisa mudou para quem
 opera ou compete.
 
+## 1.6.1 — registro à vista
+
+Nada muda na prova. A obra passa a declarar o próprio registro onde quem
+implanta e quem compete o encontra.
+
+- **Registro no INPI dentro do software**: o rodapé de toda página mostra
+  "Registro INPI BR 51 2026 012310-0"; `GET /hikari/versao` devolve o autor e o
+  registro junto com a versão; o `LICENSE` abre com o processo; e o cabeçalho
+  de cada arquivo-fonte cita o número. Uma cópia carrega o aviso consigo.
+- **DOI**: cada versão pública é arquivada no Zenodo. O DOI que reúne todas as
+  versões é 10.5281/zenodo.25018879 e entra no `CITATION.cff`.
+
 ## 1.6.0 — noite e luz
 
 Muda a cor e a marca, e passa a exigir o termo de consentimento para pesquisa.

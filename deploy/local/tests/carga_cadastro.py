@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Measures the rush before the whistle: everyone registering at once.
 
 A hundred teams do not arrive gradually. They arrive in the half hour before

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Full gameplay path: admin creates a challenge with a known flag, a fresh
 # player on a fresh team submits the flag, and the resulting solve and
 # activity record are confirmed in the database. This is the core path that

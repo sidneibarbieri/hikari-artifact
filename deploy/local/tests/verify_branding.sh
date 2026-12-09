@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Confirms the Hikari brand is in place where it should be:
 #   * the home page no longer carries the CTFd marketing block
 #   * the rendered footer reads as Hikari, not "Powered by CTFd"

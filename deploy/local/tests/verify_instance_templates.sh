@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # O que muda de instalação para instalação — domínio, porta, quem assina — vem
 # da configuração. Nenhum domínio de instalação fica escrito no código, e cada
 # modelo do Nginx sai completo ou não sai.

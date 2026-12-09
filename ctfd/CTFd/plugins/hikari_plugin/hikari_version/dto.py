@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """How the build identity is handed out."""
 
 from pydantic import BaseModel
@@ -17,6 +17,8 @@ class Build(BaseModel):
 
     product: str
     brand: str
+    author: str
+    registration: str
     version: str
     reference_run: str
     reference_version: str

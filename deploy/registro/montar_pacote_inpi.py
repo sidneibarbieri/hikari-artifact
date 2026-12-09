@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Monta o arquivo de depósito do Hikari para o registro de programa de computador no INPI.
 
 O INPI recebe só o resumo hash; o arquivo fica com o titular e precisa ser

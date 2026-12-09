@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Realização e apoio são da edição, e aparecem onde o público olha.
 #
 # Um evento de Estado mostra quem promove e quem apoia. O operador preenche os

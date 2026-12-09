@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Dá às ondas a assimetria que dados reais têm, para que a resposta não seja sorteio.
 
 Os conjuntos sintéticos nasceram quase uniformes: em vários desafios de ranking

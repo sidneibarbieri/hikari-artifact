@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # O certificado de participação sai só para quem atuou na prova e respondeu o
 # questionário, e só depois do encerramento. Quem o recebe confere pelo código.
 # A conferência anda pelo caminho real: a execução começa e termina em

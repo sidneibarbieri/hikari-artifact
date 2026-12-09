@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Exporta o pacote científico de uma edição. Roda dentro do contêiner do CTFd.
 
 Uso:  PYTHONPATH=/opt/CTFd python exportar_dados_da_edicao.py --execucao <chave> --destino <pasta>

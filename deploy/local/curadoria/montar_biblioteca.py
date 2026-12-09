@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Monta uma biblioteca portátil a partir da telemetria e do inventário de desafios.
 
 O desafio é escrito uma vez, neutro de setor, e vestido aqui. A telemetria é

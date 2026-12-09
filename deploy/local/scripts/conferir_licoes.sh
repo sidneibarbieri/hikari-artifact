@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Confere as soluções comentadas de um pacote: cada busca que uma lição manda
 # digitar é aceita pelo analisador de KQL do próprio Kibana e encontra eventos
 # no índice.

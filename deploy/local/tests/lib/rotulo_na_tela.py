@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Diz se um rótulo em português aparece num template, escrito ou traduzido.
 
 Uso: python3 rotulo_na_tela.py <rótulo> <template> <messages.po>

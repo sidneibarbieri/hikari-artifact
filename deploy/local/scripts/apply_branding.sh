@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Deixa a instalação com a cara do Hikari. A página inicial, a página do
 # questionário e o rodapé saem de templates do plugin, no idioma de quem lê;
 # este script só desfaz o que versões anteriores gravavam no banco e desliga o

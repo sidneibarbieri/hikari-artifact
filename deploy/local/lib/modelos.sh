@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Configurações que mudam de instalação para instalação — domínio, porta — vivem
 # em modelos com marcadores __NOME__, e não escritas nos arquivos.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Verifies the Hikari Google OAuth invariants:
 #   * with HIKARI_GOOGLE_CLIENT_ID unset, the button is NOT rendered on
 #     /login or /register (clean slate for reviewers)

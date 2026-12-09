@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Clears the CTFd theme_header config. The Hikari plugin already registers
 # theme.css with a version taken from the file, and an older copy injected here
 # would load after it and could bring back stale rules from the browser cache.

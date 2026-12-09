@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Lê do banco os registros de uma edição e os entrega já no esquema do pacote.
 
 Cada função cobre uma tabela. Só entram contas de competidores e o que aconteceu

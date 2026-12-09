@@ -1,4 +1,4 @@
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 """Confere se cada template usa apenas atributos que o seu DTO declara.
 
 Um atributo que o template pede e o modelo não tem só falha quando alguém abre

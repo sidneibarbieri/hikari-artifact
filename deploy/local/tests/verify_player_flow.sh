@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Ver LICENSE.
+# Hikari — Copyright (c) 2025-2026 Sidnei Barbieri. Registro INPI BR 51 2026 012310-0. Ver LICENSE.
 # Reproduces a competitor flow against a live CTFd instance:
 #   register a fresh user -> login -> create a team -> list challenges.
 # Then queries the activity log to assert that the actions were captured
